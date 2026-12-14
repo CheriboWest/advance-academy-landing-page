@@ -1,0 +1,54 @@
+---
+/**
+ * Brand wordmark.
+ *
+ * The official Advance Academy logo file is not in this repository yet. This
+ * text wordmark stands in for it. When the logo arrives (SVG preferred, or a
+ * transparent PNG), put it in src/assets/brand/ and render it here. This
+ * component is the only place that needs to change.
+ */
+interface Props {
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { tone = 'dark', class: className } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${tone}`, className]}>
+  <span class="logo__word">advance<span class="logo__dot">.</span></span>
+  <span class="logo__sub">Academy</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-grid;
+    line-height: 1;
+    color: var(--ocean);
+  }
+  .logo--light {
+    color: var(--white);
+  }
+  .logo__word {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.55rem;
+    letter-spacing: -0.035em;
+  }
+  .logo__dot {
+    color: var(--teal);
+  }
+  .logo--light .logo__dot {
+    color: var(--cyan);
+  }
+  .logo__sub {
+    margin-top: 0.2rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .logo--light .logo__sub {
+    color: var(--cyan);
+  }
+</style>

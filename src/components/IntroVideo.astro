@@ -1,0 +1,160 @@
+---
+/**
+ * Founder introduction video, as the hero visual (spec comment: "the
+ * professional portrait is replaced by my video").
+ *
+ * Performance: only an optimised poster image loads with the page. The
+ * 720p video (about 18 MB, faststart) loads when the visitor presses play.
+ * Without JS the link opens the video file directly.
+ */
+import { getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import poster from '@/assets/images/video-poster.jpg';
+
+interface Props {
+  caption?: string;
+  name?: string;
+  role?: string;
+}
+const { caption = 'Watch: an introduction from Violet (2:42)', name, role } = Astro.props;
+const src = '/assets/videos/introduction-720p.mp4';
+const posterLarge = await getImage({ src: poster, width: 1280, format: 'webp' });
+---
+
+<figure class="intro-video" data-intro-video data-src={src} data-poster={posterLarge.src}>
+  <a href={src} class="intro-video__trigger" data-trigger>
+    <Image
+      src={poster}
+      alt=""
+      widths={[480, 720, 960, 1280]}
+      sizes="(max-width: 900px) 100vw, 560px"
+      loading="eager"
+      fetchpriority="high"
+      class="intro-video__poster"
+    />
+    <span class="intro-video__play" aria-hidden="true"><Icon name="play" size={30} /></span>
+    <span class="visually-hidden">Play the introduction video from Violet, founder of Advance Academy</span>
+  </a>
+  {
+    name && (
+      <figcaption class="intro-video__tag">
+        <strong>{name}</strong>
+        {role && <span>{role}</span>}
+      </figcaption>
+    )
+  }
+  <p class="intro-video__caption">{caption}</p>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-intro-video]').forEach((root) => {
+    const trigger = root.querySelector<HTMLAnchorElement>('[data-trigger]');
+    trigger?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const video = document.createElement('video');
+      video.src = root.dataset.src ?? '';
+      video.poster = root.dataset.poster ?? '';
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.className = 'intro-video__player';
+      video.setAttribute('aria-label', 'Introduction video from Violet, founder of Advance Academy');
+      trigger.replaceWith(video);
+      video.play().catch(() => {
+        /* Autoplay blocked: the controls stay visible for the visitor */
+      });
+      video.focus();
+    });
+  });
+</script>
+
+<style>
+  .intro-video {
+    position: relative;
+  }
+  .intro-video__trigger,
+  .intro-video :global(.intro-video__player) {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--ocean-deep);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
+  }
+  .intro-video__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .intro-video__trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgb(0 30 42 / 0.45));
+  }
+  .intro-video__trigger:hover .intro-video__poster {
+    transform: scale(1.02);
+  }
+  .intro-video__play {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    padding-left: 4px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--teal);
+    box-shadow: 0 12px 30px -8px rgb(0 0 0 / 0.45);
+    transition: transform 0.2s var(--ease);
+  }
+  .intro-video__trigger:hover .intro-video__play,
+  .intro-video__trigger:focus-visible .intro-video__play {
+    transform: scale(1.06);
+  }
+  .intro-video__trigger:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 4px;
+  }
+  .intro-video__tag {
+    position: absolute;
+    right: -0.75rem;
+    bottom: 2.75rem;
+    display: grid;
+    padding: 0.75rem 1rem;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-m);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .intro-video__tag strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+  }
+  .intro-video__tag span {
+    color: var(--ink-muted);
+  }
+  .intro-video__caption {
+    margin-top: var(--space-s);
+    font-size: 0.86rem;
+    color: var(--on-dark-muted);
+  }
+  @media (max-width: 640px) {
+    .intro-video__tag {
+      right: 0.75rem;
+      bottom: auto;
+      top: 0.75rem;
+    }
+  }
+</style>

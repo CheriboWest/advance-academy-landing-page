@@ -1,0 +1,160 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { getResources } from '@/lib/content';
+import { resourceTypeLabels } from '@/data/taxonomy';
+
+const resources = await getResources();
+const available = resources.filter((r) => r.data.status === 'available');
+const preparing = resources.filter((r) => r.data.status !== 'available');
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+---
+
+<BaseLayout
+  title="Free Career Resources"
+  description="Free career guides, CV templates, job-search checklists, interview preparation and visa sponsorship resources for international students and graduates in the UK."
+>
+  <PageHero
+    eyebrow="Free resources"
+    title="Tools for a more focused job search."
+    lead="Career guides, templates and checklists for international students and graduates navigating UK recruitment."
+    crumbs={[{ label: 'Resources' }]}
+  />
+
+  <section class="section" aria-labelledby="available-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="available-title">Available to download</h2>
+      </div>
+      {
+        available.length > 0 ? (
+          <ul role="list" class="res-grid">
+            {available.map((r) => (
+              <li class="res res--available">
+                <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
+                <h3>{r.data.title}</h3>
+                <p class="muted">{r.data.description}</p>
+                <a
+                  href={r.data.file}
+                  class="btn"
+                  {...(isExternal(r.data.file!) ? { target: '_blank', rel: 'noopener' } : { download: '' })}
+                >
+                  <Icon name="download" /> Download
+                  {r.data.fileFormat && <span class="res__fmt">({r.data.fileFormat})</span>}
+                  <span class="visually-hidden">{r.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="res-empty">
+            <Icon name="download" size={28} />
+            <p>
+              <strong>Downloads are not available yet.</strong> The resources below are being prepared and
+              will appear here when they are ready.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    preparing.length > 0 && (
+      <section class="section section--paper" aria-labelledby="prep-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">In preparation</p>
+            <h2 id="prep-title">Coming soon</h2>
+            <p class="lead">These resources are being developed and are not yet available to download.</p>
+          </div>
+          <ul role="list" class="res-grid">
+            {preparing.map((r) => (
+              <li class="res">
+                <div class="res__top">
+                  <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
+                  <span class="badge badge--outline">In preparation</span>
+                </div>
+                <h3>{r.data.title}</h3>
+                <p class="muted">{r.data.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    title="Need tailored support now?"
+    text="A consultation gives you advice specific to your CV, applications and goals."
+  />
+</BaseLayout>
+
+<style>
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+  }
+  .res {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding: var(--space-l);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--white);
+  }
+  .res--available {
+    border-top: 4px solid var(--teal);
+  }
+  .res--available .btn {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .res__top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    align-items: center;
+  }
+  .res__type {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .res h3 {
+    font-size: var(--step-1);
+  }
+  .res__fmt {
+    font-weight: 400;
+    opacity: 0.85;
+  }
+  .res-empty {
+    display: flex;
+    gap: var(--space-m);
+    align-items: flex-start;
+    padding: var(--space-xl);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-l);
+  }
+  .res-empty :global(svg) {
+    color: var(--teal);
+    flex: none;
+  }
+  @media (max-width: 1000px) {
+    .res-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .res-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

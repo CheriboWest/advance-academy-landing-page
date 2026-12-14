@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Story } from '@/lib/content';
+import { sectorLabel, outcomeLabel } from '@/data/taxonomy';
+
+interface Props {
+  story: Story;
+  headingLevel?: 'h2' | 'h3';
+}
+const { story, headingLevel: H = 'h3' } = Astro.props;
+const d = story.data;
+const href = `/success-stories/${story.id}/`;
+const initials = d.name
+  .split(/\s+/)
+  .map((p) => p[0])
+  .join('')
+  .slice(0, 2);
+---
+
+<article
+  class="story-card"
+  data-sector={d.sector}
+  data-outcome={d.outcomeType}
+  data-filter-item
+>
+  <div class="story-card__top">
+    {
+      d.photo ? (
+        <Image
+          src={d.photo}
+          alt={d.photoAlt ?? `Portrait of ${d.name}`}
+          width={88}
+          height={88}
+          densities={[1, 2]}
+          class="story-card__photo"
+          fit="cover"
+        />
+      ) : (
+        <span class="story-card__photo story-card__photo--empty" aria-hidden="true">
+          {initials}
+        </span>
+      )
+    }
+    <div>
+      <p class="story-card__name">{d.name}</p>
+      <H class="story-card__role">
+        <a href={href} class="story-card__link">
+          {d.role}{d.employer && <span class="story-card__employer"> at {d.employer}</span>}
+        </a>
+      </H>
+      <p class="story-card__loc">{d.location}</p>
+    </div>
+  </div>
+
+  {
+    d.background.length > 0 && (
+      <ul role="list" class="story-card__bg">
+        {d.background.map((b) => (
+          <li>{b}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  <p class="story-card__outcome">{d.outcomeSummary}</p>
+
+  <div class="story-card__foot">
+    <span class="badge badge--outline">{sectorLabel(d.sector)}</span>
+    <span class="badge">{outcomeLabel(d.outcomeType)}</span>
+    <span class="story-card__more" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
+  </div>
+</article>
+
+<style>
+  .story-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: var(--space-l);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    transition:
+      border-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease),
+      transform 0.2s var(--ease);
+  }
+  .story-card:hover,
+  .story-card:focus-within {
+    border-color: var(--teal);
+    box-shadow: var(--shadow-m);
+  }
+  .story-card[hidden] {
+    display: none;
+  }
+  .story-card__top {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: var(--space-m);
+    align-items: center;
+  }
+  .story-card__photo {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-m);
+    object-fit: cover;
+    background: var(--paper);
+  }
+  .story-card__photo--empty {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--cyan-soft);
+  }
+  .story-card__name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .story-card__role {
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin-top: 0.2rem;
+  }
+  .story-card__link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .story-card__link::after {
+    /* Whole-card click target */
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .story-card__link:focus-visible {
+    outline: none;
+  }
+  .story-card:has(.story-card__link:focus-visible) {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
+  .story-card__employer {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .story-card__loc {
+    font-size: 0.84rem;
+    color: var(--ink-subtle);
+    margin-top: 0.15rem;
+  }
+  .story-card__bg {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    padding-left: var(--space-m);
+    border-left: 2px solid var(--cyan);
+  }
+  .story-card__outcome {
+    font-weight: 600;
+    color: var(--ocean);
+    line-height: 1.45;
+  }
+  .story-card__foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--line);
+  }
+  .story-card__more {
+    margin-left: auto;
+    color: var(--teal);
+    transition: transform 0.2s var(--ease);
+  }
+  .story-card:hover .story-card__more {
+    transform: translateX(3px);
+  }
+</style>

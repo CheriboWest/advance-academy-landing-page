@@ -1,0 +1,502 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import StoryCard from '@/components/StoryCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { getStories, type Story } from '@/lib/content';
+import { sectorLabel, outcomeLabel } from '@/data/taxonomy';
+import { programmeBySlug } from '@/data/programmes';
+import { consultationHref } from '@/data/site';
+
+export async function getStaticPaths() {
+  const stories = await getStories();
+  return stories.map((story, i) => ({
+    params: { slug: story.id },
+    props: {
+      story,
+      prev: stories[i - 1] ?? null,
+      next: stories[i + 1] ?? null,
+      related: stories
+        .filter((s) => s.id !== story.id && s.data.sector === story.data.sector)
+        .concat(stories.filter((s) => s.id !== story.id && s.data.sector !== story.data.sector))
+        .slice(0, 3),
+    },
+  }));
+}
+
+interface Props {
+  story: Story;
+  prev: Story | null;
+  next: Story | null;
+  related: Story[];
+}
+
+const { story, prev, next, related } = Astro.props;
+const d = story.data;
+const { Content } = await render(story);
+const hasBody = !!story.body?.trim();
+const programme = d.programme && d.programme !== 'workshop' ? programmeBySlug(d.programme) : null;
+const programmeLabel = programme?.name ?? (d.programme === 'workshop' ? 'Online workshop' : null);
+const isSummaryOnly = !d.challenges && !d.approach && !d.outcome && !d.testimonial && !hasBody;
+const title = `${d.name}: ${d.role}${d.employer ? ` at ${d.employer}` : ''}`;
+
+const facts = [
+  { label: 'Role secured', value: d.role + (d.employer ? `, ${d.employer}` : '') },
+  { label: 'Location', value: d.location },
+  d.coachingDuration && { label: 'Coaching timeline', value: d.coachingDuration },
+  programmeLabel && { label: 'Programme', value: programmeLabel },
+  { label: 'Sector', value: sectorLabel(d.sector) },
+  { label: 'Outcome', value: outcomeLabel(d.outcomeType) },
+].filter(Boolean) as { label: string; value: string }[];
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: d.outcomeSummary,
+  author: { '@id': new URL('/#organization', Astro.site).href },
+  publisher: { '@id': new URL('/#organization', Astro.site).href },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<BaseLayout
+  title={`${d.name}: ${d.role} | Success Story`}
+  description={`${d.name}'s journey to ${d.role}${d.employer ? ` at ${d.employer}` : ''}: ${d.outcomeSummary}.`}
+  type="article"
+  jsonLd={articleLd}
+>
+  <article>
+    <header class="cs-hero">
+      <div class="container">
+        <Breadcrumbs items={[{ label: 'Success Stories', href: '/success-stories/' }, { label: d.name }]} />
+        <div class="cs-hero__grid">
+          <div class="cs-hero__copy">
+            <p class="eyebrow">Success story · {sectorLabel(d.sector)}</p>
+            <h1>
+              <span class="cs-hero__name">{d.name}</span>
+              {d.role}{d.employer && <span class="cs-hero__employer"> at {d.employer}</span>}
+            </h1>
+            <p class="cs-hero__outcome">{d.outcomeSummary}</p>
+          </div>
+          {
+            d.photo && (
+              <Image
+                src={d.photo}
+                alt={d.photoAlt ?? `Portrait of ${d.name}`}
+                width={280}
+                height={280}
+                densities={[1, 2]}
+                fit="cover"
+                class="cs-hero__photo"
+                loading="eager"
+              />
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="container cs-body">
+      <aside class="cs-facts" aria-label="Key facts">
+        <dl>
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href={consultationHref} class="btn btn--block">Start your journey</a>
+      </aside>
+
+      <div class="cs-main">
+        {
+          d.background.length > 0 && (
+            <section aria-labelledby="cs-background">
+              <h2 id="cs-background">Background</h2>
+              <ul role="list" class="cs-list">
+                {d.background.map((b) => (
+                  <li>
+                    <Icon name="graduation" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          d.challenges && (
+            <section aria-labelledby="cs-challenges">
+              <h2 id="cs-challenges">Before coaching</h2>
+              <p>{d.challenges}</p>
+            </section>
+          )
+        }
+
+        {
+          d.objectives && (
+            <section aria-labelledby="cs-objectives">
+              <h2 id="cs-objectives">Career objectives</h2>
+              <p>{d.objectives}</p>
+            </section>
+          )
+        }
+
+        {
+          d.approach && (
+            <section aria-labelledby="cs-approach">
+              <h2 id="cs-approach">Our approach</h2>
+              <p>{d.approach}</p>
+            </section>
+          )
+        }
+
+        {
+          d.milestones.length > 0 && (
+            <section aria-labelledby="cs-milestones">
+              <h2 id="cs-milestones">Key milestones</h2>
+              <ol role="list" class="cs-milestones">
+                {d.milestones.map((m) => (
+                  <li>
+                    <strong>{m.label}</strong>
+                    {m.detail && <p>{m.detail}</p>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+
+        <section aria-labelledby="cs-outcome">
+          <h2 id="cs-outcome">The outcome</h2>
+          <p>{d.outcome ?? d.outcomeSummary}</p>
+        </section>
+
+        {
+          d.testimonial && (
+            <section aria-labelledby="cs-feedback">
+              <h2 id="cs-feedback">Mentee feedback</h2>
+              <figure class="cs-quote">
+                <Icon name="quote" size={32} />
+                <blockquote>
+                  <p>{d.testimonial.quote}</p>
+                </blockquote>
+                <figcaption>{d.name}</figcaption>
+              </figure>
+            </section>
+          )
+        }
+
+        {
+          hasBody && (
+            <section aria-labelledby="cs-story" class="prose">
+              <h2 id="cs-story">The full story</h2>
+              <Content />
+            </section>
+          )
+        }
+
+        {
+          isSummaryOnly && (
+            <p class="cs-note">
+              <Icon name="file" size={20} />
+              <span>
+                This is a summary case study. A fuller account of {d.name}'s journey will be added once it
+                has been reviewed and approved for publication.
+              </span>
+            </p>
+          )
+        }
+
+        <nav class="cs-pager" aria-label="More success stories">
+          {
+            prev ? (
+              <a href={`/success-stories/${prev.id}/`} rel="prev">
+                <span class="cs-pager__dir"><Icon name="arrow-left" size={16} /> Previous</span>
+                <span class="cs-pager__name">{prev.data.name}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next && (
+              <a href={`/success-stories/${next.id}/`} rel="next" class="cs-pager__next">
+                <span class="cs-pager__dir">Next <Icon name="arrow-right" size={16} /></span>
+                <span class="cs-pager__name">{next.data.name}</span>
+              </a>
+            )
+          }
+        </nav>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section section--paper" aria-labelledby="related-title">
+        <div class="container">
+          <div class="section-head section-head--split">
+            <h2 id="related-title">More success stories</h2>
+            <a href="/success-stories/" class="link-arrow">
+              View all <Icon name="arrow-right" />
+            </a>
+          </div>
+          <div class="related">
+            {related.map((s) => <StoryCard story={s} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand title="Ready to write your own success story?" />
+</BaseLayout>
+
+<style>
+  .cs-hero {
+    background: var(--paper);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .cs-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2xl);
+    align-items: end;
+    margin-top: var(--space-2xl);
+  }
+  .cs-hero__copy > * + * {
+    margin-top: var(--space-l);
+  }
+  .cs-hero h1 {
+    font-size: var(--step-4);
+    max-width: 22ch;
+  }
+  .cs-hero__name {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--teal);
+  }
+  .cs-hero__employer {
+    color: var(--ink-muted);
+  }
+  .cs-hero__outcome {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-left: 3px solid var(--teal);
+    background: var(--white);
+    font-weight: 600;
+    color: var(--ocean);
+  }
+  .cs-hero__photo {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-m);
+  }
+
+  .cs-body {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    padding-block: var(--section-y);
+    align-items: start;
+  }
+  .cs-facts {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    padding: var(--space-l);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+  }
+  .cs-facts dl > div {
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+  .cs-facts dl > div:first-child {
+    padding-top: 0;
+  }
+  .cs-facts dt {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+  .cs-facts dd {
+    font-weight: 500;
+  }
+  .cs-facts .btn {
+    margin-top: var(--space-l);
+  }
+
+  .cs-main {
+    max-width: 720px;
+  }
+  .cs-main > section + section {
+    margin-top: var(--space-2xl);
+  }
+  .cs-main h2 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-m);
+  }
+  .cs-main > section > p {
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+  .cs-list {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .cs-list li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: var(--space-s);
+    font-size: 1.05rem;
+  }
+  .cs-list :global(svg) {
+    color: var(--teal);
+  }
+  .cs-milestones {
+    counter-reset: m;
+    border-left: 2px solid var(--cyan);
+  }
+  .cs-milestones li {
+    position: relative;
+    padding: 0 0 var(--space-l) var(--space-xl);
+    counter-increment: m;
+  }
+  .cs-milestones li::before {
+    content: counter(m);
+    position: absolute;
+    left: -14px;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .cs-milestones p {
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
+  }
+  .cs-quote {
+    padding: var(--space-xl);
+    background: var(--ocean);
+    color: var(--white);
+    border-radius: var(--radius-l);
+  }
+  .cs-quote :global(svg) {
+    color: var(--cyan);
+  }
+  .cs-quote blockquote {
+    margin-top: var(--space-m);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .cs-quote figcaption {
+    margin-top: var(--space-m);
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .cs-note {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--space-s);
+    margin-top: var(--space-2xl);
+    padding: var(--space-m) var(--space-l);
+    background: var(--paper);
+    border-radius: var(--radius-m);
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+  .cs-note :global(svg) {
+    color: var(--teal);
+    margin-top: 0.15rem;
+  }
+  .cs-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-l);
+    border-top: 1px solid var(--line);
+  }
+  .cs-pager a {
+    display: grid;
+    gap: 0.2rem;
+    text-decoration: none;
+  }
+  .cs-pager__next {
+    text-align: right;
+    margin-left: auto;
+  }
+  .cs-pager__dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+  .cs-pager__next .cs-pager__dir {
+    justify-content: flex-end;
+  }
+  .cs-pager__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    color: var(--teal);
+  }
+  .related {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+  }
+
+  @media (max-width: 960px) {
+    .cs-body {
+      grid-template-columns: 1fr;
+    }
+    .cs-facts {
+      position: static;
+    }
+    .related {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .cs-hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .cs-hero__photo {
+      order: -1;
+      width: 120px;
+      height: 120px;
+    }
+    .related {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

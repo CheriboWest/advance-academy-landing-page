@@ -1,0 +1,173 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import StoryCard from '@/components/StoryCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getStories } from '@/lib/content';
+import { storySectors, storyOutcomes } from '@/data/taxonomy';
+
+const stories = await getStories();
+
+const count = (key: 'sector' | 'outcomeType', val: string) =>
+  stories.filter((s) => s.data[key] === val).length;
+const sectors = storySectors.filter((s) => count('sector', s.slug) > 0);
+const outcomes = storyOutcomes.filter((o) => count('outcomeType', o.slug) > 0);
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Advance Academy mentee success stories',
+  itemListElement: stories.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/success-stories/${s.id}/`, Astro.site).href,
+    name: `${s.data.name}: ${s.data.role}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Success Stories"
+  description="How international students and graduates secured UK roles, graduate schemes, internships and sponsored jobs with Advance Academy coaching."
+  jsonLd={itemListLd}
+>
+  <PageHero
+    eyebrow="Real people. Real progress."
+    title="From international student to UK professional."
+    lead="Every career journey is different. These are the stories of mentees who built a strategy, prepared with purpose and secured their next opportunity."
+    crumbs={[{ label: 'Success Stories' }]}
+  />
+
+  <section class="section" aria-labelledby="stories-title">
+    <div class="container" data-filter-root data-filter-noun="success stories">
+      <h2 id="stories-title" class="visually-hidden">All success stories</h2>
+
+      <div class="filters" aria-label="Filter success stories" role="group">
+        <div class="filters__group">
+          <p class="filters__label" id="f-sector">Sector</p>
+          <div class="chip-row" data-filter-group="sector" role="group" aria-labelledby="f-sector">
+            <button type="button" class="chip" data-filter-value="all" aria-pressed="true">
+              All<span class="count">{stories.length}</span>
+            </button>
+            {
+              sectors.map((s) => (
+                <button type="button" class="chip" data-filter-value={s.slug} aria-pressed="false">
+                  {s.label}
+                  <span class="count">{count('sector', s.slug)}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <div class="filters__group">
+          <p class="filters__label" id="f-outcome">Outcome</p>
+          <div class="chip-row" data-filter-group="outcome" role="group" aria-labelledby="f-outcome">
+            <button type="button" class="chip" data-filter-value="all" aria-pressed="true">All</button>
+            {
+              outcomes.map((o) => (
+                <button type="button" class="chip" data-filter-value={o.slug} aria-pressed="false">
+                  {o.label}
+                  <span class="count">{count('outcomeType', o.slug)}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <p class="filters__status" data-filter-status aria-live="polite">
+          Showing {stories.length} success stories
+        </p>
+      </div>
+
+      <div class="grid">
+        {stories.map((s) => <StoryCard story={s} />)}
+      </div>
+
+      <div class="empty" data-filter-empty hidden>
+        <p>No stories match these filters yet.</p>
+        <button type="button" class="btn btn--secondary" data-filter-reset>Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Your success story could be next."
+    text="Start with a conversation about where you are now and where you want to be."
+  />
+</BaseLayout>
+
+<script>
+  import { initFilters } from '@/scripts/filter';
+  document.querySelectorAll<HTMLElement>('[data-filter-root]').forEach(initFilters);
+</script>
+
+<style>
+  .filters {
+    display: none;
+    gap: var(--space-l);
+    padding-bottom: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--line);
+  }
+  :global(.js) .filters {
+    display: grid;
+  }
+  .filters__group {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--space-m);
+    align-items: start;
+  }
+  .filters__label {
+    padding-top: 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+  .filters__status {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+  }
+  .empty {
+    padding: var(--space-2xl);
+    text-align: center;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-l);
+  }
+  .empty:not([hidden]) {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: center;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 680px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .filters__group {
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scrollbar-width: thin;
+    }
+    .chip {
+      flex: none;
+    }
+  }
+</style>

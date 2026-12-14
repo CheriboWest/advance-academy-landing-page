@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import type { Insight } from '@/lib/content';
+import { formatDate } from '@/lib/content';
+import { insightCategoryLabel } from '@/data/taxonomy';
+
+interface Props {
+  /** A published article. */
+  insight?: Insight;
+  /** A planned topic: no link and no date, labelled "In preparation". */
+  planned?: { title: string; summary: string; category: string };
+  headingLevel?: 'h2' | 'h3';
+}
+const { insight, planned, headingLevel: H = 'h3' } = Astro.props;
+const category = insight?.data.category ?? planned?.category ?? '';
+const title = insight?.data.title ?? planned?.title ?? '';
+const summary = insight?.data.summary ?? planned?.summary ?? '';
+const href = insight ? `/insights/${insight.id}/` : undefined;
+---
+
+<article class:list={['insight', { 'insight--planned': !!planned }]} data-category={category}>
+  <div class="insight__media" data-cat={category}>
+    {
+      insight?.data.thumbnail ? (
+        <Image
+          src={insight.data.thumbnail}
+          alt={insight.data.thumbnailAlt ?? ''}
+          widths={[400, 640, 900]}
+          sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
+          class="insight__img"
+        />
+      ) : (
+        <span class="insight__placeholder" aria-hidden="true">
+          {insightCategoryLabel(category)}
+        </span>
+      )
+    }
+  </div>
+  <div class="insight__body">
+    <p class="insight__cat">{insightCategoryLabel(category)}</p>
+    <H class="insight__title">
+      {href ? <a href={href}>{title}</a> : title}
+    </H>
+    <p class="insight__summary">{summary}</p>
+    <p class="insight__meta">
+      {
+        insight ? (
+          <time datetime={insight.data.publishedAt.toISOString()}>
+            {formatDate(insight.data.publishedAt)}
+          </time>
+        ) : (
+          <span class="badge badge--outline">In preparation</span>
+        )
+      }
+    </p>
+  </div>
+</article>
+
+<style>
+  .insight {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .insight:not(.insight--planned):hover,
+  .insight:focus-within {
+    border-color: var(--teal);
+    box-shadow: var(--shadow-m);
+  }
+  .insight__media {
+    aspect-ratio: 16 / 9;
+    background: var(--ocean);
+  }
+  .insight__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .insight__placeholder {
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    padding: var(--space-l);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    background:
+      linear-gradient(135deg, transparent 55%, rgb(255 255 255 / 0.08) 55% 70%, transparent 70%),
+      var(--ocean);
+  }
+  .insight__media[data-cat='uk-immigration'] .insight__placeholder {
+    background-color: var(--ocean);
+  }
+  .insight__media[data-cat='graduate-careers'] .insight__placeholder {
+    background-color: var(--teal);
+  }
+  .insight__media[data-cat='career-skills'] .insight__placeholder {
+    background-color: #1c4f62;
+  }
+  .insight__media[data-cat='job-search'] .insight__placeholder {
+    background-color: var(--ocean-deep);
+  }
+  .insight__media[data-cat='success-stories'] .insight__placeholder {
+    background-color: #0d6a85;
+  }
+  .insight--planned .insight__placeholder {
+    opacity: 0.85;
+  }
+  .insight__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-l);
+    flex: 1;
+  }
+  .insight__cat {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .insight__title {
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .insight__title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .insight__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .insight__title a:focus-visible {
+    outline: none;
+  }
+  .insight:has(a:focus-visible) {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
+  .insight__summary {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .insight__meta {
+    margin-top: auto;
+    padding-top: var(--space-s);
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+/**
+ * Enquiry privacy notice. It describes only what this website actually does.
+ * The Advance Academy team should have it reviewed (data controller details,
+ * retention period, lawful basis) before launch: see docs/OUTSTANDING-CONTENT.md.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { site } from '@/data/site';
+
+const usesFormService = !!site.formEndpoint;
+---
+
+<BaseLayout
+  title="Privacy Notice"
+  description="How Advance Academy uses the information you share through this website's consultation enquiry form."
+>
+  <PageHero title="Privacy notice" crumbs={[{ label: 'Privacy notice' }]} />
+  <section class="section">
+    <div class="container--narrow prose">
+      <p>
+        This notice explains how {site.name} ({site.parentCompany}) uses the personal information you
+        share with us through this website.
+      </p>
+
+      <h2>What we collect</h2>
+      <p>When you send a consultation enquiry, we receive the details you enter:</p>
+      <ul>
+        <li>your name and email address;</li>
+        <li>your phone number, if you provide it;</li>
+        <li>your current situation and the support you are interested in;</li>
+        <li>the information you share about your goals and background.</li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <p>
+        We use these details only to respond to your enquiry, arrange a consultation and recommend
+        suitable support. We do not sell your information or use it for unrelated marketing without your
+        permission.
+      </p>
+
+      <h2>How your enquiry reaches us</h2>
+      {
+        usesFormService ? (
+          <p>
+            Enquiries are delivered to us through a third-party form-processing service, which stores and
+            forwards your submission on our behalf.
+          </p>
+        ) : (
+          <p>
+            Submitting the enquiry form opens your own email app with a message addressed to us. Your
+            enquiry is sent as an ordinary email when you press send.
+          </p>
+        )
+      }
+
+      <h2>Cookies and tracking</h2>
+      <p>This website does not use advertising or analytics cookies.</p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask to see, correct or delete the personal information we hold about you. Email
+        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+      </p>
+
+      <h2>Success stories and testimonials</h2>
+      <p>
+        Mentee stories, photos and testimonials are published only with the permission of the people
+        featured. To update or remove your story, contact us at the address above.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

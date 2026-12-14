@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import { consultationHref } from '@/data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  title = "Let's build your next career chapter.",
+  text = 'Start with a conversation about your goals.',
+  primaryLabel = 'Book your consultation',
+  primaryHref = consultationHref,
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+
+<section class="cta-band on-dark" aria-labelledby="cta-band-title">
+  <div class="container cta-band__inner" data-reveal>
+    <div>
+      <h2 id="cta-band-title">{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="btn-row">
+      <a href={primaryHref} class="btn btn--light btn--lg">
+        {primaryLabel}
+        <Icon name="arrow-right" />
+      </a>
+      {
+        secondaryLabel && secondaryHref && (
+          <a href={secondaryHref} class="btn btn--ghost-light btn--lg">
+            {secondaryLabel}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background: var(--teal);
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    /* Subtle chevron motif echoing the brand mark */
+    content: '';
+    position: absolute;
+    right: -6%;
+    top: 50%;
+    width: min(520px, 60vw);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    background:
+      linear-gradient(135deg, transparent 49.4%, rgb(255 255 255 / 0.07) 49.5% 60%, transparent 60.1%),
+      linear-gradient(135deg, transparent 69.4%, rgb(255 255 255 / 0.05) 69.5% 78%, transparent 78.1%);
+    pointer-events: none;
+  }
+  .cta-band__inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+  }
+  .cta-band h2 {
+    font-size: var(--step-4);
+    max-width: 18ch;
+  }
+  .cta-band .lead {
+    margin-top: var(--space-s);
+    color: var(--cyan);
+  }
+</style>

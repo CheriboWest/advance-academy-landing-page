@@ -1,0 +1,245 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, consultationHref } from '@/data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="Advance Academy, home">
+      <Logo />
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul role="list" class="site-nav__list">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href={consultationHref} class="btn site-header__cta">
+        Book a consultation
+        <Icon name="arrow-right" />
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="menu-toggle__open"><Icon name="menu" /></span>
+        <span class="menu-toggle__close"><Icon name="close" /></span>
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden data-menu>
+    <nav aria-label="Mobile" class="container">
+      <ul role="list">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+                <Icon name="arrow-right" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={consultationHref} class="btn btn--lg btn--block">Book a consultation</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    header?.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+  };
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1080px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.96);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  @supports (backdrop-filter: blur(8px)) {
+    .site-header {
+      background: rgb(255 255 255 / 0.9);
+      backdrop-filter: saturate(1.4) blur(10px);
+    }
+  }
+  .site-header:global(.is-scrolled),
+  .site-header:global(.is-open) {
+    border-bottom-color: var(--line);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    min-height: var(--header-h);
+  }
+  .site-header__brand {
+    text-decoration: none;
+    flex: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .site-nav a {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: var(--radius-s);
+  }
+  .site-nav a:hover {
+    color: var(--teal);
+  }
+  .site-nav a[aria-current='page'] {
+    color: var(--teal);
+  }
+  .site-nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.1rem;
+    height: 2px;
+    background: var(--teal);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .site-header__cta {
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.92rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--white);
+    color: var(--ocean);
+    cursor: pointer;
+  }
+  .menu-toggle__close {
+    display: none;
+  }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__open {
+    display: none;
+  }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__close {
+    display: block;
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding-block: var(--space-m) var(--space-xl);
+  }
+  .mobile-menu ul {
+    margin-bottom: var(--space-l);
+  }
+  .mobile-menu li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .mobile-menu li a[aria-current='page'] {
+    color: var(--teal);
+  }
+  .mobile-menu li a :global(svg) {
+    width: 1.1rem;
+    color: var(--teal);
+  }
+
+  @media (max-width: 1079px) {
+    .site-nav {
+      display: none;
+    }
+    .menu-toggle {
+      display: grid;
+    }
+  }
+  @media (max-width: 520px) {
+    .site-header__cta {
+      display: none;
+    }
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  @media (min-width: 1080px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+</style>

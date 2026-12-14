@@ -1,0 +1,196 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, nav, consultationHref } from '@/data/site';
+import { programmes } from '@/data/programmes';
+
+const socials = (
+  [
+    ['linkedin', 'LinkedIn'],
+    ['instagram', 'Instagram'],
+    ['facebook', 'Facebook'],
+    ['tiktok', 'TikTok'],
+  ] as const
+)
+  .map(([key, label]) => ({ key, label, href: site.social[key] }))
+  .filter((s) => s.href);
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo tone="light" />
+        <p>
+          UK career coaching for international students, graduates and early-career professionals.
+          Part of {site.parentCompany}.
+        </p>
+        <a href={consultationHref} class="btn btn--light">
+          Book a consultation <Icon name="arrow-right" />
+        </a>
+      </div>
+
+      <nav aria-label="Footer: explore" class="site-footer__col">
+        <h2>Explore</h2>
+        <ul role="list">
+          {
+            nav.map((n) => (
+              <li>
+                <a href={n.href}>{n.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer: programmes" class="site-footer__col">
+        <h2>Programmes</h2>
+        <ul role="list">
+          {
+            programmes.map((p) => (
+              <li>
+                <a href={`/services/#${p.slug}`}>{p.name}</a>
+              </li>
+            ))
+          }
+          <li><a href="/services/#compare">Compare programmes</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2>Contact</h2>
+        <ul role="list">
+          <li>
+            <a href={`mailto:${site.contactEmail}`} class="with-icon">
+              <Icon name="mail" size={18} />
+              {site.contactEmail}
+            </a>
+          </li>
+          <li class="with-icon"><Icon name="pin" size={18} />{site.location}</li>
+          <li>
+            <a href={consultationHref} class="with-icon">
+              <Icon name="calendar" size={18} /> Book a consultation
+            </a>
+          </li>
+        </ul>
+        <p class="site-footer__partners">
+          Universities and employers: for partnership enquiries, email{' '}
+          <a href={`mailto:${site.contactEmail}?subject=Partnership%20enquiry`}>{site.contactEmail}</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} {site.parentCompany}. All rights reserved.</p>
+      <ul role="list" class="site-footer__legal">
+        <li><a href="/privacy/">Privacy notice</a></li>
+        <li><a href="/sitemap-index.xml">Sitemap</a></li>
+      </ul>
+      {
+        socials.length > 0 && (
+          <ul role="list" class="site-footer__social">
+            {socials.map((s) => (
+              <li>
+                <a href={s.href} rel="me noopener" target="_blank">
+                  <Icon name={s.key} size={18} label={`${s.label} (opens in a new tab)`} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ocean-deep);
+    color: var(--on-dark-muted);
+    padding-block: var(--space-3xl) var(--space-xl);
+    font-size: 0.95rem;
+  }
+  .site-footer a:not(.btn) {
+    color: var(--on-dark-muted);
+    text-decoration: none;
+  }
+  .site-footer a:not(.btn):hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+    gap: var(--space-2xl);
+  }
+  .site-footer__brand p {
+    margin-block: var(--space-l);
+    max-width: 34ch;
+  }
+  .site-footer__col h2 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: var(--space-m);
+  }
+  .site-footer__col li + li {
+    margin-top: 0.6rem;
+  }
+  .with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+  .with-icon :global(svg) {
+    flex: none;
+    color: var(--cyan);
+  }
+  .site-footer__partners {
+    margin-top: var(--space-l);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+  .site-footer__partners a {
+    text-decoration: underline;
+  }
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m) var(--space-xl);
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-l);
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.86rem;
+  }
+  .site-footer__legal,
+  .site-footer__social {
+    display: flex;
+    gap: var(--space-l);
+  }
+  .site-footer__social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line-dark);
+    border-radius: 50%;
+  }
+  @media (max-width: 960px) {
+    .site-footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .site-footer__top {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
