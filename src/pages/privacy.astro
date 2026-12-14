@@ -19,8 +19,8 @@ const usesFormService = !!site.formEndpoint;
   <section class="section">
     <div class="container--narrow prose">
       <p>
-        This notice explains how {site.name} ({site.parentCompany}) uses the personal information you
-        share with us through this website.
+        This notice explains how {site.name} ({site.parentCompany}) uses the personal information
+        you share with us through this website.
       </p>
 
       <h2>What we collect</h2>
@@ -35,24 +35,22 @@ const usesFormService = !!site.formEndpoint;
       <h2>How we use it</h2>
       <p>
         We use these details only to respond to your enquiry, arrange a consultation and recommend
-        suitable support. We do not sell your information or use it for unrelated marketing without your
-        permission.
+        suitable support. We do not sell your information or use it for unrelated marketing without
+        your permission.
       </p>
 
       <h2>How your enquiry reaches us</h2>
-      {
-        usesFormService ? (
-          <p>
-            Enquiries are delivered to us through a third-party form-processing service, which stores and
-            forwards your submission on our behalf.
-          </p>
-        ) : (
-          <p>
-            Submitting the enquiry form opens your own email app with a message addressed to us. Your
-            enquiry is sent as an ordinary email when you press send.
-          </p>
-        )
-      }
+      {usesFormService ? (
+        <p>
+          Enquiries are delivered to us through a third-party form-processing service, which stores
+          and forwards your submission on our behalf.
+        </p>
+      ) : (
+        <p>
+          Submitting the enquiry form opens your own email app with a message addressed to us. Your
+          enquiry is sent as an ordinary email when you press send.
+        </p>
+      )}
 
       <h2>Cookies and tracking</h2>
       <p>This website does not use advertising or analytics cookies.</p>

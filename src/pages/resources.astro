@@ -28,64 +28,64 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       <div class="section-head">
         <h2 id="available-title">Available to download</h2>
       </div>
-      {
-        available.length > 0 ? (
-          <ul role="list" class="res-grid">
-            {available.map((r) => (
-              <li class="res res--available">
-                <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
-                <h3>{r.data.title}</h3>
-                <p class="muted">{r.data.description}</p>
-                <a
-                  href={r.data.file}
-                  class="btn"
-                  {...(isExternal(r.data.file!) ? { target: '_blank', rel: 'noopener' } : { download: '' })}
-                >
-                  <Icon name="download" /> Download
-                  {r.data.fileFormat && <span class="res__fmt">({r.data.fileFormat})</span>}
-                  <span class="visually-hidden">{r.data.title}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div class="res-empty">
-            <Icon name="download" size={28} />
-            <p>
-              <strong>Downloads are not available yet.</strong> The resources below are being prepared and
-              will appear here when they are ready.
-            </p>
-          </div>
-        )
-      }
+      {available.length > 0 ? (
+        <ul role="list" class="res-grid">
+          {available.map((r) => (
+            <li class="res res--available">
+              <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
+              <h3>{r.data.title}</h3>
+              <p class="muted">{r.data.description}</p>
+              <a
+                href={r.data.file}
+                class="btn"
+                {...(isExternal(r.data.file!)
+                  ? { target: '_blank', rel: 'noopener' }
+                  : { download: '' })}
+              >
+                <Icon name="download" /> Download
+                {r.data.fileFormat && <span class="res__fmt">({r.data.fileFormat})</span>}
+                <span class="visually-hidden">{r.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="res-empty">
+          <Icon name="download" size={28} />
+          <p>
+            <strong>Downloads are not available yet.</strong> The resources below are being prepared
+            and will appear here when they are ready.
+          </p>
+        </div>
+      )}
     </div>
   </section>
 
-  {
-    preparing.length > 0 && (
-      <section class="section section--paper" aria-labelledby="prep-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">In preparation</p>
-            <h2 id="prep-title">Coming soon</h2>
-            <p class="lead">These resources are being developed and are not yet available to download.</p>
-          </div>
-          <ul role="list" class="res-grid">
-            {preparing.map((r) => (
-              <li class="res">
-                <div class="res__top">
-                  <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
-                  <span class="badge badge--outline">In preparation</span>
-                </div>
-                <h3>{r.data.title}</h3>
-                <p class="muted">{r.data.description}</p>
-              </li>
-            ))}
-          </ul>
+  {preparing.length > 0 && (
+    <section class="section section--paper" aria-labelledby="prep-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">In preparation</p>
+          <h2 id="prep-title">Coming soon</h2>
+          <p class="lead">
+            These resources are being developed and are not yet available to download.
+          </p>
         </div>
-      </section>
-    )
-  }
+        <ul role="list" class="res-grid">
+          {preparing.map((r) => (
+            <li class="res">
+              <div class="res__top">
+                <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
+                <span class="badge badge--outline">In preparation</span>
+              </div>
+              <h3>{r.data.title}</h3>
+              <p class="muted">{r.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <CtaBand
     title="Need tailored support now?"

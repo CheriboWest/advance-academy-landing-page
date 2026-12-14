@@ -1,12 +1,12 @@
 # Copy to `my-resource.yaml`. Files starting with "_" are ignored.
-title: "UK-style CV template"
+title: 'UK-style CV template'
 type: cv-template # career-guide | cv-template | checklist | interview-preparation | visa-sponsorship
-description: "One or two sentences on what the resource covers."
+description: 'One or two sentences on what the resource covers.'
 # in-preparation = shown as "In preparation" with no download.
 # available      = shows a download button. Requires `file`.
 status: available
 # Upload the file to public/downloads/ and reference it from the site root,
 # or use an external URL (e.g. a Google Drive share link).
-file: "/downloads/uk-cv-template.docx"
-fileFormat: "DOCX"
+file: '/downloads/uk-cv-template.docx'
+fileFormat: 'DOCX'
 order: 1

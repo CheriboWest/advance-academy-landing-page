@@ -45,8 +45,12 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
     crumbs={[{ label: 'Services' }]}
   >
     <div class="btn-row">
-      <a href="#programmes" class="btn btn--lg">View programmes</a>
-      <a href="#compare" class="btn btn--secondary btn--lg">Compare side by side</a>
+      <a href="#programmes" class="btn btn--lg">
+        View programmes
+      </a>
+      <a href="#compare" class="btn btn--secondary btn--lg">
+        Compare side by side
+      </a>
     </div>
   </PageHero>
 
@@ -58,17 +62,24 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
         <h2 id="programmes-title">Choose your career journey.</h2>
       </div>
       <div class="pricing">
-        {programmes.map((p) => <ProgrammeCard programme={p} variant="pricing" />)}
+        {programmes.map((p) => (
+          <ProgrammeCard programme={p} variant="pricing" />
+        ))}
       </div>
 
       <div class="specialist" id={specialistSupport.slug}>
-        <div class="specialist__icon"><Icon name="passport" size={28} /></div>
+        <div class="specialist__icon">
+          <Icon name="passport" size={28} />
+        </div>
         <div>
           <p class="eyebrow">Specialist support</p>
           <h3>{specialistSupport.name}</h3>
           <p class="muted">{specialistSupport.description}</p>
         </div>
-        <a href={`${consultationHref}?programme=visa-sponsorship#enquiry`} class="btn btn--secondary">
+        <a
+          href={`${consultationHref}?programme=visa-sponsorship#enquiry`}
+          class="btn btn--secondary"
+        >
           Discuss in a consultation
         </a>
       </div>
@@ -82,75 +93,76 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
         <p class="eyebrow">Programme comparison</p>
         <h2 id="compare-title">Compare programmes side by side.</h2>
         <p class="lead">
-          Not sure which level of support is right for you? A consultation is the best place to start.
-          We'll look at your situation and recommend the most suitable option.
+          Not sure which level of support is right for you? A consultation is the best place to
+          start. We'll look at your situation and recommend the most suitable option.
         </p>
       </div>
 
-      <div class="compare" role="region" aria-labelledby="compare-title" tabindex="0">
+      <div
+        class="compare"
+        role="region"
+        aria-label="Programme comparison table, scrolls horizontally on small screens"
+        tabindex="0"
+      >
         <table>
-          <caption class="visually-hidden">Comparison of Advance Academy coaching programmes</caption>
+          <caption class="visually-hidden">
+            Comparison of Advance Academy coaching programmes
+          </caption>
           <thead>
             <tr>
               <td></td>
-              {
-                programmes.map((p) => (
-                  <th scope="col" class:list={{ hl: p.highlighted }}>
-                    {p.badge && <span class="badge badge--solid">{p.badge}</span>}
-                    <span class="compare__name">{p.name}</span>
-                  </th>
-                ))
-              }
+              {programmes.map((p) => (
+                <th scope="col" class:list={{ hl: p.highlighted }}>
+                  {p.badge && <span class="badge badge--solid">{p.badge}</span>}
+                  <span class="compare__name">{p.name}</span>
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
-            {
-              rows.map((r) => (
-                <tr>
-                  <th scope="row">{r.label}</th>
-                  {programmes.map((p) => (
-                    <td class:list={{ hl: p.highlighted }}>{r.cell(p)}</td>
-                  ))}
-                </tr>
-              ))
-            }
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {programmes.map((p) => (
+                  <td class:list={{ hl: p.highlighted }}>{r.cell(p)}</td>
+                ))}
+              </tr>
+            ))}
             <tr>
               <th scope="row">What's included</th>
-              {
-                programmes.map((p) => (
-                  <td class:list={{ hl: p.highlighted }}>
-                    <ul role="list" class="check-list">
-                      {p.features.map((f) => (
-                        <li>
-                          <Icon name="check" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </td>
-                ))
-              }
+              {programmes.map((p) => (
+                <td class:list={{ hl: p.highlighted }}>
+                  <ul role="list" class="check-list">
+                    {p.features.map((f) => (
+                      <li>
+                        <Icon name="check" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              ))}
             </tr>
             <tr>
-              <th scope="row"><span class="visually-hidden">Enquire</span></th>
-              {
-                programmes.map((p) => (
-                  <td class:list={{ hl: p.highlighted }}>
-                    <a
-                      href={`${consultationHref}?programme=${p.slug}#enquiry`}
-                      class:list={['btn btn--block', { 'btn--secondary': !p.highlighted }]}
-                    >
-                      Enquire<span class="visually-hidden"> about {p.name}</span>
-                    </a>
-                  </td>
-                ))
-              }
+              <th scope="row">
+                <span class="visually-hidden">Enquire</span>
+              </th>
+              {programmes.map((p) => (
+                <td class:list={{ hl: p.highlighted }}>
+                  <a
+                    href={`${consultationHref}?programme=${p.slug}#enquiry`}
+                    class:list={['btn btn--block', { 'btn--secondary': !p.highlighted }]}
+                  >
+                    Enquire<span class="visually-hidden"> about {p.name}</span>
+                  </a>
+                </td>
+              ))}
             </tr>
           </tbody>
         </table>
       </div>
       <p class="small muted compare__note">
-        Prices in GBP. For questions about payment, scheduling or programme details, email
+        Prices in GBP. For questions about payment, scheduling or programme details, email{' '}
         <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
       </p>
     </div>
@@ -166,20 +178,20 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
           A strong application is important. But securing the right employment opportunity requires
           much more than a well-written CV.
         </p>
-        <a href="/about/" class="link-arrow">Meet your coach <Icon name="arrow-right" /></a>
+        <a href="/about/" class="link-arrow">
+          Meet your coach <Icon name="arrow-right" />
+        </a>
       </div>
       <ol role="list" class="method__list">
-        {
-          methodology.map((m, i) => (
-            <li>
-              <span class="method__n">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{m.title}</h3>
-                <p class="muted">{m.text}</p>
-              </div>
-            </li>
-          ))
-        }
+        {methodology.map((m, i) => (
+          <li>
+            <span class="method__n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{m.title}</h3>
+              <p class="muted">{m.text}</p>
+            </div>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -230,6 +242,7 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
 
   /* Comparison table */
   .compare {
+    position: relative; /* contains visually-hidden spans so they can't widen the page */
     overflow-x: auto;
     border-radius: var(--radius-l);
     border: 1px solid var(--line);

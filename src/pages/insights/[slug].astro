@@ -13,9 +13,16 @@ import { consultationHref } from '@/data/site';
 export async function getStaticPaths() {
   const insights = await getInsights();
   return insights.map((insight) => {
-    const sameCat = insights.filter((i) => i.id !== insight.id && i.data.category === insight.data.category);
-    const others = insights.filter((i) => i.id !== insight.id && i.data.category !== insight.data.category);
-    return { params: { slug: insight.id }, props: { insight, related: [...sameCat, ...others].slice(0, 3) } };
+    const sameCat = insights.filter(
+      (i) => i.id !== insight.id && i.data.category === insight.data.category,
+    );
+    const others = insights.filter(
+      (i) => i.id !== insight.id && i.data.category !== insight.data.category,
+    );
+    return {
+      params: { slug: insight.id },
+      props: { insight, related: [...sameCat, ...others].slice(0, 3) },
+    };
   });
 }
 
@@ -28,7 +35,10 @@ const d = insight.data;
 const { Content, headings } = await render(insight);
 const minutes = readingTime(insight.body);
 const catLabel = insightCategoryLabel(d.category);
-const og = d.thumbnail ? (await getImage({ src: d.thumbnail, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
+const og = d.thumbnail
+  ? (await getImage({ src: d.thumbnail, width: 1200, height: 630, fit: 'cover', format: 'jpg' }))
+      .src
+  : undefined;
 const toc = headings.filter((h) => h.depth === 2);
 
 const articleLd = {
@@ -68,7 +78,9 @@ const articleLd = {
           ]}
         />
         {d.draft && <p class="a-draft">Draft: not visible on the live site</p>}
-        <a href={`/insights/category/${d.category}/`} class="eyebrow a-cat">{catLabel}</a>
+        <a href={`/insights/category/${d.category}/`} class="eyebrow a-cat">
+          {catLabel}
+        </a>
         <h1>{d.title}</h1>
         <p class="lead">{d.summary}</p>
         <p class="a-meta">
@@ -78,37 +90,33 @@ const articleLd = {
           <span>{minutes} min read</span>
         </p>
       </div>
-      {
-        d.thumbnail && (
-          <div class="container a-hero-img">
-            <Image
-              src={d.thumbnail}
-              alt={d.thumbnailAlt ?? ''}
-              widths={[640, 960, 1280, 1600]}
-              sizes="(max-width: 1240px) 100vw, 1200px"
-              loading="eager"
-              fetchpriority="high"
-            />
-          </div>
-        )
-      }
+      {d.thumbnail && (
+        <div class="container a-hero-img">
+          <Image
+            src={d.thumbnail}
+            alt={d.thumbnailAlt ?? ''}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 1240px) 100vw, 1200px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )}
     </header>
 
     <div class="container a-layout">
-      {
-        toc.length > 2 && (
-          <nav class="a-toc" aria-label="On this page">
-            <p>On this page</p>
-            <ol role="list">
-              {toc.map((h) => (
-                <li>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )
-      }
+      {toc.length > 2 && (
+        <nav class="a-toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol role="list">
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
       <div class="prose a-body">
         <Content />
       </div>
@@ -117,28 +125,34 @@ const articleLd = {
     <aside class="container--narrow a-cta" aria-label="Book a consultation">
       <Icon name="message" size={28} />
       <div>
-        <p><strong>Need advice for your own situation?</strong></p>
+        <p>
+          <strong>Need advice for your own situation?</strong>
+        </p>
         <p class="muted">A career consultation looks at your background, goals and options.</p>
       </div>
-      <a href={consultationHref} class="btn">Book a consultation</a>
+      <a href={consultationHref} class="btn">
+        Book a consultation
+      </a>
     </aside>
   </article>
 
-  {
-    related.length > 0 && (
-      <section class="section section--paper" aria-labelledby="related-title">
-        <div class="container">
-          <div class="section-head section-head--split">
-            <h2 id="related-title">Related insights</h2>
-            <a href="/insights/" class="link-arrow">All insights <Icon name="arrow-right" /></a>
-          </div>
-          <div class="related">
-            {related.map((r) => <InsightCard insight={r} />)}
-          </div>
+  {related.length > 0 && (
+    <section class="section section--paper" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="related-title">Related insights</h2>
+          <a href="/insights/" class="link-arrow">
+            All insights <Icon name="arrow-right" />
+          </a>
         </div>
-      </section>
-    )
-  }
+        <div class="related">
+          {related.map((r) => (
+            <InsightCard insight={r} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <CtaBand />
 </BaseLayout>

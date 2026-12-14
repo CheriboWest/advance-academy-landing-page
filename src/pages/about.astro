@@ -43,8 +43,12 @@ const personLd = {
           <p class="profile__role">{founder.role}, Advance Academy</p>
           <p class="lead">{founder.heroIntro}</p>
           <div class="btn-row">
-            <a href={consultationHref} class="btn btn--lg">Book a consultation <Icon name="arrow-right" /></a>
-            <a href="#story" class="btn btn--secondary btn--lg">Read my story</a>
+            <a href={consultationHref} class="btn btn--lg">
+              Book a consultation <Icon name="arrow-right" />
+            </a>
+            <a href="#story" class="btn btn--secondary btn--lg">
+              Read my story
+            </a>
           </div>
         </div>
         <div class="profile__photo">
@@ -69,8 +73,12 @@ const personLd = {
         <h2 id="story-title">I've navigated this journey. Now I help others navigate theirs.</h2>
       </div>
       <div class="story__body prose">
-        {founder.story.map((p) => <p>{p}</p>)}
-        {founder.summary.slice(0, 2).map((p) => <p>{p}</p>)}
+        {founder.story.map((p) => (
+          <p>{p}</p>
+        ))}
+        {founder.summary.slice(0, 2).map((p) => (
+          <p>{p}</p>
+        ))}
       </div>
     </div>
   </section>
@@ -96,42 +104,40 @@ const personLd = {
         <p class="eyebrow">Experience</p>
         <h2 id="experience-title">Professional experience</h2>
         <ol role="list" class="timeline">
-          {
-            founder.experience.map((e) => (
-              <li>
-                <h3>{e.title}</h3>
-                <p class="timeline__org">{e.organisation}</p>
-                <p class="muted">{e.detail}</p>
-              </li>
-            ))
-          }
+          {founder.experience.map((e) => (
+            <li>
+              <h3>{e.title}</h3>
+              <p class="timeline__org">{e.organisation}</p>
+              <p class="muted">{e.detail}</p>
+            </li>
+          ))}
         </ol>
 
-        {
-          founder.qualifications.length > 0 && (
-            <>
-              <h2 class="xp__sub">Qualifications</h2>
-              <ul role="list" class="quals">
-                {founder.qualifications.map((q) => (
-                  <li>
-                    <Icon name="graduation" />
-                    <span>
-                      <strong>{q.title}</strong>
-                      {q.institution && <>, {q.institution}</>}
-                      {q.year && <span class="muted"> ({q.year})</span>}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )
-        }
+        {founder.qualifications.length > 0 && (
+          <>
+            <h2 class="xp__sub">Qualifications</h2>
+            <ul role="list" class="quals">
+              {founder.qualifications.map((q) => (
+                <li>
+                  <Icon name="graduation" />
+                  <span>
+                    <strong>{q.title}</strong>
+                    {q.institution && <>, {q.institution}</>}
+                    {q.year && <span class="muted"> ({q.year})</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
       <div>
         <p class="eyebrow">Expertise</p>
         <h2>Areas of expertise</h2>
         <ul role="list" class="expertise">
-          {founder.expertise.map((x) => <li>{x}</li>)}
+          {founder.expertise.map((x) => (
+            <li>{x}</li>
+          ))}
         </ul>
       </div>
     </div>
@@ -145,15 +151,13 @@ const personLd = {
         <h2 id="philosophy-title">How I think about career coaching.</h2>
       </div>
       <ol role="list" class="philosophy">
-        {
-          founder.philosophy.map((p, i) => (
-            <li>
-              <span class="philosophy__n">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{p.title}</h3>
-              <p class="muted">{p.text}</p>
-            </li>
-          ))
-        }
+        {founder.philosophy.map((p, i) => (
+          <li>
+            <span class="philosophy__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p class="muted">{p.text}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -161,16 +165,16 @@ const personLd = {
   <!-- Credibility -->
   <section class="section section--tight" aria-labelledby="cred-title">
     <div class="container cred">
-      <h2 id="cred-title" class="cred__title">Progress you can measure.</h2>
+      <h2 id="cred-title" class="cred__title">
+        Progress you can measure.
+      </h2>
       <dl class="cred__stats">
-        {
-          stats.map((s) => (
-            <div>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))
-        }
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
       </dl>
       <a href="/success-stories/" class="link-arrow">
         Read {storyCount} mentee success stories <Icon name="arrow-right" />
@@ -185,12 +189,19 @@ const personLd = {
         <p class="eyebrow">{site.parentCompany}</p>
         <h2 id="group-title">Part of {site.parentCompany}.</h2>
         <p class="muted">
-          Advance Academy is part of {site.parentCompany}, which Violet co-founded to prepare and empower
-          ambitious people, and to help businesses find, hire and grow the talent they need.
+          Advance Academy is part of {site.parentCompany}, which Violet co-founded to prepare and
+          empower ambitious people, and to help businesses find, hire and grow the talent they need.
         </p>
       </div>
       <figure class="cofounder">
-        <Image src={conor} alt={`${coFounder.name}, ${coFounder.role}`} width={160} height={200} fit="cover" densities={[1, 2]} />
+        <Image
+          src={conor}
+          alt={`${coFounder.name}, ${coFounder.role}`}
+          width={160}
+          height={200}
+          fit="cover"
+          densities={[1, 2]}
+        />
         <figcaption>
           <strong>{coFounder.name}</strong>
           <span class="cofounder__role">{coFounder.role}</span>

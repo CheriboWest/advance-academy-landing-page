@@ -31,13 +31,11 @@ const {
         {primaryLabel}
         <Icon name="arrow-right" />
       </a>
-      {
-        secondaryLabel && secondaryHref && (
-          <a href={secondaryHref} class="btn btn--ghost-light btn--lg">
-            {secondaryLabel}
-          </a>
-        )
-      }
+      {secondaryLabel && secondaryHref && (
+        <a href={secondaryHref} class="btn btn--ghost-light btn--lg">
+          {secondaryLabel}
+        </a>
+      )}
     </div>
   </div>
 </section>
@@ -59,8 +57,18 @@ const {
     aspect-ratio: 1;
     transform: translateY(-50%);
     background:
-      linear-gradient(135deg, transparent 49.4%, rgb(255 255 255 / 0.07) 49.5% 60%, transparent 60.1%),
-      linear-gradient(135deg, transparent 69.4%, rgb(255 255 255 / 0.05) 69.5% 78%, transparent 78.1%);
+      linear-gradient(
+        135deg,
+        transparent 49.4%,
+        rgb(255 255 255 / 0.07) 49.5% 60%,
+        transparent 60.1%
+      ),
+      linear-gradient(
+        135deg,
+        transparent 69.4%,
+        rgb(255 255 255 / 0.05) 69.5% 78%,
+        transparent 78.1%
+      );
     pointer-events: none;
   }
   .cta-band__inner {

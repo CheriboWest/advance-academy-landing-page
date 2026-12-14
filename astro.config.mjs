@@ -8,7 +8,7 @@ const site = process.env.SITE_URL || 'https://advance-academy-landing-page.verce
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),

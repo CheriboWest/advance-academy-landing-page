@@ -35,27 +35,25 @@ const year = new Date().getFullYear();
       <nav aria-label="Footer: explore" class="site-footer__col">
         <h2>Explore</h2>
         <ul role="list">
-          {
-            nav.map((n) => (
-              <li>
-                <a href={n.href}>{n.label}</a>
-              </li>
-            ))
-          }
+          {nav.map((n) => (
+            <li>
+              <a href={n.href}>{n.label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
 
       <nav aria-label="Footer: programmes" class="site-footer__col">
         <h2>Programmes</h2>
         <ul role="list">
-          {
-            programmes.map((p) => (
-              <li>
-                <a href={`/services/#${p.slug}`}>{p.name}</a>
-              </li>
-            ))
-          }
-          <li><a href="/services/#compare">Compare programmes</a></li>
+          {programmes.map((p) => (
+            <li>
+              <a href={`/services/#${p.slug}`}>{p.name}</a>
+            </li>
+          ))}
+          <li>
+            <a href="/services/#compare">Compare programmes</a>
+          </li>
         </ul>
       </nav>
 
@@ -68,7 +66,10 @@ const year = new Date().getFullYear();
               {site.contactEmail}
             </a>
           </li>
-          <li class="with-icon"><Icon name="pin" size={18} />{site.location}</li>
+          <li class="with-icon">
+            <Icon name="pin" size={18} />
+            {site.location}
+          </li>
           <li>
             <a href={consultationHref} class="with-icon">
               <Icon name="calendar" size={18} /> Book a consultation
@@ -77,30 +78,37 @@ const year = new Date().getFullYear();
         </ul>
         <p class="site-footer__partners">
           Universities and employers: for partnership enquiries, email{' '}
-          <a href={`mailto:${site.contactEmail}?subject=Partnership%20enquiry`}>{site.contactEmail}</a>.
+          <a href={`mailto:${site.contactEmail}?subject=Partnership%20enquiry`}>
+            {site.contactEmail}
+          </a>
+          .
         </p>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <p>© {year} {site.parentCompany}. All rights reserved.</p>
+      <p>
+        © {year} {site.parentCompany}. All rights reserved.
+      </p>
       <ul role="list" class="site-footer__legal">
-        <li><a href="/privacy/">Privacy notice</a></li>
-        <li><a href="/sitemap-index.xml">Sitemap</a></li>
+        <li>
+          <a href="/privacy/">Privacy notice</a>
+        </li>
+        <li>
+          <a href="/sitemap-index.xml">Sitemap</a>
+        </li>
       </ul>
-      {
-        socials.length > 0 && (
-          <ul role="list" class="site-footer__social">
-            {socials.map((s) => (
-              <li>
-                <a href={s.href} rel="me noopener" target="_blank">
-                  <Icon name={s.key} size={18} label={`${s.label} (opens in a new tab)`} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
+      {socials.length > 0 && (
+        <ul role="list" class="site-footer__social">
+          {socials.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener" target="_blank">
+                <Icon name={s.key} size={18} label={`${s.label} (opens in a new tab)`} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </div>
 </footer>

@@ -6,7 +6,10 @@ import { site } from '@/data/site';
 import { programmes, specialistSupport } from '@/data/programmes';
 
 const programmeOptions = [
-  ...programmes.map((p) => ({ value: p.slug, label: `${p.name} (${p.price}${p.duration ? `, ${p.duration}` : ''})` })),
+  ...programmes.map((p) => ({
+    value: p.slug,
+    label: `${p.name} (${p.price}${p.duration ? `, ${p.duration}` : ''})`,
+  })),
   { value: specialistSupport.slug, label: specialistSupport.name },
   { value: 'workshop', label: 'Workshops or events' },
   { value: 'not-sure', label: "I'm not sure yet: please recommend" },
@@ -22,10 +25,22 @@ const situations = [
 ];
 
 const steps = [
-  { title: 'Share your goals', text: 'Tell us about your background, your situation and the roles you are aiming for.' },
-  { title: 'We review your enquiry', text: 'We read your details and reply by email to arrange a convenient time.' },
-  { title: 'Your consultation', text: 'A conversation about your goals, challenges and the options available to you.' },
-  { title: 'Your next step', text: 'We recommend the support that fits, whether that is a programme, mentoring or something else.' },
+  {
+    title: 'Share your goals',
+    text: 'Tell us about your background, your situation and the roles you are aiming for.',
+  },
+  {
+    title: 'We review your enquiry',
+    text: 'We read your details and reply by email to arrange a convenient time.',
+  },
+  {
+    title: 'Your consultation',
+    text: 'A conversation about your goals, challenges and the options available to you.',
+  },
+  {
+    title: 'Your next step',
+    text: 'We recommend the support that fits, whether that is a programme, mentoring or something else.',
+  },
 ];
 
 const endpoint = site.formEndpoint;
@@ -49,34 +64,32 @@ const mailtoAction = `mailto:${site.contactEmail}?subject=${encodeURIComponent('
       <aside class="book__side">
         <h2 class="book__h">How it works</h2>
         <ol role="list" class="steps">
-          {
-            steps.map((s, i) => (
-              <li>
-                <span class="steps__n" aria-hidden="true">{i + 1}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p class="muted">{s.text}</p>
-                </div>
-              </li>
-            ))
-          }
+          {steps.map((s, i) => (
+            <li>
+              <span class="steps__n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div>
+                <h3>{s.title}</h3>
+                <p class="muted">{s.text}</p>
+              </div>
+            </li>
+          ))}
         </ol>
 
-        {
-          site.bookingUrl && (
-            <div class="book__card book__card--booking">
-              <Icon name="calendar" size={24} />
-              <div>
-                <h3>Prefer to choose a time now?</h3>
-                <p class="muted">Pick a slot that works for you in our online calendar.</p>
-                <a href={site.bookingUrl} class="btn btn--secondary" target="_blank" rel="noopener">
-                  Choose a time <Icon name="external" />
-                  <span class="visually-hidden">(opens in a new tab)</span>
-                </a>
-              </div>
+        {site.bookingUrl && (
+          <div class="book__card book__card--booking">
+            <Icon name="calendar" size={24} />
+            <div>
+              <h3>Prefer to choose a time now?</h3>
+              <p class="muted">Pick a slot that works for you in our online calendar.</p>
+              <a href={site.bookingUrl} class="btn btn--secondary" target="_blank" rel="noopener">
+                Choose a time <Icon name="external" />
+                <span class="visually-hidden">(opens in a new tab)</span>
+              </a>
             </div>
-          )
-        }
+          </div>
+        )}
 
         <div class="book__card">
           <h3>Contact</h3>
@@ -85,7 +98,9 @@ const mailtoAction = `mailto:${site.contactEmail}?subject=${encodeURIComponent('
               <Icon name="mail" size={20} />
               <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
             </li>
-            <li><Icon name="pin" size={20} /> {site.location}</li>
+            <li>
+              <Icon name="pin" size={20} /> {site.location}
+            </li>
           </ul>
         </div>
       </aside>
@@ -103,61 +118,128 @@ const mailtoAction = `mailto:${site.contactEmail}?subject=${encodeURIComponent('
           novalidate
         >
           <h2 class="book__h">Your details</h2>
-          <p class="small muted">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+          <p class="small muted">
+            Fields marked <span aria-hidden="true">*</span>
+            <span class="visually-hidden">with an asterisk</span> are required.
+          </p>
 
-          <div class="form__summary" data-error-summary tabindex="-1" hidden role="alert" aria-labelledby="err-sum-title">
-            <h3 id="err-sum-title"><Icon name="alert" size={20} /> Please check the following:</h3>
+          <div
+            class="form__summary"
+            data-error-summary
+            tabindex="-1"
+            hidden
+            role="alert"
+            aria-labelledby="err-sum-title"
+          >
+            <h3 id="err-sum-title">
+              <Icon name="alert" size={20} /> Please check the following:
+            </h3>
             <ul role="list" data-error-list></ul>
           </div>
 
           <div class="form__row">
             <div class="field">
-              <label for="f-name">Full name <span aria-hidden="true">*</span></label>
-              <input class="input" id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name" />
+              <label for="f-name">
+                Full name <span aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="f-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                maxlength="120"
+                aria-describedby="e-name"
+              />
               <p class="field-error" id="e-name" data-error-for="name"></p>
             </div>
             <div class="field">
-              <label for="f-email">Email address <span aria-hidden="true">*</span></label>
-              <input class="input" id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="e-email" />
+              <label for="f-email">
+                Email address <span aria-hidden="true">*</span>
+              </label>
+              <input
+                class="input"
+                id="f-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                maxlength="160"
+                aria-describedby="e-email"
+              />
               <p class="field-error" id="e-email" data-error-for="email"></p>
             </div>
           </div>
 
           <div class="form__row">
             <div class="field">
-              <label for="f-phone">Phone number <span class="optional">(optional)</span></label>
-              <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="e-phone" />
+              <label for="f-phone">
+                Phone number <span class="optional">(optional)</span>
+              </label>
+              <input
+                class="input"
+                id="f-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                maxlength="40"
+                aria-describedby="e-phone"
+              />
               <p class="field-error" id="e-phone" data-error-for="phone"></p>
             </div>
             <div class="field">
-              <label for="f-situation">Your current situation <span aria-hidden="true">*</span></label>
-              <select class="select" id="f-situation" name="situation" required aria-describedby="e-situation">
+              <label for="f-situation">
+                Your current situation <span aria-hidden="true">*</span>
+              </label>
+              <select
+                class="select"
+                id="f-situation"
+                name="situation"
+                required
+                aria-describedby="e-situation"
+              >
                 <option value="">Select an option</option>
-                {situations.map((s) => <option value={s}>{s}</option>)}
+                {situations.map((s) => (
+                  <option value={s}>{s}</option>
+                ))}
               </select>
               <p class="field-error" id="e-situation" data-error-for="situation"></p>
             </div>
           </div>
 
           <fieldset class="field" data-group="programme" aria-describedby="e-programme">
-            <legend>Which support are you interested in? <span aria-hidden="true">*</span></legend>
+            <legend>
+              Which support are you interested in? <span aria-hidden="true">*</span>
+            </legend>
             <div class="options">
-              {
-                programmeOptions.map((o) => (
-                  <label class="option">
-                    <input type="radio" name="programme" value={o.value} required />
-                    <span>{o.label}</span>
-                  </label>
-                ))
-              }
+              {programmeOptions.map((o) => (
+                <label class="option">
+                  <input type="radio" name="programme" value={o.value} required />
+                  <span>{o.label}</span>
+                </label>
+              ))}
             </div>
             <p class="field-error" id="e-programme" data-error-for="programme"></p>
           </fieldset>
 
           <div class="field">
-            <label for="f-goals">Your goals and background <span aria-hidden="true">*</span></label>
-            <p class="hint" id="h-goals">For example: your degree, experience, target roles or industries, and what you're finding difficult.</p>
-            <textarea class="textarea" id="f-goals" name="goals" required minlength="20" maxlength="3000" aria-describedby="h-goals e-goals"></textarea>
+            <label for="f-goals">
+              Your goals and background <span aria-hidden="true">*</span>
+            </label>
+            <p class="hint" id="h-goals">
+              For example: your degree, experience, target roles or industries, and what you're
+              finding difficult.
+            </p>
+            <textarea
+              class="textarea"
+              id="f-goals"
+              name="goals"
+              required
+              minlength="20"
+              maxlength="3000"
+              aria-describedby="h-goals e-goals"
+            ></textarea>
             <p class="field-error" id="e-goals" data-error-for="goals"></p>
           </div>
 
@@ -169,9 +251,15 @@ const mailtoAction = `mailto:${site.contactEmail}?subject=${encodeURIComponent('
 
           <div class="field">
             <label class="checkbox">
-              <input type="checkbox" name="consent" value="yes" required aria-describedby="e-consent" />
+              <input
+                type="checkbox"
+                name="consent"
+                value="yes"
+                required
+                aria-describedby="e-consent"
+              />
               <span>
-                I agree to Advance Academy using these details to respond to my enquiry. See the
+                I agree to Advance Academy using these details to respond to my enquiry. See the{' '}
                 <a href="/privacy/">privacy notice</a>. <span aria-hidden="true">*</span>
               </span>
             </label>
@@ -183,11 +271,12 @@ const mailtoAction = `mailto:${site.contactEmail}?subject=${encodeURIComponent('
               <span data-submit-label>Send enquiry</span>
               <Icon name="arrow-right" />
             </button>
-            {
-              !endpoint && (
-                <p class="small muted">Submitting opens your email app with your enquiry ready to send to {site.contactEmail}.</p>
-              )
-            }
+            {!endpoint && (
+              <p class="small muted">
+                Submitting opens your email app with your enquiry ready to send to{' '}
+                {site.contactEmail}.
+              </p>
+            )}
           </div>
           <p class="form__error" data-send-error role="alert" hidden></p>
         </form>
@@ -195,10 +284,16 @@ const mailtoAction = `mailto:${site.contactEmail}?subject=${encodeURIComponent('
         <div class="success" data-success tabindex="-1" hidden>
           <Icon name="check-circle" size={40} />
           <h2 data-success-title>Thank you. Your enquiry has been sent.</h2>
-          <p data-success-text>We'll review your details and reply by email to arrange your consultation.</p>
+          <p data-success-text>
+            We'll review your details and reply by email to arrange your consultation.
+          </p>
           <div class="btn-row">
-            <a href="/success-stories/" class="btn btn--secondary">Read success stories</a>
-            <a href="/insights/" class="btn btn--secondary">Browse insights</a>
+            <a href="/success-stories/" class="btn btn--secondary">
+              Read success stories
+            </a>
+            <a href="/insights/" class="btn btn--secondary">
+              Browse insights
+            </a>
           </div>
         </div>
       </div>

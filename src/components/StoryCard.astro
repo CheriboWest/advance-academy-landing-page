@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
 import type { Story } from '@/lib/content';
 import { sectorLabel, outcomeLabel } from '@/data/taxonomy';
 
@@ -18,57 +17,48 @@ const initials = d.name
   .slice(0, 2);
 ---
 
-<article
-  class="story-card"
-  data-sector={d.sector}
-  data-outcome={d.outcomeType}
-  data-filter-item
->
+<article class="story-card" data-sector={d.sector} data-outcome={d.outcomeType} data-filter-item>
   <div class="story-card__top">
-    {
-      d.photo ? (
-        <Image
-          src={d.photo}
-          alt={d.photoAlt ?? `Portrait of ${d.name}`}
-          width={88}
-          height={88}
-          densities={[1, 2]}
-          class="story-card__photo"
-          fit="cover"
-        />
-      ) : (
-        <span class="story-card__photo story-card__photo--empty" aria-hidden="true">
-          {initials}
-        </span>
-      )
-    }
+    {d.photo ? (
+      <Image
+        src={d.photo}
+        alt={d.photoAlt ?? `Portrait of ${d.name}`}
+        width={88}
+        height={88}
+        densities={[1, 2]}
+        class="story-card__photo"
+        fit="cover"
+      />
+    ) : (
+      <span class="story-card__photo story-card__photo--empty" aria-hidden="true">
+        {initials}
+      </span>
+    )}
     <div>
       <p class="story-card__name">{d.name}</p>
       <H class="story-card__role">
         <a href={href} class="story-card__link">
-          {d.role}{d.employer && <span class="story-card__employer"> at {d.employer}</span>}
+          {d.role}
+          {d.employer && <span class="story-card__employer"> at {d.employer}</span>}
         </a>
       </H>
       <p class="story-card__loc">{d.location}</p>
     </div>
   </div>
 
-  {
-    d.background.length > 0 && (
-      <ul role="list" class="story-card__bg">
-        {d.background.map((b) => (
-          <li>{b}</li>
-        ))}
-      </ul>
-    )
-  }
+  {d.background.length > 0 && (
+    <ul role="list" class="story-card__bg">
+      {d.background.map((b) => (
+        <li>{b}</li>
+      ))}
+    </ul>
+  )}
 
   <p class="story-card__outcome">{d.outcomeSummary}</p>
 
   <div class="story-card__foot">
     <span class="badge badge--outline">{sectorLabel(d.sector)}</span>
     <span class="badge">{outcomeLabel(d.outcomeType)}</span>
-    <span class="story-card__more" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>
   </div>
 </article>
 
@@ -176,13 +166,5 @@ const initials = d.name
     gap: 0.4rem;
     padding-top: var(--space-m);
     border-top: 1px solid var(--line);
-  }
-  .story-card__more {
-    margin-left: auto;
-    color: var(--teal);
-    transition: transform 0.2s var(--ease);
-  }
-  .story-card:hover .story-card__more {
-    transform: translateX(3px);
   }
 </style>

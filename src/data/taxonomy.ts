@@ -63,7 +63,8 @@ export const storyOutcomeSlugs = storyOutcomes.map((s) => s.slug) as [
   ...(typeof storyOutcomes)[number]['slug'][],
 ];
 
-export const sectorLabel = (slug: string) => storySectors.find((s) => s.slug === slug)?.label ?? slug;
+export const sectorLabel = (slug: string) =>
+  storySectors.find((s) => s.slug === slug)?.label ?? slug;
 export const outcomeLabel = (slug: string) =>
   storyOutcomes.find((s) => s.slug === slug)?.label ?? slug;
 

@@ -72,30 +72,31 @@ const articleLd = {
   <article>
     <header class="cs-hero">
       <div class="container">
-        <Breadcrumbs items={[{ label: 'Success Stories', href: '/success-stories/' }, { label: d.name }]} />
+        <Breadcrumbs
+          items={[{ label: 'Success Stories', href: '/success-stories/' }, { label: d.name }]}
+        />
         <div class="cs-hero__grid">
           <div class="cs-hero__copy">
             <p class="eyebrow">Success story · {sectorLabel(d.sector)}</p>
             <h1>
               <span class="cs-hero__name">{d.name}</span>
-              {d.role}{d.employer && <span class="cs-hero__employer"> at {d.employer}</span>}
+              {d.role}
+              {d.employer && <span class="cs-hero__employer"> at {d.employer}</span>}
             </h1>
             <p class="cs-hero__outcome">{d.outcomeSummary}</p>
           </div>
-          {
-            d.photo && (
-              <Image
-                src={d.photo}
-                alt={d.photoAlt ?? `Portrait of ${d.name}`}
-                width={280}
-                height={280}
-                densities={[1, 2]}
-                fit="cover"
-                class="cs-hero__photo"
-                loading="eager"
-              />
-            )
-          }
+          {d.photo && (
+            <Image
+              src={d.photo}
+              alt={d.photoAlt ?? `Portrait of ${d.name}`}
+              width={280}
+              height={280}
+              densities={[1, 2]}
+              fit="cover"
+              class="cs-hero__photo"
+              loading="eager"
+            />
+          )}
         </div>
       </div>
     </header>
@@ -103,160 +104,144 @@ const articleLd = {
     <div class="container cs-body">
       <aside class="cs-facts" aria-label="Key facts">
         <dl>
-          {
-            facts.map((f) => (
-              <div>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))
-          }
+          {facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
         </dl>
-        <a href={consultationHref} class="btn btn--block">Start your journey</a>
+        <a href={consultationHref} class="btn btn--block">
+          Start your journey
+        </a>
       </aside>
 
       <div class="cs-main">
-        {
-          d.background.length > 0 && (
-            <section aria-labelledby="cs-background">
-              <h2 id="cs-background">Background</h2>
-              <ul role="list" class="cs-list">
-                {d.background.map((b) => (
-                  <li>
-                    <Icon name="graduation" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
+        {d.background.length > 0 && (
+          <section aria-labelledby="cs-background">
+            <h2 id="cs-background">Background</h2>
+            <ul role="list" class="cs-list">
+              {d.background.map((b) => (
+                <li>
+                  <Icon name="check" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-        {
-          d.challenges && (
-            <section aria-labelledby="cs-challenges">
-              <h2 id="cs-challenges">Before coaching</h2>
-              <p>{d.challenges}</p>
-            </section>
-          )
-        }
+        {d.challenges && (
+          <section aria-labelledby="cs-challenges">
+            <h2 id="cs-challenges">Before coaching</h2>
+            <p>{d.challenges}</p>
+          </section>
+        )}
 
-        {
-          d.objectives && (
-            <section aria-labelledby="cs-objectives">
-              <h2 id="cs-objectives">Career objectives</h2>
-              <p>{d.objectives}</p>
-            </section>
-          )
-        }
+        {d.objectives && (
+          <section aria-labelledby="cs-objectives">
+            <h2 id="cs-objectives">Career objectives</h2>
+            <p>{d.objectives}</p>
+          </section>
+        )}
 
-        {
-          d.approach && (
-            <section aria-labelledby="cs-approach">
-              <h2 id="cs-approach">Our approach</h2>
-              <p>{d.approach}</p>
-            </section>
-          )
-        }
+        {d.approach && (
+          <section aria-labelledby="cs-approach">
+            <h2 id="cs-approach">Our approach</h2>
+            <p>{d.approach}</p>
+          </section>
+        )}
 
-        {
-          d.milestones.length > 0 && (
-            <section aria-labelledby="cs-milestones">
-              <h2 id="cs-milestones">Key milestones</h2>
-              <ol role="list" class="cs-milestones">
-                {d.milestones.map((m) => (
-                  <li>
-                    <strong>{m.label}</strong>
-                    {m.detail && <p>{m.detail}</p>}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )
-        }
+        {d.milestones.length > 0 && (
+          <section aria-labelledby="cs-milestones">
+            <h2 id="cs-milestones">Key milestones</h2>
+            <ol role="list" class="cs-milestones">
+              {d.milestones.map((m) => (
+                <li>
+                  <strong>{m.label}</strong>
+                  {m.detail && <p>{m.detail}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section aria-labelledby="cs-outcome">
           <h2 id="cs-outcome">The outcome</h2>
           <p>{d.outcome ?? d.outcomeSummary}</p>
         </section>
 
-        {
-          d.testimonial && (
-            <section aria-labelledby="cs-feedback">
-              <h2 id="cs-feedback">Mentee feedback</h2>
-              <figure class="cs-quote">
-                <Icon name="quote" size={32} />
-                <blockquote>
-                  <p>{d.testimonial.quote}</p>
-                </blockquote>
-                <figcaption>{d.name}</figcaption>
-              </figure>
-            </section>
-          )
-        }
+        {d.testimonial && (
+          <section aria-labelledby="cs-feedback">
+            <h2 id="cs-feedback">Mentee feedback</h2>
+            <figure class="cs-quote">
+              <Icon name="quote" size={32} />
+              <blockquote>
+                <p>{d.testimonial.quote}</p>
+              </blockquote>
+              <figcaption>{d.name}</figcaption>
+            </figure>
+          </section>
+        )}
 
-        {
-          hasBody && (
-            <section aria-labelledby="cs-story" class="prose">
-              <h2 id="cs-story">The full story</h2>
-              <Content />
-            </section>
-          )
-        }
+        {hasBody && (
+          <section aria-labelledby="cs-story" class="prose">
+            <h2 id="cs-story">The full story</h2>
+            <Content />
+          </section>
+        )}
 
-        {
-          isSummaryOnly && (
-            <p class="cs-note">
-              <Icon name="file" size={20} />
-              <span>
-                This is a summary case study. A fuller account of {d.name}'s journey will be added once it
-                has been reviewed and approved for publication.
-              </span>
-            </p>
-          )
-        }
+        {isSummaryOnly && (
+          <p class="cs-note">
+            <Icon name="file" size={20} />
+            <span>
+              This is a summary case study. A fuller account of {d.name}'s journey will be added
+              once it has been reviewed and approved for publication.
+            </span>
+          </p>
+        )}
 
         <nav class="cs-pager" aria-label="More success stories">
-          {
-            prev ? (
-              <a href={`/success-stories/${prev.id}/`} rel="prev">
-                <span class="cs-pager__dir"><Icon name="arrow-left" size={16} /> Previous</span>
-                <span class="cs-pager__name">{prev.data.name}</span>
-              </a>
-            ) : (
-              <span />
-            )
-          }
-          {
-            next && (
-              <a href={`/success-stories/${next.id}/`} rel="next" class="cs-pager__next">
-                <span class="cs-pager__dir">Next <Icon name="arrow-right" size={16} /></span>
-                <span class="cs-pager__name">{next.data.name}</span>
-              </a>
-            )
-          }
+          {prev ? (
+            <a href={`/success-stories/${prev.id}/`} rel="prev">
+              <span class="cs-pager__dir">
+                <Icon name="arrow-left" size={16} /> Previous
+              </span>
+              <span class="cs-pager__name">{prev.data.name}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a href={`/success-stories/${next.id}/`} rel="next" class="cs-pager__next">
+              <span class="cs-pager__dir">
+                Next <Icon name="arrow-right" size={16} />
+              </span>
+              <span class="cs-pager__name">{next.data.name}</span>
+            </a>
+          )}
         </nav>
       </div>
     </div>
   </article>
 
-  {
-    related.length > 0 && (
-      <section class="section section--paper" aria-labelledby="related-title">
-        <div class="container">
-          <div class="section-head section-head--split">
-            <h2 id="related-title">More success stories</h2>
-            <a href="/success-stories/" class="link-arrow">
-              View all <Icon name="arrow-right" />
-            </a>
-          </div>
-          <div class="related">
-            {related.map((s) => <StoryCard story={s} />)}
-          </div>
+  {related.length > 0 && (
+    <section class="section section--paper" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="related-title">More success stories</h2>
+          <a href="/success-stories/" class="link-arrow">
+            View all <Icon name="arrow-right" />
+          </a>
         </div>
-      </section>
-    )
-  }
+        <div class="related">
+          {related.map((s) => (
+            <StoryCard story={s} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <CtaBand title="Ready to write your own success story?" />
 </BaseLayout>

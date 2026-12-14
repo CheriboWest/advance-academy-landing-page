@@ -15,15 +15,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <nav class="site-nav" aria-label="Main">
       <ul role="list" class="site-nav__list">
-        {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
@@ -39,9 +37,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         aria-controls="mobile-menu"
         data-menu-toggle
       >
-        <span class="menu-toggle__open"><Icon name="menu" /></span>
-        <span class="menu-toggle__close"><Icon name="close" /></span>
-        <span class="visually-hidden" data-menu-label>Open menu</span>
+        <span class="menu-toggle__open">
+          <Icon name="menu" />
+        </span>
+        <span class="menu-toggle__close">
+          <Icon name="close" />
+        </span>
+        <span class="visually-hidden" data-menu-label>
+          Open menu
+        </span>
       </button>
     </div>
   </div>
@@ -49,18 +53,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div id="mobile-menu" class="mobile-menu" hidden data-menu>
     <nav aria-label="Mobile" class="container">
       <ul role="list">
-        {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
-                {item.label}
-                <Icon name="arrow-right" />
-              </a>
-            </li>
-          ))
-        }
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+              <Icon name="arrow-right" />
+            </a>
+          </li>
+        ))}
       </ul>
-      <a href={consultationHref} class="btn btn--lg btn--block">Book a consultation</a>
+      <a href={consultationHref} class="btn btn--lg btn--block">
+        Book a consultation
+      </a>
     </nav>
   </div>
 </header>

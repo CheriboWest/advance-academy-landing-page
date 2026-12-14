@@ -40,37 +40,46 @@ const itemListLd = {
 
   <section class="section" aria-labelledby="stories-title">
     <div class="container" data-filter-root data-filter-noun="success stories">
-      <h2 id="stories-title" class="visually-hidden">All success stories</h2>
+      <h2 id="stories-title" class="visually-hidden">
+        All success stories
+      </h2>
 
       <div class="filters" aria-label="Filter success stories" role="group">
         <div class="filters__group">
-          <p class="filters__label" id="f-sector">Sector</p>
+          <p class="filters__label" id="f-sector">
+            Sector
+          </p>
           <div class="chip-row" data-filter-group="sector" role="group" aria-labelledby="f-sector">
             <button type="button" class="chip" data-filter-value="all" aria-pressed="true">
               All<span class="count">{stories.length}</span>
             </button>
-            {
-              sectors.map((s) => (
-                <button type="button" class="chip" data-filter-value={s.slug} aria-pressed="false">
-                  {s.label}
-                  <span class="count">{count('sector', s.slug)}</span>
-                </button>
-              ))
-            }
+            {sectors.map((s) => (
+              <button type="button" class="chip" data-filter-value={s.slug} aria-pressed="false">
+                {s.label}
+                <span class="count">{count('sector', s.slug)}</span>
+              </button>
+            ))}
           </div>
         </div>
         <div class="filters__group">
-          <p class="filters__label" id="f-outcome">Outcome</p>
-          <div class="chip-row" data-filter-group="outcome" role="group" aria-labelledby="f-outcome">
-            <button type="button" class="chip" data-filter-value="all" aria-pressed="true">All</button>
-            {
-              outcomes.map((o) => (
-                <button type="button" class="chip" data-filter-value={o.slug} aria-pressed="false">
-                  {o.label}
-                  <span class="count">{count('outcomeType', o.slug)}</span>
-                </button>
-              ))
-            }
+          <p class="filters__label" id="f-outcome">
+            Outcome
+          </p>
+          <div
+            class="chip-row"
+            data-filter-group="outcome"
+            role="group"
+            aria-labelledby="f-outcome"
+          >
+            <button type="button" class="chip" data-filter-value="all" aria-pressed="true">
+              All
+            </button>
+            {outcomes.map((o) => (
+              <button type="button" class="chip" data-filter-value={o.slug} aria-pressed="false">
+                {o.label}
+                <span class="count">{count('outcomeType', o.slug)}</span>
+              </button>
+            ))}
           </div>
         </div>
         <p class="filters__status" data-filter-status aria-live="polite">
@@ -79,12 +88,16 @@ const itemListLd = {
       </div>
 
       <div class="grid">
-        {stories.map((s) => <StoryCard story={s} />)}
+        {stories.map((s) => (
+          <StoryCard story={s} />
+        ))}
       </div>
 
       <div class="empty" data-filter-empty hidden>
         <p>No stories match these filters yet.</p>
-        <button type="button" class="btn btn--secondary" data-filter-reset>Clear filters</button>
+        <button type="button" class="btn btn--secondary" data-filter-reset>
+          Clear filters
+        </button>
       </div>
     </div>
   </section>

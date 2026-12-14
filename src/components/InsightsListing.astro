@@ -26,139 +26,151 @@ const formatLabel = { online: 'Online', 'in-person': 'In person', hybrid: 'Hybri
 <nav class="cats" aria-label="Insight categories">
   <ul role="list" class="chip-row">
     <li>
-      <a href="/insights/" class="chip" aria-current={!current ? 'page' : undefined}>All insights</a>
+      <a href="/insights/" class="chip" aria-current={!current ? 'page' : undefined}>
+        All insights
+      </a>
     </li>
-    {
-      insightCategories.map((c) => (
-        <li>
-          <a
-            href={`/insights/category/${c.slug}/`}
-            class="chip"
-            aria-current={current === c.slug ? 'page' : undefined}
-          >
-            {c.label}
-          </a>
-        </li>
-      ))
-    }
+    {insightCategories.map((c) => (
+      <li>
+        <a
+          href={`/insights/category/${c.slug}/`}
+          class="chip"
+          aria-current={current === c.slug ? 'page' : undefined}
+        >
+          {c.label}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>
 
 <section class="listing" aria-labelledby="articles-title">
-  <h2 id="articles-title" class="visually-hidden">Articles</h2>
-  {
-    list.length > 0 ? (
+  <h2 id="articles-title" class="visually-hidden">
+    Articles
+  </h2>
+  {list.length > 0 ? (
+    <div class="grid">
+      {list.map((i) => (
+        <InsightCard insight={i} />
+      ))}
+    </div>
+  ) : (
+    <div class="empty">
+      <Icon name="file" size={28} />
+      <p>
+        <strong>No articles published {current ? 'in this category ' : ''}yet.</strong> New insights
+        are on the way.
+      </p>
+    </div>
+  )}
+
+  {current === 'success-stories' && (
+    <p class="xref">
+      <Icon name="users" />
+      <span>
+        Looking for mentee case studies? <a href="/success-stories/">Browse all success stories</a>.
+      </span>
+    </p>
+  )}
+
+  {plannedRemaining.length > 0 && (
+    <div class="planned">
+      <h3 class="planned__title">Coming soon</h3>
       <div class="grid">
-        {list.map((i) => (
-          <InsightCard insight={i} />
+        {plannedRemaining.map((p) => (
+          <InsightCard planned={p} />
         ))}
       </div>
-    ) : (
-      <div class="empty">
-        <Icon name="file" size={28} />
-        <p>
-          <strong>No articles published {current ? 'in this category ' : ''}yet.</strong> New insights
-          are on the way.
-        </p>
-      </div>
-    )
-  }
-
-  {
-    current === 'success-stories' && (
-      <p class="xref">
-        <Icon name="users" />
-        <span>
-          Looking for mentee case studies? <a href="/success-stories/">Browse all success stories</a>.
-        </span>
-      </p>
-    )
-  }
-
-  {
-    plannedRemaining.length > 0 && (
-      <div class="planned">
-        <h3 class="planned__title">Coming soon</h3>
-        <div class="grid">
-          {plannedRemaining.map((p) => (
-            <InsightCard planned={p} />
-          ))}
-        </div>
-      </div>
-    )
-  }
+    </div>
+  )}
 </section>
 
-{
-  showEvents && (
-    <section class="events" id="events" aria-labelledby="events-title">
-      <div class="events__head">
-        <div>
-          <p class="eyebrow">Workshops &amp; events</p>
-          <h2 id="events-title">Workshop and event calendar</h2>
-        </div>
-        <p class="muted">
-          Live workshops and events on UK recruitment, applications and career development.
-        </p>
+{showEvents && (
+  <section class="events" id="events" aria-labelledby="events-title">
+    <div class="events__head">
+      <div>
+        <p class="eyebrow">Workshops &amp; events</p>
+        <h2 id="events-title">Workshop and event calendar</h2>
       </div>
-      {events.length > 0 ? (
-        <ol role="list" class="events__list">
-          {events.map((e) => (
-            <li class="event">
-              <time class="event__date" datetime={e.data.start.toISOString()}>
-                <span class="event__day">{e.data.start.toLocaleDateString('en-GB', { day: '2-digit', timeZone: 'Europe/London' })}</span>
-                <span class="event__month">
-                  {e.data.start.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'Europe/London' })}
+      <p class="muted">
+        Live workshops and events on UK recruitment, applications and career development.
+      </p>
+    </div>
+    {events.length > 0 ? (
+      <ol role="list" class="events__list">
+        {events.map((e) => (
+          <li class="event">
+            <time class="event__date" datetime={e.data.start.toISOString()}>
+              <span class="event__day">
+                {e.data.start.toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  timeZone: 'Europe/London',
+                })}
+              </span>
+              <span class="event__month">
+                {e.data.start.toLocaleDateString('en-GB', {
+                  month: 'short',
+                  year: 'numeric',
+                  timeZone: 'Europe/London',
+                })}
+              </span>
+            </time>
+            <div class="event__body">
+              <h3>{e.data.title}</h3>
+              <p class="event__meta">
+                <span>
+                  <Icon name="clock" size={16} />
+                  {e.data.start.toLocaleTimeString('en-GB', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    timeZone: 'Europe/London',
+                  })}{' '}
+                  UK time
                 </span>
-              </time>
-              <div class="event__body">
-                <h3>{e.data.title}</h3>
-                <p class="event__meta">
-                  <span>
-                    <Icon name="clock" size={16} />
-                    {e.data.start.toLocaleTimeString('en-GB', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                      timeZone: 'Europe/London',
-                    })}{' '}
-                    UK time
-                  </span>
-                  <span>
-                    <Icon name="pin" size={16} />
-                    {formatLabel[e.data.format]}
-                    {e.data.location && `, ${e.data.location}`}
-                  </span>
-                  {e.data.price && <span>{e.data.price}</span>}
-                </p>
-                <p class="muted">{e.data.description}</p>
-              </div>
-              {e.data.registrationUrl && (
-                <a href={e.data.registrationUrl} class="btn btn--secondary" target="_blank" rel="noopener">
-                  Register<span class="visually-hidden"> for {e.data.title} on {formatDate(e.data.start)} (opens in a new tab)</span>
-                  <Icon name="external" />
-                </a>
-              )}
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <div class="empty empty--events">
-          <Icon name="calendar" size={28} />
-          <div>
-            <p>
-              <strong>No upcoming workshops are scheduled at the moment.</strong> New dates will be
-              published here.
-            </p>
-            <p class="muted">
-              Interested in a workshop for your group or student society?{' '}
-              <a href={`${consultationHref}?programme=workshop#enquiry`}>Get in touch</a>.
-            </p>
-          </div>
+                <span>
+                  <Icon name="pin" size={16} />
+                  {formatLabel[e.data.format]}
+                  {e.data.location && `, ${e.data.location}`}
+                </span>
+                {e.data.price && <span>{e.data.price}</span>}
+              </p>
+              <p class="muted">{e.data.description}</p>
+            </div>
+            {e.data.registrationUrl && (
+              <a
+                href={e.data.registrationUrl}
+                class="btn btn--secondary"
+                target="_blank"
+                rel="noopener"
+              >
+                Register
+                <span class="visually-hidden">
+                  {' '}
+                  for {e.data.title} on {formatDate(e.data.start)} (opens in a new tab)
+                </span>
+                <Icon name="external" />
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <div class="empty empty--events">
+        <Icon name="calendar" size={28} />
+        <div>
+          <p>
+            <strong>No upcoming workshops are scheduled at the moment.</strong> New dates will be
+            published here.
+          </p>
+          <p class="muted">
+            Interested in a workshop for your group or student society?{' '}
+            <a href={`${consultationHref}?programme=workshop#enquiry`}>Get in touch</a>.
+          </p>
         </div>
-      )}
-    </section>
-  )
-}
+      </div>
+    )}
+  </section>
+)}
 
 <style>
   .cats {

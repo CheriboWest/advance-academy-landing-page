@@ -31,19 +31,22 @@ function validate(v: Values): Record<string, string> {
   else if (v.name.trim().length < 2) e.name = 'Your name must be at least 2 characters.';
 
   if (!v.email?.trim()) e.email = 'Enter your email address.';
-  else if (!EMAIL_RE.test(v.email.trim())) e.email = 'Enter an email address in the correct format, like name@example.com.';
+  else if (!EMAIL_RE.test(v.email.trim()))
+    e.email = 'Enter an email address in the correct format, like name@example.com.';
 
   if (v.phone?.trim() && !PHONE_RE.test(v.phone.trim()))
     e.phone = 'Enter a valid phone number, including the country code if outside the UK.';
 
   if (!v.situation) e.situation = 'Select your current situation.';
-  if (!v.programme) e.programme = 'Select the support you are interested in, or "I\'m not sure yet".';
+  if (!v.programme)
+    e.programme = 'Select the support you are interested in, or "I\'m not sure yet".';
 
   const goals = v.goals?.trim() ?? '';
   if (!goals) e.goals = 'Tell us briefly about your goals and background.';
   else if (goals.length < 20) e.goals = 'Please add a little more detail (at least 20 characters).';
 
-  if (v.consent !== 'yes') e.consent = 'Confirm that we can use your details to respond to your enquiry.';
+  if (v.consent !== 'yes')
+    e.consent = 'Confirm that we can use your details to respond to your enquiry.';
   return e;
 }
 
@@ -61,7 +64,9 @@ export function initConsultationForm(form: HTMLFormElement) {
   // Pre-select a programme from the query string.
   const pre = new URLSearchParams(location.search).get('programme');
   if (pre) {
-    const radio = form.querySelector<HTMLInputElement>(`input[name="programme"][value="${CSS.escape(pre)}"]`);
+    const radio = form.querySelector<HTMLInputElement>(
+      `input[name="programme"][value="${CSS.escape(pre)}"]`,
+    );
     if (radio) radio.checked = true;
   }
 
@@ -95,7 +100,10 @@ export function initConsultationForm(form: HTMLFormElement) {
       for (const k of keys) {
         const li = document.createElement('li');
         const a = document.createElement('a');
-        const target = k === 'programme' ? form.querySelector<HTMLInputElement>('input[name="programme"]') : fieldEl(k);
+        const target =
+          k === 'programme'
+            ? form.querySelector<HTMLInputElement>('input[name="programme"]')
+            : fieldEl(k);
         a.href = `#${target?.id || ''}`;
         a.textContent = `${LABELS[k]}: ${errors[k]}`;
         a.addEventListener('click', (ev) => {
@@ -112,7 +120,9 @@ export function initConsultationForm(form: HTMLFormElement) {
   };
 
   // Give every programme radio an id so the error summary can link to it.
-  form.querySelectorAll<HTMLInputElement>('input[name="programme"]').forEach((r, i) => (r.id ||= `f-programme-${i}`));
+  form
+    .querySelectorAll<HTMLInputElement>('input[name="programme"]')
+    .forEach((r, i) => (r.id ||= `f-programme-${i}`));
 
   // Re-validate as the user corrects fields, once they have tried to submit.
   form.addEventListener('input', () => touched && showErrors(validate(read()), false));
@@ -134,7 +144,8 @@ export function initConsultationForm(form: HTMLFormElement) {
 
   const showSuccess = (mode: 'sent' | 'mailto') => {
     if (mode === 'mailto') {
-      success.querySelector('[data-success-title]')!.textContent = 'Your email app should now be open.';
+      success.querySelector('[data-success-title]')!.textContent =
+        'Your email app should now be open.';
       success.querySelector('[data-success-text]')!.innerHTML = '';
       const p = success.querySelector('[data-success-text]')!;
       p.append(
@@ -180,7 +191,11 @@ export function initConsultationForm(form: HTMLFormElement) {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...payload, _subject: `Career consultation enquiry: ${values.name}`, page: location.href }),
+        body: JSON.stringify({
+          ...payload,
+          _subject: `Career consultation enquiry: ${values.name}`,
+          page: location.href,
+        }),
       });
       if (!res.ok) throw new Error(String(res.status));
       showSuccess('sent');

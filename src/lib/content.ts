@@ -30,7 +30,13 @@ export async function getResources() {
 }
 
 export const formatDate = (d: Date, opts: Intl.DateTimeFormatOptions = {}) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London', ...opts });
+  d.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Europe/London',
+    ...opts,
+  });
 
 /** Rough reading time for Markdown bodies. */
 export const readingTime = (body = '') =>

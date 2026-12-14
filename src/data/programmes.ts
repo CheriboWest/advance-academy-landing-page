@@ -69,7 +69,12 @@ export const programmes: Programme[] = [
     summary: 'Focused guidance for specific challenges',
     description:
       'Focused guidance for individuals who need targeted support to overcome specific challenges or improve their recruitment performance.',
-    features: ['Career direction', 'Targeted mentoring', 'Action planning', 'Professional guidance'],
+    features: [
+      'Career direction',
+      'Targeted mentoring',
+      'Action planning',
+      'Professional guidance',
+    ],
   },
 ];
 

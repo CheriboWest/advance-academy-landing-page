@@ -1,6 +1,5 @@
 ---
 import '@fontsource-variable/inter/index.css';
-import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
 import '@/styles/global.css';
@@ -8,6 +7,8 @@ import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { site } from '@/data/site';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import displayLatin from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -50,7 +51,11 @@ const orgLd = {
   email: site.contactEmail,
   areaServed: 'GB',
   parentOrganization: { '@type': 'Organization', name: site.parentCompany },
-  founder: { '@type': 'Person', name: 'Violet Dao', '@id': new URL('/about/#violet', Astro.site).href },
+  founder: {
+    '@type': 'Person',
+    name: 'Violet Dao',
+    '@id': new URL('/about/#violet', Astro.site).href,
+  },
   sameAs: Object.values(site.social).filter(Boolean),
 };
 const ldItems = [orgLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
@@ -67,6 +72,8 @@ const ldItems = [orgLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] :
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#003D54" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content={type} />
@@ -87,10 +94,14 @@ const ldItems = [orgLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] :
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-    {ldItems.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+    {ldItems.map((ld) => (
+      <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    ))}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <Header />
     <main id="main" tabindex="-1">
       <slot />

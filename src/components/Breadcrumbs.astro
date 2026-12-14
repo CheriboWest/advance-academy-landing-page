@@ -13,17 +13,15 @@ const all: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
 
 <nav aria-label="Breadcrumb" class:list={['crumbs', { 'crumbs--light': tone === 'light' }]}>
   <ol role="list">
-    {
-      all.map((c, i) => (
-        <li>
-          {c.href && i < all.length - 1 ? (
-            <a href={c.href}>{c.label}</a>
-          ) : (
-            <span aria-current="page">{c.label}</span>
-          )}
-        </li>
-      ))
-    }
+    {all.map((c, i) => (
+      <li>
+        {c.href && i < all.length - 1 ? (
+          <a href={c.href}>{c.label}</a>
+        ) : (
+          <span aria-current="page">{c.label}</span>
+        )}
+      </li>
+    ))}
   </ol>
 </nav>
 
@@ -40,7 +38,6 @@ const all: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
     })),
   })}
 />
-
 <style>
   .crumbs ol {
     display: flex;

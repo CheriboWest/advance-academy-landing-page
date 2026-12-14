@@ -12,59 +12,58 @@ interface Props {
 const { programme: p, variant = 'pricing', headingLevel: H = 'h3' } = Astro.props;
 /** Keep "1-to-1" on one line. */
 const nowrap = (t: string) =>
-  t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c] as string).replace('1-to-1', '<span class="nw">1-to-1</span>');
+  t
+    .replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c] as string)
+    .replace('1-to-1', '<span class="nw">1-to-1</span>');
 const enquire = `${consultationHref}?programme=${p.slug}#enquiry`;
 ---
 
-<article class:list={['prog', `prog--${variant}`, { 'prog--highlight': p.highlighted }]} id={variant === 'pricing' ? p.slug : undefined}>
+<article
+  class:list={['prog', `prog--${variant}`, { 'prog--highlight': p.highlighted }]}
+  id={variant === 'pricing' ? p.slug : undefined}
+>
   {p.badge && <span class="prog__badge badge badge--solid">{p.badge}</span>}
   <p class="prog__format">{p.format}</p>
   <H class="prog__name" set:html={nowrap(variant === 'summary' ? p.fullName : p.name)} />
 
-  {
-    variant === 'pricing' && (
-      <div class="prog__price">
-        <span class="prog__amount">{p.price}</span>
-        <span class="prog__duration">
-          <Icon name="clock" size={16} />
-          {p.duration ?? 'Duration to be confirmed'}
-        </span>
-      </div>
-    )
-  }
+  {variant === 'pricing' && (
+    <div class="prog__price">
+      <span class="prog__amount">{p.price}</span>
+      <span class="prog__duration">
+        <Icon name="clock" size={16} />
+        {p.duration ?? 'Duration to be confirmed'}
+      </span>
+    </div>
+  )}
 
   <p class="prog__summary">{variant === 'pricing' ? p.summary : p.description}</p>
 
-  {
-    variant === 'pricing' && (
-      <>
-        <p class="prog__desc">{p.description}</p>
-        <h4 class="prog__inc">What's included</h4>
-        <ul role="list" class="check-list prog__features">
-          {p.features.map((f) => (
-            <li>
-              <Icon name="check" />
-              <span>{f}</span>
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
+  {variant === 'pricing' && (
+    <>
+      <p class="prog__desc">{p.description}</p>
+      <h4 class="prog__inc">What's included</h4>
+      <ul role="list" class="check-list prog__features">
+        {p.features.map((f) => (
+          <li>
+            <Icon name="check" />
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
 
   <div class="prog__cta">
-    {
-      variant === 'pricing' ? (
-        <a href={enquire} class:list={['btn btn--block', { 'btn--secondary': !p.highlighted }]}>
-          Enquire about {p.name}
-        </a>
-      ) : (
-        <a href={`/services/#${p.slug}`} class="link-arrow">
-          Learn more <span class="visually-hidden">about the {p.fullName}</span>
-          <Icon name="arrow-right" />
-        </a>
-      )
-    }
+    {variant === 'pricing' ? (
+      <a href={enquire} class:list={['btn btn--block', { 'btn--secondary': !p.highlighted }]}>
+        Enquire about {p.name}
+      </a>
+    ) : (
+      <a href={`/services/#${p.slug}`} class="link-arrow">
+        Learn more <span class="visually-hidden">about the {p.fullName}</span>
+        <Icon name="arrow-right" />
+      </a>
+    )}
   </div>
 </article>
 

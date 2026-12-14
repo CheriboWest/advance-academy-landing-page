@@ -33,17 +33,19 @@ const posterLarge = await getImage({ src: poster, width: 1280, format: 'webp' })
       fetchpriority="high"
       class="intro-video__poster"
     />
-    <span class="intro-video__play" aria-hidden="true"><Icon name="play" size={30} /></span>
-    <span class="visually-hidden">Play the introduction video from Violet, founder of Advance Academy</span>
+    <span class="intro-video__play" aria-hidden="true">
+      <Icon name="play" size={30} />
+    </span>
+    <span class="visually-hidden">
+      Play the introduction video from Violet, founder of Advance Academy
+    </span>
   </a>
-  {
-    name && (
-      <figcaption class="intro-video__tag">
-        <strong>{name}</strong>
-        {role && <span>{role}</span>}
-      </figcaption>
-    )
-  }
+  {name && (
+    <figcaption class="intro-video__tag">
+      <strong>{name}</strong>
+      {role && <span>{role}</span>}
+    </figcaption>
+  )}
   <p class="intro-video__caption">{caption}</p>
 </figure>
 
@@ -60,7 +62,10 @@ const posterLarge = await getImage({ src: poster, width: 1280, format: 'webp' })
       video.playsInline = true;
       video.preload = 'auto';
       video.className = 'intro-video__player';
-      video.setAttribute('aria-label', 'Introduction video from Violet, founder of Advance Academy');
+      video.setAttribute(
+        'aria-label',
+        'Introduction video from Violet, founder of Advance Academy',
+      );
       trigger.replaceWith(video);
       video.play().catch(() => {
         /* Autoplay blocked: the controls stay visible for the visitor */
@@ -152,9 +157,15 @@ const posterLarge = await getImage({ src: poster, width: 1280, format: 'webp' })
   }
   @media (max-width: 640px) {
     .intro-video__tag {
-      right: 0.75rem;
-      bottom: auto;
-      top: 0.75rem;
+      position: static;
+      margin-top: var(--space-s);
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--white);
+    }
+    .intro-video__tag span {
+      color: var(--on-dark-muted);
     }
   }
 </style>

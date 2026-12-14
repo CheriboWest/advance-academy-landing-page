@@ -20,38 +20,32 @@ const href = insight ? `/insights/${insight.id}/` : undefined;
 
 <article class:list={['insight', { 'insight--planned': !!planned }]} data-category={category}>
   <div class="insight__media" data-cat={category}>
-    {
-      insight?.data.thumbnail ? (
-        <Image
-          src={insight.data.thumbnail}
-          alt={insight.data.thumbnailAlt ?? ''}
-          widths={[400, 640, 900]}
-          sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
-          class="insight__img"
-        />
-      ) : (
-        <span class="insight__placeholder" aria-hidden="true">
-          {insightCategoryLabel(category)}
-        </span>
-      )
-    }
+    {insight?.data.thumbnail ? (
+      <Image
+        src={insight.data.thumbnail}
+        alt={insight.data.thumbnailAlt ?? ''}
+        widths={[400, 640, 900]}
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
+        class="insight__img"
+      />
+    ) : (
+      <span class="insight__placeholder" aria-hidden="true">
+        {insightCategoryLabel(category)}
+      </span>
+    )}
   </div>
   <div class="insight__body">
     <p class="insight__cat">{insightCategoryLabel(category)}</p>
-    <H class="insight__title">
-      {href ? <a href={href}>{title}</a> : title}
-    </H>
+    <H class="insight__title">{href ? <a href={href}>{title}</a> : title}</H>
     <p class="insight__summary">{summary}</p>
     <p class="insight__meta">
-      {
-        insight ? (
-          <time datetime={insight.data.publishedAt.toISOString()}>
-            {formatDate(insight.data.publishedAt)}
-          </time>
-        ) : (
-          <span class="badge badge--outline">In preparation</span>
-        )
-      }
+      {insight ? (
+        <time datetime={insight.data.publishedAt.toISOString()}>
+          {formatDate(insight.data.publishedAt)}
+        </time>
+      ) : (
+        <span class="badge badge--outline">In preparation</span>
+      )}
     </p>
   </div>
 </article>
