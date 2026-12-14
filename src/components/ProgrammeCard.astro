@@ -1,0 +1,158 @@
+---
+import Icon from './Icon.astro';
+import type { Programme } from '@/data/programmes';
+import { consultationHref } from '@/data/site';
+
+interface Props {
+  programme: Programme;
+  /** "summary" = homepage overview; "pricing" = full card with features and price. */
+  variant?: 'summary' | 'pricing';
+  headingLevel?: 'h2' | 'h3';
+}
+const { programme: p, variant = 'pricing', headingLevel: H = 'h3' } = Astro.props;
+/** Keep "1-to-1" on one line. */
+const nowrap = (t: string) =>
+  t
+    .replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c] as string)
+    .replace('1-to-1', '<span class="nw">1-to-1</span>');
+const enquire = `${consultationHref}?programme=${p.slug}#enquiry`;
+---
+
+<article
+  class:list={['prog', `prog--${variant}`, { 'prog--highlight': p.highlighted }]}
+  id={variant === 'pricing' ? p.slug : undefined}
+>
+  {p.badge && <span class="prog__badge badge badge--solid">{p.badge}</span>}
+  <p class="prog__format">{p.format}</p>
+  <H class="prog__name" set:html={nowrap(variant === 'summary' ? p.fullName : p.name)} />
+
+  {variant === 'pricing' && (
+    <div class="prog__price">
+      <span class="prog__amount">{p.price}</span>
+      <span class="prog__duration">
+        <Icon name="clock" size={16} />
+        {p.duration ?? 'Duration to be confirmed'}
+      </span>
+    </div>
+  )}
+
+  <p class="prog__summary">{variant === 'pricing' ? p.summary : p.description}</p>
+
+  {variant === 'pricing' && (
+    <>
+      <p class="prog__desc">{p.description}</p>
+      <h4 class="prog__inc">What's included</h4>
+      <ul role="list" class="check-list prog__features">
+        {p.features.map((f) => (
+          <li>
+            <Icon name="check" />
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <div class="prog__cta">
+    {variant === 'pricing' ? (
+      <a href={enquire} class:list={['btn btn--block', { 'btn--secondary': !p.highlighted }]}>
+        Enquire about {p.name}
+      </a>
+    ) : (
+      <a href={`/services/#${p.slug}`} class="link-arrow">
+        Learn more <span class="visually-hidden">about the {p.fullName}</span>
+        <Icon name="arrow-right" />
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .prog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xl) var(--space-l);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+  .prog--highlight {
+    border: 2px solid var(--teal);
+    box-shadow: var(--shadow-m);
+  }
+  .prog__badge {
+    position: absolute;
+    top: -0.75rem;
+    left: var(--space-l);
+  }
+  .prog__format {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+  .prog__name {
+    margin-top: 0.4rem;
+    color: var(--ocean);
+  }
+  .prog__name :global(.nw) {
+    white-space: nowrap;
+  }
+  .prog__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+    margin-top: var(--space-l);
+    padding-bottom: var(--space-l);
+    border-bottom: 1px solid var(--line);
+  }
+  .prog__amount {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .prog__duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+  .prog__summary {
+    margin-top: var(--space-m);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .prog--summary .prog__summary {
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+  .prog__desc {
+    margin-top: var(--space-s);
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .prog__inc {
+    margin-top: var(--space-l);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+  }
+  .prog__features {
+    margin-top: var(--space-s);
+  }
+  .prog__cta {
+    margin-top: auto;
+    padding-top: var(--space-l);
+  }
+</style>

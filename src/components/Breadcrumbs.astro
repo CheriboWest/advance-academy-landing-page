@@ -1,0 +1,75 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  items: Crumb[];
+  tone?: 'dark' | 'light';
+}
+const { items, tone = 'dark' } = Astro.props;
+const all: Crumb[] = [{ label: 'Home', href: '/' }, ...items];
+---
+
+<nav aria-label="Breadcrumb" class:list={['crumbs', { 'crumbs--light': tone === 'light' }]}>
+  <ol role="list">
+    {all.map((c, i) => (
+      <li>
+        {c.href && i < all.length - 1 ? (
+          <a href={c.href}>{c.label}</a>
+        ) : (
+          <span aria-current="page">{c.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: all.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}),
+    })),
+  })}
+/>
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+  }
+  .crumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.35rem;
+    opacity: 0.6;
+  }
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--teal);
+    text-decoration: underline;
+  }
+  .crumbs [aria-current] {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .crumbs--light {
+    color: var(--on-dark-muted);
+  }
+  .crumbs--light [aria-current] {
+    color: var(--white);
+  }
+  .crumbs--light a:hover {
+    color: var(--cyan);
+  }
+</style>

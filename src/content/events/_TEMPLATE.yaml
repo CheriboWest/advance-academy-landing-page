@@ -1,0 +1,10 @@
+# Copy to `2027-01-20-cv-workshop.yaml`. Files starting with "_" are ignored.
+# Past events are hidden automatically.
+title: 'UK CV Workshop for International Graduates'
+start: 2027-01-20T18:00:00Z # ISO date-time (UTC)
+end: 2027-01-20T19:30:00Z # optional
+format: online # online | in-person | hybrid
+location: 'Zoom' # optional
+description: 'What attendees will learn, in one or two sentences.'
+registrationUrl: 'https://example.com/register' # optional
+price: 'Free' # optional

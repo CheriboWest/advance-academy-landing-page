@@ -1,0 +1,49 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: { label: string; href?: string }[];
+  tone?: 'paper' | 'ocean';
+}
+const { eyebrow, title, lead, crumbs = [], tone = 'paper' } = Astro.props;
+const dark = tone === 'ocean';
+---
+
+<section class:list={['page-hero', `page-hero--${tone}`, { 'on-dark': dark }]}>
+  <div class="container">
+    {crumbs.length > 0 && <Breadcrumbs items={crumbs} tone={dark ? 'light' : 'dark'} />}
+    <div class="page-hero__body">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) clamp(3rem, 2rem + 4vw, 5.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .page-hero--paper {
+    background: var(--paper);
+  }
+  .page-hero--ocean {
+    background: var(--ocean);
+    border-bottom: 0;
+  }
+  .page-hero__body {
+    max-width: 820px;
+    margin-top: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  }
+  .page-hero__body > * + * {
+    margin-top: var(--space-l);
+  }
+  .page-hero h1 {
+    font-size: var(--step-5);
+  }
+</style>

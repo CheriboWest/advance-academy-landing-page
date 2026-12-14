@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import InsightsListing from '@/components/InsightsListing.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getInsights } from '@/lib/content';
+
+const insights = await getInsights();
+---
+
+<BaseLayout
+  title="Advance Insights: Career Advice for International Talent"
+  description="Practical career advice, recruitment intelligence and UK employment updates for international students, graduates and professionals."
+>
+  <PageHero
+    eyebrow="Career insights"
+    title="Advance Insights."
+    lead="Practical career advice, recruitment intelligence and UK employment updates for international talent."
+    crumbs={[{ label: 'Insights' }]}
+  />
+  <div class="section">
+    <div class="container">
+      <InsightsListing insights={insights} />
+    </div>
+  </div>
+  <CtaBand
+    title="Want advice specific to your situation?"
+    text="Articles cover the essentials. A consultation focuses on you."
+  />
+</BaseLayout>
