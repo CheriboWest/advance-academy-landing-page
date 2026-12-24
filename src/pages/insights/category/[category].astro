@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import InsightsListing from '@/components/InsightsListing.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getInsights } from '@/lib/content';
+import { insightCategories, type InsightCategory } from '@/data/taxonomy';
+
+export function getStaticPaths() {
+  return insightCategories.map((c) => ({ params: { category: c.slug }, props: { category: c } }));
+}
+
+interface Props {
+  category: { slug: InsightCategory; label: string };
+}
+const { category } = Astro.props;
+const insights = await getInsights();
+---
+
+<BaseLayout
+  title={`${category.label} | Advance Insights`}
+  description={`${category.label} articles from Advance Insights: practical career advice and UK employment updates for international talent.`}
+>
+  <PageHero
+    eyebrow="Advance Insights"
+    title={category.label}
+    lead="Practical career advice, recruitment intelligence and UK employment updates for international talent."
+    crumbs={[{ label: 'Insights', href: '/insights/' }, { label: category.label }]}
+  />
+  <div class="section">
+    <div class="container">
+      <InsightsListing insights={insights} current={category.slug} showEvents={false} />
+    </div>
+  </div>
+  <CtaBand />
+</BaseLayout>

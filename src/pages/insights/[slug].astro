@@ -1,0 +1,274 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import InsightCard from '@/components/InsightCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import { getInsights, formatDate, readingTime, type Insight } from '@/lib/content';
+import { insightCategoryLabel } from '@/data/taxonomy';
+import { consultationHref } from '@/data/site';
+
+export async function getStaticPaths() {
+  const insights = await getInsights();
+  return insights.map((insight) => {
+    const sameCat = insights.filter(
+      (i) => i.id !== insight.id && i.data.category === insight.data.category,
+    );
+    const others = insights.filter(
+      (i) => i.id !== insight.id && i.data.category !== insight.data.category,
+    );
+    return {
+      params: { slug: insight.id },
+      props: { insight, related: [...sameCat, ...others].slice(0, 3) },
+    };
+  });
+}
+
+interface Props {
+  insight: Insight;
+  related: Insight[];
+}
+const { insight, related } = Astro.props;
+const d = insight.data;
+const { Content, headings } = await render(insight);
+const minutes = readingTime(insight.body);
+const catLabel = insightCategoryLabel(d.category);
+const og = d.thumbnail
+  ? (await getImage({ src: d.thumbnail, width: 1200, height: 630, fit: 'cover', format: 'jpg' }))
+      .src
+  : undefined;
+const toc = headings.filter((h) => h.depth === 2);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.publishedAt.toISOString(),
+  dateModified: (d.updatedAt ?? d.publishedAt).toISOString(),
+  articleSection: catLabel,
+  author: { '@type': 'Person', name: d.author },
+  publisher: { '@id': new URL('/#organization', Astro.site).href },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  ...(og ? { image: new URL(og, Astro.site).href } : {}),
+};
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.summary}
+  type="article"
+  image={og}
+  imageAlt={d.thumbnailAlt}
+  publishedTime={d.publishedAt.toISOString()}
+  modifiedTime={d.updatedAt?.toISOString()}
+  noindex={d.draft}
+  jsonLd={articleLd}
+>
+  <article>
+    <header class="a-head">
+      <div class="container--narrow">
+        <Breadcrumbs
+          items={[
+            { label: 'Insights', href: '/insights/' },
+            { label: catLabel, href: `/insights/category/${d.category}/` },
+            { label: d.title },
+          ]}
+        />
+        {d.draft && <p class="a-draft">Draft: not visible on the live site</p>}
+        <a href={`/insights/category/${d.category}/`} class="eyebrow a-cat">
+          {catLabel}
+        </a>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+        <p class="a-meta">
+          <span>By {d.author}</span>
+          <time datetime={d.publishedAt.toISOString()}>{formatDate(d.publishedAt)}</time>
+          {d.updatedAt && <span>Updated {formatDate(d.updatedAt)}</span>}
+          <span>{minutes} min read</span>
+        </p>
+      </div>
+      {d.thumbnail && (
+        <div class="container a-hero-img">
+          <Image
+            src={d.thumbnail}
+            alt={d.thumbnailAlt ?? ''}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 1240px) 100vw, 1200px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )}
+    </header>
+
+    <div class="container a-layout">
+      {toc.length > 2 && (
+        <nav class="a-toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol role="list">
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <div class="prose a-body">
+        <Content />
+      </div>
+    </div>
+
+    <aside class="container--narrow a-cta" aria-label="Book a consultation">
+      <Icon name="message" size={28} />
+      <div>
+        <p>
+          <strong>Need advice for your own situation?</strong>
+        </p>
+        <p class="muted">A career consultation looks at your background, goals and options.</p>
+      </div>
+      <a href={consultationHref} class="btn">
+        Book a consultation
+      </a>
+    </aside>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section section--paper" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="related-title">Related insights</h2>
+          <a href="/insights/" class="link-arrow">
+            All insights <Icon name="arrow-right" />
+          </a>
+        </div>
+        <div class="related">
+          {related.map((r) => (
+            <InsightCard insight={r} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .a-head {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) var(--space-2xl);
+  }
+  .a-head .container--narrow > * + * {
+    margin-top: var(--space-l);
+  }
+  .a-cat {
+    margin-top: var(--space-2xl) !important;
+    text-decoration: none;
+  }
+  .a-head h1 {
+    font-size: var(--step-5);
+  }
+  .a-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+    font-size: 0.92rem;
+    color: var(--ink-subtle);
+  }
+  .a-draft {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    background: #fff4e5;
+    color: #7a4100;
+    border-radius: var(--radius-s);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .a-hero-img {
+    margin-top: var(--space-2xl);
+  }
+  .a-hero-img :global(img) {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+  }
+  .a-layout {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 720px) 1fr;
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-3xl);
+  }
+  .a-body {
+    grid-column: 2;
+  }
+  .a-toc {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    font-size: 0.9rem;
+  }
+  .a-toc p {
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
+    margin-bottom: var(--space-s);
+  }
+  .a-toc li + li {
+    margin-top: 0.5rem;
+  }
+  .a-toc a {
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .a-toc a:hover {
+    color: var(--teal);
+  }
+  .a-cta {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-l);
+    align-items: center;
+    margin-bottom: var(--space-3xl);
+    padding: var(--space-l) var(--space-xl);
+    border-radius: var(--radius-l);
+    background: var(--cyan-soft);
+  }
+  .a-cta :global(svg) {
+    color: var(--teal);
+  }
+  .related {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+  }
+  @media (max-width: 1100px) {
+    .a-layout {
+      grid-template-columns: minmax(0, 720px);
+      justify-content: center;
+    }
+    .a-body {
+      grid-column: 1;
+    }
+    .a-toc {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .related {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .a-cta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

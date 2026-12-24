@@ -1,0 +1,460 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import IntroVideo from '@/components/IntroVideo.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import Icon from '@/components/Icon.astro';
+import violet from '@/assets/images/avatars/founders/VioletDao.jpg';
+import conor from '@/assets/images/avatars/founders/ConorTerry.jpg';
+import { founder, coFounder } from '@/data/founder';
+import { stats } from '@/data/stats';
+import { consultationHref, site } from '@/data/site';
+import { getStories } from '@/lib/content';
+
+const storyCount = (await getStories()).length;
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/about/#violet', Astro.site).href,
+  name: founder.name,
+  jobTitle: founder.role,
+  worksFor: { '@id': new URL('/#organization', Astro.site).href },
+  knowsAbout: founder.expertise,
+  url: new URL('/about/', Astro.site).href,
+};
+---
+
+<BaseLayout
+  title="About Violet Dao, Founder & UK Career Coach"
+  description="Meet Violet Dao, founder of Advance Academy. A former international student who built a UK career and now coaches international graduates to do the same."
+  type="profile"
+  jsonLd={personLd}
+>
+  <!-- Profile hero -->
+  <section class="profile">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'About' }]} />
+      <div class="profile__grid">
+        <div class="profile__copy">
+          <p class="eyebrow">About me</p>
+          <h1>Hi, I'm Violet.</h1>
+          <p class="profile__role">{founder.role}, Advance Academy</p>
+          <p class="lead">{founder.heroIntro}</p>
+          <div class="btn-row">
+            <a href={consultationHref} class="btn btn--lg">
+              Book a consultation <Icon name="arrow-right" />
+            </a>
+            <a href="#story" class="btn btn--secondary btn--lg">
+              Read my story
+            </a>
+          </div>
+        </div>
+        <div class="profile__photo">
+          <Image
+            src={violet}
+            alt="Violet Dao, founder and UK career coach at Advance Academy"
+            widths={[360, 540, 720, 960]}
+            sizes="(max-width: 900px) 80vw, 440px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="section" id="story" aria-labelledby="story-title">
+    <div class="container story">
+      <div class="story__head">
+        <p class="eyebrow">My story</p>
+        <h2 id="story-title">I've navigated this journey. Now I help others navigate theirs.</h2>
+      </div>
+      <div class="story__body prose">
+        {founder.story.map((p) => (
+          <p>{p}</p>
+        ))}
+        {founder.summary.slice(0, 2).map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Advance Academy -->
+  <section class="section section--ocean on-dark why" aria-labelledby="why-title">
+    <div class="container why__grid">
+      <div class="stack-l">
+        <p class="eyebrow">Why Advance Academy</p>
+        <h2 id="why-title">Practical, personalised and transparent career support.</h2>
+        <p class="lead">{founder.whyFounded}</p>
+      </div>
+      <div>
+        <IntroVideo caption="Watch Violet introduce Advance Academy (2:42)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & expertise -->
+  <section class="section" aria-labelledby="experience-title">
+    <div class="container xp">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-title">Professional experience</h2>
+        <ol role="list" class="timeline">
+          {founder.experience.map((e) => (
+            <li>
+              <h3>{e.title}</h3>
+              <p class="timeline__org">{e.organisation}</p>
+              <p class="muted">{e.detail}</p>
+            </li>
+          ))}
+        </ol>
+
+        {founder.qualifications.length > 0 && (
+          <>
+            <h2 class="xp__sub">Qualifications</h2>
+            <ul role="list" class="quals">
+              {founder.qualifications.map((q) => (
+                <li>
+                  <Icon name="graduation" />
+                  <span>
+                    <strong>{q.title}</strong>
+                    {q.institution && <>, {q.institution}</>}
+                    {q.year && <span class="muted"> ({q.year})</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+      <div>
+        <p class="eyebrow">Expertise</p>
+        <h2>Areas of expertise</h2>
+        <ul role="list" class="expertise">
+          {founder.expertise.map((x) => (
+            <li>{x}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="section section--paper" aria-labelledby="philosophy-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Coaching philosophy</p>
+        <h2 id="philosophy-title">How I think about career coaching.</h2>
+      </div>
+      <ol role="list" class="philosophy">
+        {founder.philosophy.map((p, i) => (
+          <li>
+            <span class="philosophy__n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p class="muted">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Credibility -->
+  <section class="section section--tight" aria-labelledby="cred-title">
+    <div class="container cred">
+      <h2 id="cred-title" class="cred__title">
+        Progress you can measure.
+      </h2>
+      <dl class="cred__stats">
+        {stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <a href="/success-stories/" class="link-arrow">
+        Read {storyCount} mentee success stories <Icon name="arrow-right" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Advance Group -->
+  <section class="section section--paper group" aria-labelledby="group-title">
+    <div class="container group__grid">
+      <div class="stack">
+        <p class="eyebrow">{site.parentCompany}</p>
+        <h2 id="group-title">Part of {site.parentCompany}.</h2>
+        <p class="muted">
+          Advance Academy is part of {site.parentCompany}, which Violet co-founded to prepare and
+          empower ambitious people, and to help businesses find, hire and grow the talent they need.
+        </p>
+      </div>
+      <figure class="cofounder">
+        <Image
+          src={conor}
+          alt={`${coFounder.name}, ${coFounder.role}`}
+          width={160}
+          height={200}
+          fit="cover"
+          densities={[1, 2]}
+        />
+        <figcaption>
+          <strong>{coFounder.name}</strong>
+          <span class="cofounder__role">{coFounder.role}</span>
+          <span class="muted">{coFounder.bio}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CtaBand title="Ready to take the next step?" />
+</BaseLayout>
+
+<style>
+  .profile {
+    background: var(--paper);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 0;
+    overflow: hidden;
+  }
+  .profile__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: end;
+    margin-top: var(--space-xl);
+  }
+  .profile__copy {
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .profile__copy > * + * {
+    margin-top: var(--space-l);
+  }
+  .profile__role {
+    margin-top: var(--space-s);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--step-1);
+    color: var(--teal);
+  }
+  .profile__photo :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+  }
+  .story__head > * + * {
+    margin-top: var(--space-l);
+  }
+  .story__body p:first-child {
+    font-size: var(--step-1);
+    font-weight: 500;
+  }
+
+  .why__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+
+  .xp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+  }
+  .xp h2 {
+    margin-top: var(--space-s);
+    font-size: var(--step-3);
+  }
+  .xp__sub {
+    margin-top: var(--space-2xl) !important;
+  }
+  .timeline {
+    margin-top: var(--space-xl);
+    border-left: 2px solid var(--cyan);
+  }
+  .timeline li {
+    position: relative;
+    padding: 0 0 var(--space-xl) var(--space-xl);
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px var(--white);
+  }
+  .timeline h3 {
+    font-size: var(--step-1);
+  }
+  .timeline__org {
+    font-weight: 500;
+    color: var(--teal);
+    margin-block: 0.2rem 0.4rem;
+  }
+  .quals {
+    margin-top: var(--space-l);
+    display: grid;
+    gap: var(--space-s);
+  }
+  .quals li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: var(--space-s);
+  }
+  .quals :global(svg) {
+    color: var(--teal);
+  }
+  .expertise {
+    margin-top: var(--space-xl);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--line);
+  }
+  .expertise li {
+    padding: 0.8rem 0.75rem 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+  }
+
+  .philosophy {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+  .philosophy li {
+    padding-top: var(--space-l);
+    border-top: 3px solid var(--teal);
+  }
+  .philosophy__n {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .philosophy h3 {
+    margin-block: var(--space-s);
+  }
+
+  .cred {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    gap: var(--space-l) var(--space-2xl);
+  }
+  .cred__title {
+    font-size: var(--step-3);
+  }
+  .cred__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-l);
+  }
+  .cred__stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .cred__stats dd {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+  .cred__stats dt {
+    margin-top: var(--space-xs);
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+  .cred .link-arrow {
+    grid-column: 2;
+  }
+
+  .group__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: center;
+  }
+  .group h2 {
+    font-size: var(--step-3);
+  }
+  .cofounder {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--space-l);
+    align-items: start;
+    padding: var(--space-l);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+  }
+  .cofounder :global(img) {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+  }
+  .cofounder figcaption {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.95rem;
+  }
+  .cofounder strong {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+  .cofounder__role {
+    font-weight: 500;
+    color: var(--teal);
+  }
+
+  @media (max-width: 900px) {
+    .profile__grid,
+    .story,
+    .why__grid,
+    .xp,
+    .group__grid,
+    .cred {
+      grid-template-columns: 1fr;
+    }
+    .profile__copy {
+      padding-bottom: 0;
+    }
+    .profile__photo {
+      max-width: 420px;
+    }
+    .philosophy {
+      grid-template-columns: 1fr;
+    }
+    .cred .link-arrow {
+      grid-column: auto;
+    }
+  }
+  @media (max-width: 560px) {
+    .expertise {
+      grid-template-columns: 1fr;
+    }
+    .cred__stats {
+      grid-template-columns: 1fr;
+    }
+    .cofounder {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
