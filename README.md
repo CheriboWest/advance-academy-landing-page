@@ -1,6 +1,8 @@
 # Advance Academy website
 
-Multi-page marketing website for Advance Academy (UK career coaching for international students and graduates).
+Multi-page marketing website for Advance Academy. The homepage introduces the Advance Academy AI Career Toolkit;
+the tools themselves run in the separate Advance Academy app (`PUBLIC_APP_URL`). The other pages cover coaching,
+success stories, insights and resources.
 Built with [Astro](https://astro.build) as a fully static site, deployed on Vercel.
 
 The original single-page landing page is preserved at `docs/legacy/landing-page-v1.html`.
@@ -39,6 +41,7 @@ See `.env.example`. None are secrets; `PUBLIC_*` values end up in the built HTML
 | `SITE_URL`             | Canonical origin for canonical URLs, Open Graph and the sitemap                             |
 | `PUBLIC_FORM_ENDPOINT` | JSON POST endpoint for the consultation form. Empty → form opens a pre-filled email instead |
 | `PUBLIC_BOOKING_URL`   | Optional scheduling link; adds a "Choose a time" card on Book Consultation                  |
+| `PUBLIC_APP_URL`       | Tools app the homepage links to (default `https://advanceacademy.vercel.app`)               |
 | `SHOW_DRAFTS`          | `true` renders `draft: true` content in a build (review only)                               |
 
 ## Project structure
