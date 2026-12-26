@@ -38,6 +38,19 @@ honest "in preparation" state, or uses a neutral placeholder.
 - [ ] Downloadable files for the 5 free resources (all marked "In preparation").
 - [ ] Workshops and events (date, format, registration link).
 
+## AI Career Toolkit homepage
+
+- [ ] **14-day free trial.** The tools app has no time-limited trial: new sign-ups at `/register` get a free
+      trial account (credit-limited) that the team approves. The homepage therefore says "Start your free
+      trial" without promising 14 days. To advertise "your first 14 days are on us", the app needs a 14-day
+      trial first; then the copy can be added in `src/pages/index.astro`.
+- [ ] **Deep links for signed-out visitors.** Dream Company Finder, Outreach & Networking and AI Interview
+      Prep exist only as `/?view=…` in the app. The app's sign-in redirect drops the destination for `/`, so a
+      signed-out visitor lands on the dashboard after signing in, not on the tool. Fix in the app
+      (`middleware.ts`: keep `next` when the path is `/` with a query) or give these tools their own routes.
+- [ ] The client's reference screenshot was not available to the developer; the layout follows the written brief.
+- [ ] The header button still says "Book a consultation" on every page. Change it if the toolkit should lead.
+
 ## Integrations
 
 - [ ] **Form endpoint** (`PUBLIC_FORM_ENDPOINT`), e.g. a Formspree form. Without it, the form opens a pre-filled email.
