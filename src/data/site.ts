@@ -41,6 +41,7 @@ export const nav = [
   { label: 'Success Stories', href: '/success-stories/' },
   { label: 'Insights', href: '/insights/' },
   { label: 'Resources', href: '/resources/' },
+  { label: 'AI Career Toolkit', href: '/ai-career-toolkit/' },
 ] as const;
 
 export const consultationHref = '/book-consultation/';
