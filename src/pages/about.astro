@@ -18,10 +18,11 @@ import { consultationHref, site } from '@/data/site';
 import { getStories } from '@/lib/content';
 
 const stories = await getStories();
+/** Featured stories first, then the rest in order; the carousel shows 12. */
 const featured = [
   ...stories.filter((s) => s.data.featured),
   ...stories.filter((s) => !s.data.featured),
-];
+].slice(0, 12);
 
 /** Photos supplied by Violet (from her Facebook photos, via the website-changes document). */
 const gallery = [

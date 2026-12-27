@@ -16,7 +16,7 @@ stats:
     label: 'Job offer'
 highlight: 'Led to Skilled Worker visa sponsorship'
 featured: true
-order: 8
+order: 19
 background:
   - 'MSc Business Analytics, UK'
   - '1+ year as an Audit Associate at EY Vietnam'

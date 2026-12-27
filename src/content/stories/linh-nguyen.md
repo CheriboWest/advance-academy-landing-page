@@ -17,7 +17,7 @@ stats:
     label: 'Job offer'
 highlight: 'Offer from the very first full-time interview'
 featured: false
-order: 10
+order: 24
 background:
   - 'MSc Business Strategy and Innovation Management, UK'
   - "3 years' experience in business development and marketing"

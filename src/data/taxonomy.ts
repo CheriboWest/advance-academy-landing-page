@@ -43,6 +43,11 @@ export const storySectors = [
   { slug: 'retail-management', label: 'Retail & Management' },
   { slug: 'operations-administration', label: 'Operations & Administration' },
   { slug: 'technology-product', label: 'Technology & Product' },
+  { slug: 'strategy-consulting', label: 'Strategy & Consulting' },
+  { slug: 'design-creative', label: 'Design & Creative' },
+  { slug: 'events-community', label: 'Events & Community' },
+  { slug: 'people-hr', label: 'HR & Recruitment' },
+  { slug: 'customer-service', label: 'Customer Service' },
   { slug: 'other', label: 'Other' },
 ] as const;
 
@@ -55,6 +60,7 @@ export const storyOutcomes = [
   { slug: 'full-time-role', label: 'Full-time role' },
   { slug: 'graduate-scheme', label: 'Graduate scheme' },
   { slug: 'internship-placement', label: 'Internship / placement' },
+  { slug: 'part-time-role', label: 'Part-time role' },
   { slug: 'sponsored-role', label: 'Visa-sponsored role' },
 ] as const;
 

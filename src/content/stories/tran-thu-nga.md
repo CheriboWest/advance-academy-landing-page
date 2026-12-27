@@ -16,7 +16,7 @@ stats:
   - value: '1'
     label: 'Job offer'
 featured: false
-order: 7
+order: 18
 background:
   - 'MSc International Taxation & Finance, UK'
   - "7+ years' experience in tax and consulting in Vietnam"

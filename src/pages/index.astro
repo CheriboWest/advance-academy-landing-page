@@ -18,12 +18,15 @@ import { tools, trialLabel, jobSearchHref } from '@/data/toolkit';
 import { getStories, getInsights, getUpcomingEvents, formatDate } from '@/lib/content';
 
 const stories = await getStories();
+/** Featured stories first, then the rest in order; the carousel shows 12. */
 const featured = [
   ...stories.filter((s) => s.data.featured),
   ...stories.filter((s) => !s.data.featured),
-];
-/** Employers named in published success stories, in story order. */
-const employers = [...new Set(stories.map((s) => s.data.employer).filter(Boolean))] as string[];
+].slice(0, 12);
+/** Employers named in published success stories, in story order (first 18). */
+const employers = (
+  [...new Set(stories.map((s) => s.data.employer).filter(Boolean))] as string[]
+).slice(0, 18);
 const insights = (await getInsights()).slice(0, 3);
 const events = (await getUpcomingEvents()).slice(0, 2);
 const toolById = Object.fromEntries(tools.map((t) => [t.id, t]));

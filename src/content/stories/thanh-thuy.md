@@ -16,7 +16,7 @@ stats:
   - value: '1'
     label: 'Job offer'
 featured: true
-order: 2
+order: 16
 background:
   - 'MSc Strategic Retailing, UK'
   - "2+ years' experience in sales and retail"

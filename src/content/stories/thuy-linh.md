@@ -17,7 +17,7 @@ stats:
     label: 'Job offer'
 highlight: 'Offer secured 6 months before the Graduate Visa ended'
 featured: false
-order: 4
+order: 20
 background:
   - 'MSc Management & Marketing, UK'
   - "3+ years' experience in sales and business development"

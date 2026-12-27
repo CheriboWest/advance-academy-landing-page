@@ -48,6 +48,7 @@ const orgLd = {
   name: site.name,
   description: site.description,
   url: new URL('/', Astro.site).href,
+  logo: new URL('/brand/advance-academy-logo.png', Astro.site).href,
   email: site.contactEmail,
   areaServed: 'GB',
   parentOrganization: { '@type': 'Organization', name: site.parentCompany },
@@ -71,7 +72,8 @@ const ldItems = [orgLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] :
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#003D54" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />

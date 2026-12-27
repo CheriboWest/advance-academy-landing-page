@@ -6,9 +6,9 @@ honest "in preparation" state, or uses a neutral placeholder.
 
 ## Brand
 
-- [ ] **Logo file** (SVG preferred). The website-changes document asks for "our current logo", but no
-      logo file exists in this repository or the tools app. The site uses a text wordmark until then.
-      Favicon and social-share image should be updated at the same time.
+- [x] Logo supplied (December 2026) and used in the header, footer, favicon and social-share image.
+- [ ] **Vector logo** (SVG) if available. The current files were extracted from a 1080px image; an SVG would be
+      sharper at every size.
 - [ ] **Company logos** for the home page employer showcase (e.g. Optical Express, UNIQLO). Employer names are
       shown as text; logos need the files and permission to display them.
 
@@ -31,9 +31,14 @@ honest "in preparation" state, or uses a neutral placeholder.
 
 ## Success stories (spec target: ~60)
 
-- [ ] 10 stories are published, taken from the old site's data. The document links to the full
-      testimonials in Canva, which needs a Canva login. Please export it (PDF or images) or share it so the
-      remaining stories (and employers such as M&G from the example) can be added.
+- [x] 60 stories are published, translated from the testimonials PDF (December 2026).
+- [ ] **Please confirm two merges.** Tố Phương appears twice in the PDF (Vintage.com, then Space and Time) and is
+      shown as one story with both offers. "Vu Ngoc" (London Business School) and "Ngoc Vu" (The Social Company)
+      have the same degree and are shown as one person; split them if they are different mentees.
+- [ ] **Photos missing** for Huong Phung and Minh Thu (their PDF pages have no portrait); initials are shown.
+- [ ] Possible copy slips in the PDF, used as written: Mai Vu's background repeats Mai Phuong's degree (her story
+      says she was an MBA student); Anh Dao and My Anh share an identical background, as do Trang Nguyen and
+      Chau Anh; Linh Hoang's story mentions 4 years of experience against 2 in her background (the 4 was omitted).
 - [ ] For each, the fuller case-study sections where available: challenges, objectives, approach, outcome.
 - [ ] **Testimonial quotes**, only with written permission from the mentee.
 - [ ] Photo permission for every mentee photo shown (including the existing 10).

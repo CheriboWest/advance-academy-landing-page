@@ -17,7 +17,7 @@ stats:
     label: 'Applications sent'
 highlight: 'Offer received while still studying'
 featured: false
-order: 9
+order: 23
 background:
   - "Master's in Digital Strategy and Information Systems, UK"
   - "3+ years' experience as a Product Owner / Product Manager"

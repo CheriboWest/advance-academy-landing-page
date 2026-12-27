@@ -16,7 +16,7 @@ stats:
   - value: '1'
     label: 'Job offer'
 featured: true
-order: 1
+order: 11
 background:
   - 'MSc Business Analytics, UK'
   - "3+ years' experience in data analytics"

@@ -16,7 +16,7 @@ stats:
   - value: '1'
     label: 'Job offer'
 featured: false
-order: 3
+order: 17
 background:
   - 'MSc Economics and Data Science, UK'
   - "3+ years' experience in sales, business development and administration"

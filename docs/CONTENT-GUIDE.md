@@ -57,9 +57,9 @@ These are TypeScript data files in `src/data/`:
 
 ## Logo
 
-The header and footer currently use a text wordmark (`src/components/Logo.astro`). To use the official
-logo, add the SVG/PNG to `src/assets/images/` and replace the markup in `Logo.astro` with an `<Image>`
-(keep `alt="Advance Academy"`). Replace `public/favicon.svg` and `public/og/advance-academy.jpg` too.
+The logo lives in `src/assets/brand/` (`logo-teal.png` for light backgrounds, `logo-white.png` for dark) and is
+rendered by `src/components/Logo.astro`. The favicon (`public/favicon.png`, `public/apple-touch-icon.png`) uses the
+logo's mountain icon on brand teal, and `public/og/advance-academy.jpg` is the social-share image.
 
 ## Consultation form
 

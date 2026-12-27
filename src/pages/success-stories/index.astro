@@ -32,6 +32,25 @@ const itemListLd = {
     crumbs={[{ label: 'Success Stories' }]}
   />
 
+  <section class="facts" aria-labelledby="facts-title">
+    <div class="container facts__inner">
+      <h2 id="facts-title" class="facts__title">
+        <span class="facts__big">100%</span> of our mentees
+      </h2>
+      <ol role="list" class="facts__list">
+        <li>
+          <span class="facts__n">01</span> Received at least 5 interview invitations
+        </li>
+        <li>
+          <span class="facts__n">02</span> Started with no hands-on work experience in the UK
+        </li>
+        <li>
+          <span class="facts__n">03</span> Faced visa-related obstacles
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="stories-title">
     <div class="container">
       <h2 id="stories-title" class="visually-hidden">
@@ -55,6 +74,56 @@ const itemListLd = {
 </BaseLayout>
 
 <style>
+  .facts {
+    background: var(--ocean);
+    color: var(--white);
+    padding-block: var(--space-xl);
+  }
+  .facts__inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .facts__title {
+    display: grid;
+    font-size: var(--step-1);
+    color: var(--white);
+  }
+  .facts__big {
+    font-size: var(--step-5);
+    line-height: 1;
+    color: var(--gold);
+  }
+  .facts__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+  .facts__list li {
+    display: grid;
+    gap: 0.3rem;
+    padding-left: var(--space-m);
+    border-left: 2px solid rgb(212 175 55 / 0.6);
+    color: var(--on-dark-muted);
+  }
+  .facts__n {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .stories-count {
+    margin-bottom: var(--space-l);
+    font-size: var(--step-2);
+  }
+  @media (max-width: 860px) {
+    .facts__inner,
+    .facts__list {
+      grid-template-columns: 1fr;
+    }
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

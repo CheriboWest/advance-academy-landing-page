@@ -17,7 +17,7 @@ stats:
     label: 'Job offer'
 highlight: '10+ interviews within 2 weeks of graduating'
 featured: false
-order: 5
+order: 21
 background:
   - 'MSc Marketing and Analytics, UK'
   - "2 years' experience in digital marketing and performance analysis"

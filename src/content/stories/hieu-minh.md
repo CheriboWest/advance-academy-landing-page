@@ -17,7 +17,7 @@ stats:
     label: 'Internship offers'
 highlight: 'Both offers received before graduating'
 featured: false
-order: 6
+order: 22
 background:
   - "Master's in Business Analytics, BI Norwegian Business School"
   - "3 years' experience in customer experience and market research at Techcombank"
