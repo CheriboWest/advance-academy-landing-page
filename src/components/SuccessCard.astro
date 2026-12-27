@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { Story } from '@/lib/content';
 import Icon from './Icon.astro';
 import { sectorLabel, outcomeLabel } from '@/data/taxonomy';
+import { employerLogo } from '@/lib/employers';
 
 interface Props {
   story: Story;
@@ -21,6 +22,7 @@ const href = link === 'list' ? `/success-stories/#${anchor}` : `/success-stories
 const locations: Record<string, string> = { UK: 'United Kingdom' };
 const location = locations[d.location] ?? d.location;
 const [degree, ...experience] = d.background;
+const logo = employerLogo(d.employer);
 const initials = d.name
   .split(/\s+/)
   .map((p) => p[0])
@@ -31,7 +33,19 @@ const initials = d.name
 <article class:list={['sc', `sc--${link}`]} id={link === 'detail' ? anchor : undefined}>
   <div class="sc__head">
     <p class="sc__employer">
-      <Icon name={d.employer ? 'building' : 'briefcase'} size={18} />
+      {logo ? (
+        <span class="sc__logo">
+          <Image
+            src={logo}
+            alt=""
+            height={26}
+            width={Math.round((logo.width / logo.height) * 26)}
+            densities={[1, 2]}
+          />
+        </span>
+      ) : (
+        <Icon name={d.employer ? 'building' : 'briefcase'} size={18} />
+      )}
       <span>{d.employer ?? sectorLabel(d.sector)}</span>
     </p>
     <H class="sc__role">
@@ -143,10 +157,27 @@ const initials = d.name
       radial-gradient(18rem 8rem at 100% 0%, rgb(212 175 55 / 0.16), transparent 70%), var(--ocean);
     color: var(--white);
   }
+  .sc__logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    height: 34px;
+    min-width: 34px;
+    max-width: 96px;
+    padding: 4px;
+    border-radius: var(--radius-s);
+    background: var(--white);
+  }
+  .sc__logo :global(img) {
+    width: auto;
+    max-width: 88px;
+    height: 26px;
+    object-fit: contain;
+  }
   .sc__employer {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.55rem;
     color: var(--gold);
     font-weight: 700;
     font-size: var(--step--1);

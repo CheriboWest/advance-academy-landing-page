@@ -16,6 +16,8 @@ import { programmes, specialistSupport } from '@/data/programmes';
 import { plannedInsights } from '@/data/taxonomy';
 import { tools, trialLabel, jobSearchHref } from '@/data/toolkit';
 import { getStories, getInsights, getUpcomingEvents, formatDate } from '@/lib/content';
+import { employerLogo } from '@/lib/employers';
+import { Image } from 'astro:assets';
 
 const stories = await getStories();
 /** Featured stories first, then the rest in order; the carousel shows 12. */
@@ -23,10 +25,11 @@ const featured = [
   ...stories.filter((s) => s.data.featured),
   ...stories.filter((s) => !s.data.featured),
 ].slice(0, 12);
-/** Employers named in published success stories, in story order (first 18). */
-const employers = (
-  [...new Set(stories.map((s) => s.data.employer).filter(Boolean))] as string[]
-).slice(0, 18);
+/** Employers named in published success stories that have a logo, in story order (first 18). */
+const employers = ([...new Set(stories.map((s) => s.data.employer).filter(Boolean))] as string[])
+  .map((name) => ({ name, logo: employerLogo(name) }))
+  .filter((e) => e.logo)
+  .slice(0, 18);
 const insights = (await getInsights()).slice(0, 3);
 const events = (await getUpcomingEvents()).slice(0, 2);
 const toolById = Object.fromEntries(tools.map((t) => [t.id, t]));
@@ -85,8 +88,17 @@ const workspace = [
         <ul role="list" class="employers__list">
           {employers.map((e) => (
             <li>
-              <Icon name="building" size={20} />
-              <span>{e}</span>
+              {e.logo && (
+                <Image
+                  src={e.logo}
+                  alt=""
+                  height={44}
+                  width={Math.round((e.logo.width / e.logo.height) * 44)}
+                  densities={[1, 2]}
+                  class="employers__logo"
+                />
+              )}
+              <span>{e.name}</span>
             </li>
           ))}
         </ul>
@@ -303,7 +315,7 @@ const workspace = [
             prepare for interviews, all in one intelligent career workspace.
           </p>
           <div class="btn-row">
-            <a href="/ai-career-toolkit/" class="btn btn--gold btn--lg">
+            <a href="/resources/" class="btn btn--gold btn--lg">
               Explore the Career Toolkit <Icon name="arrow-right" />
             </a>
           </div>
@@ -418,8 +430,11 @@ const workspace = [
     font-weight: 700;
     color: var(--ocean);
   }
-  .employers__list :global(svg) {
-    color: var(--gold-ink);
+  .employers__logo {
+    width: auto;
+    max-width: 120px;
+    height: 44px;
+    object-fit: contain;
   }
   .employers__cta {
     margin-top: var(--space-xl);

@@ -73,11 +73,3 @@ export const sectorLabel = (slug: string) =>
   storySectors.find((s) => s.slug === slug)?.label ?? slug;
 export const outcomeLabel = (slug: string) =>
   storyOutcomes.find((s) => s.slug === slug)?.label ?? slug;
-
-export const resourceTypeLabels: Record<string, string> = {
-  'career-guide': 'Career guide',
-  'cv-template': 'CV template',
-  checklist: 'Job-search checklist',
-  'interview-preparation': 'Interview preparation',
-  'visa-sponsorship': 'Visa sponsorship',
-};

@@ -32,11 +32,10 @@ Files whose names start with `_` (the `_TEMPLATE` files) are never published.
 5. Once a real article is published on a "planned" topic, remove that topic from `plannedInsights`
    in `src/data/taxonomy.ts`.
 
-## Free resources — `src/content/resources/*.yaml`
+## Resources page (AI Career Toolkit)
 
-- `status: in-preparation` shows the resource as "In preparation" with no download.
-- To publish a download: put the file in `public/downloads/`, set `status: available` and
-  `file: /downloads/file-name.pdf`. The build rejects `available` without a `file`.
+`/resources/` introduces the AI Career Toolkit. Tool names, descriptions and links are in `src/data/toolkit.ts`;
+the page itself is `src/pages/resources.astro`.
 
 ## Workshops and events — `src/content/events/*.yaml`
 

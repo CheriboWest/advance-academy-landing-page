@@ -84,34 +84,6 @@ const insights = defineCollection({
 });
 
 /* ------------------------------------------------------------------ */
-/* Free resources                                                      */
-/* ------------------------------------------------------------------ */
-const resources = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.{yaml,yml}', base: './src/content/resources' }),
-  schema: z
-    .object({
-      title: z.string(),
-      type: z.enum([
-        'career-guide',
-        'cv-template',
-        'checklist',
-        'interview-preparation',
-        'visa-sponsorship',
-      ]),
-      description: z.string(),
-      /** Only "available" resources show a download button. */
-      status: z.enum(['available', 'in-preparation']),
-      /** Path under /public (e.g. /downloads/cv-template.docx) or an external URL. */
-      file: z.string().optional(),
-      fileFormat: z.string().optional(),
-      order: z.number().default(100),
-    })
-    .refine((r) => r.status !== 'available' || !!r.file, {
-      message: 'An "available" resource must have a file or URL.',
-    }),
-});
-
-/* ------------------------------------------------------------------ */
 /* Workshops & events                                                  */
 /* ------------------------------------------------------------------ */
 const events = defineCollection({
@@ -128,4 +100,4 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { stories, insights, resources, events };
+export const collections = { stories, insights, events };

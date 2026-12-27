@@ -24,11 +24,6 @@ export async function getUpcomingEvents(now = new Date()) {
     .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf());
 }
 
-export async function getResources() {
-  const all = await getCollection('resources');
-  return all.sort((a, b) => a.data.order - b.data.order);
-}
-
 export const formatDate = (d: Date, opts: Intl.DateTimeFormatOptions = {}) =>
   d.toLocaleDateString('en-GB', {
     day: 'numeric',
