@@ -10,6 +10,12 @@ photo: '../../assets/images/avatars/success-story/HieuMinh.jpg'
 photoAlt: 'Portrait of Hieu Minh'
 coachingDuration: '2 weeks'
 outcomeSummary: '2 weeks of coaching, 2 internship offers before graduating'
+stats:
+  - value: '2'
+    label: 'Weeks of coaching'
+  - value: '2'
+    label: 'Internship offers'
+highlight: 'Both offers received before graduating'
 featured: false
 order: 6
 background:

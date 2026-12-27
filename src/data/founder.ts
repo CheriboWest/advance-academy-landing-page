@@ -1,14 +1,9 @@
 /**
  * Founder profile content.
  *
- * Sources:
- * - The existing landing page ("Our story" and the founder bios).
- * - The specification's homepage reference ("Meet Violet", hero copy).
- * - The specification's business overview (services and expertise areas).
- *
- * Qualifications, employer names, dates and certifications were not supplied.
- * Those arrays are empty, and the About page hides a section until it has
- * entries.
+ * Basic details and areas of expertise (from the specification's business
+ * overview), plus the founders' "Get to know me" Q&A from the
+ * website-changes document.
  */
 
 export const founder = {
@@ -16,40 +11,7 @@ export const founder = {
   firstName: 'Violet',
   role: 'Founder & UK Career Coach',
 
-  heroIntro:
-    "I'm Violet, founder and career coach at Advance Academy. I help international students, graduates and professionals navigate the UK job market with personalised career strategies, practical training and ongoing support.",
-
-  summary: [
-    'As a former international student and a professional with experience across different industries, I understand the realities of building a career in a competitive and unfamiliar employment market.',
-    'My approach to career coaching combines academic knowledge, practical professional experience and insights developed through supporting international students and graduates throughout their job-search journeys.',
-    "That's why I founded Advance Academy, to provide international talent with practical, personalised and transparent career support.",
-  ],
-
-  story: [
-    'I came to the UK from Vietnam as an international student, with a dream to change my life and build a better future.',
-    'I quickly realised how overwhelming, and at times unfair, that journey could be. Despite their hard work, talented people kept getting overlooked.',
-    'After landing a marketing position at one of the biggest insurance companies in Europe, I started coaching and mentoring students and professionals to help them do the same.',
-  ],
-
-  /** Professional experience entries supplied by the founder. */
-  experience: [
-    {
-      title: 'Marketing',
-      organisation: 'One of the largest insurance companies in Europe',
-      detail: 'Built a UK career in marketing after arriving as an international student.',
-    },
-    {
-      title: 'Founder & Career Coach',
-      organisation: 'Advance Academy',
-      detail:
-        'Coaching and mentoring international students, graduates and early-career professionals through the UK recruitment process.',
-    },
-  ],
-
-  /** Formal qualifications. Add entries when supplied (degree, institution, year, certifications). */
-  qualifications: [] as { title: string; institution?: string; year?: string }[],
-
-  /** Areas of expertise, from the specification's business overview. */
+  /** Areas of expertise, from the specification's business overview. Used in structured data. */
   expertise: [
     'Career coaching and career strategy',
     'Graduate Scheme applications',
@@ -64,29 +26,138 @@ export const founder = {
     'Visa sponsorship job-search strategies',
     'Career transitions',
   ],
-
-  philosophy: [
-    {
-      title: 'Practical over generic',
-      text: 'Guidance should be actionable and grounded in how UK recruitment actually works, not recycled motivational advice.',
-    },
-    {
-      title: 'Strategy before volume',
-      text: "The solution isn't always to send more applications. Sometimes, it's about changing your approach.",
-    },
-    {
-      title: 'Personal and transparent',
-      text: 'Every career journey is different. Support should reflect your experience, circumstances and objectives, with honest advice about your options.',
-    },
-  ],
-
-  whyFounded:
-    'I built Advance Academy because I have been on the other side of the gap. Talented international students and graduates often have the skills employers need. What they lack is a clear understanding of the UK market and a strategy to show their value. Advance Academy exists to close that gap with practical, personalised and transparent career support.',
 };
 
-/** Co-founder of Advance Group, from the existing landing page. */
-export const coFounder = {
+/**
+ * "Get to know me" Q&A blocks for the founders. Copy supplied in the
+ * website-changes document (December 2026). One answer in Violet's set was cut
+ * off in the source ("…approach decision-makers, build professional"); it ends
+ * at the last complete phrase until the full sentence is supplied.
+ */
+export interface QaItem {
+  question: string;
+  /** Paragraphs. */
+  answer: string[];
+  /** Optional bullet list after the paragraphs. */
+  list?: string[];
+}
+
+export interface FounderProfile {
+  id: string;
+  name: string;
+  firstName: string;
+  title: string;
+  headline: string;
+  intro: string;
+  connect: {
+    label: string;
+    href: string;
+    icon: 'linkedin' | 'facebook' | 'instagram' | 'youtube' | 'mail';
+  }[];
+  qa: QaItem[];
+}
+
+export const violetProfile: FounderProfile = {
+  id: 'violet',
+  name: 'Violet Dao',
+  firstName: 'Violet',
+  title: 'Founder & Career Development Coach',
+  headline: "I've been on your side of the hiring process.",
+  intro:
+    'Now I help others understand the job market, develop their potential and build careers on their own terms.',
+  connect: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/violet-dao/', icon: 'linkedin' },
+    { label: 'Facebook', href: 'https://www.facebook.com/tuong.vi.ao', icon: 'facebook' },
+    { label: 'Instagram', href: 'https://www.instagram.com/violet_career/', icon: 'instagram' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@Violet_Dao', icon: 'youtube' },
+    { label: 'violetdao.work@gmail.com', href: 'mailto:violetdao.work@gmail.com', icon: 'mail' },
+  ],
+  qa: [
+    {
+      question: 'Why did you become a career coach?',
+      answer: [
+        "I wanted to bridge the gap between what we're taught about building a career and what actually works in the job market. Having navigated different industries, career transitions and an unfamiliar employment market myself, I realised how much difference the right guidance can make.",
+      ],
+    },
+    {
+      question: 'What makes your approach different?',
+      answer: [
+        "I don't simply help people write better CVs. I teach them how employers make hiring decisions, how to identify the right opportunities and how to approach decision-makers.",
+      ],
+    },
+    {
+      question: 'Can you help me if I feel stuck in my career?',
+      answer: [
+        "Absolutely. Whether you're looking for your first job, changing industries, struggling to secure interviews or trying to progress professionally, we start by understanding your individual challenges and developing a practical roadmap.",
+      ],
+    },
+    {
+      question: 'What experience do you bring?',
+      answer: [
+        'My expertise comes from both building my own career and helping hundreds of others build theirs. With 7+ years of professional experience across multiple industries and international markets, three years of entrepreneurship and 500+ job seekers personally coached, I bring a perspective that goes beyond traditional career advice.',
+        'I understand both sides of the employment journey: what businesses need and what job seekers need to succeed.',
+      ],
+    },
+    {
+      question: 'What do you believe makes someone employable?',
+      answer: [
+        "Not just qualifications. It's a combination of relevant skills, commercial awareness, professional communication, self-awareness and the ability to demonstrate your value to the right people.",
+      ],
+    },
+    {
+      question: 'What will I teach you?',
+      answer: ["What I'll teach you that qualifications alone can't:"],
+      list: [
+        'Think like a hiring manager',
+        'Create your own opportunities',
+        'Master professional conversations',
+        'Know and negotiate your value',
+        'Build skills for long-term success',
+      ],
+    },
+  ],
+};
+
+export const conorProfile: FounderProfile = {
+  id: 'conor',
   name: 'Conor Terry',
-  role: 'Co-Founder, Advance Group',
-  bio: 'With 10+ years across finance, sales and recruitment, Conor is the strategist behind the scenes, building systems and relationships that place the right people in the right roles.',
+  firstName: 'Conor',
+  title: 'Co-Founder & Business Strategy Coach',
+  headline: 'To get ahead in your career, learn to think like a business.',
+  intro:
+    'I help job seekers understand what drives hiring decisions, build strategic relationships and communicate their value to employers.',
+  /** No profile links supplied for Conor yet. */
+  connect: [],
+  qa: [
+    {
+      question: 'What experience do you bring?',
+      answer: [
+        "With over 10 years of experience across finance, sales and recruitment, I've developed a commercial understanding of how businesses operate, build relationships and identify the right talent. At Advance Academy, I bring these perspectives together to develop strategies, systems and connections that help job seekers access the right opportunities.",
+      ],
+    },
+    {
+      question: 'What do employers really look for when hiring?',
+      answer: [
+        "Employers aren't simply looking for someone who meets every requirement in a job description. They're looking for people who understand their business needs, solve problems and contribute to their objectives. I help job seekers understand that commercial perspective and demonstrate their potential value.",
+      ],
+    },
+    {
+      question: 'How can business and sales strategies help my job search?',
+      answer: [
+        'A successful job search shares many principles with business development: identifying the right people, understanding their needs, communicating your value and building trust. I help job seekers apply these techniques to strategic outreach, professional conversations, relationship building and negotiation.',
+      ],
+    },
+    {
+      question: 'What makes a strong candidate commercially valuable?',
+      answer: [
+        'It’s the ability to connect your skills to what a business actually needs. Commercial awareness, problem-solving, adaptability and effective communication can make you stand out beyond your qualifications and technical experience.',
+      ],
+    },
+    {
+      question: 'How do you help create better career opportunities?',
+      answer: [
+        'My role is to help build the strategies, systems and professional relationships behind Advance Academy. By combining recruitment insights with business intelligence, we help job seekers become more targeted, proactive and effective in pursuing opportunities.',
+      ],
+    },
+  ],
 };

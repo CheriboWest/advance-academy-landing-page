@@ -1,0 +1,306 @@
+---
+import { Image } from 'astro:assets';
+import type { Story } from '@/lib/content';
+import Icon from './Icon.astro';
+import { sectorLabel, outcomeLabel } from '@/data/taxonomy';
+
+interface Props {
+  story: Story;
+  headingLevel?: 'h2' | 'h3';
+  /**
+   * Where the card leads. "list" (home and About): the whole card opens the
+   * success stories page at this story. "detail" (success stories page): a
+   * "Read the full story" link to the story's own page.
+   */
+  link?: 'list' | 'detail';
+}
+const { story, headingLevel: H = 'h3', link = 'detail' } = Astro.props;
+const d = story.data;
+const anchor = `story-${story.id}`;
+const href = link === 'list' ? `/success-stories/#${anchor}` : `/success-stories/${story.id}/`;
+const locations: Record<string, string> = { UK: 'United Kingdom' };
+const location = locations[d.location] ?? d.location;
+const [degree, ...experience] = d.background;
+const initials = d.name
+  .split(/\s+/)
+  .map((p) => p[0])
+  .join('')
+  .slice(0, 2);
+---
+
+<article class:list={['sc', `sc--${link}`]} id={link === 'detail' ? anchor : undefined}>
+  <div class="sc__head">
+    <p class="sc__employer">
+      <Icon name={d.employer ? 'building' : 'briefcase'} size={18} />
+      <span>{d.employer ?? sectorLabel(d.sector)}</span>
+    </p>
+    <H class="sc__role">
+      {link === 'list' ? (
+        <a href={href} class="sc__cover-link">
+          {d.role}
+          <span class="visually-hidden">: {d.name}'s story</span>
+        </a>
+      ) : (
+        d.role
+      )}
+    </H>
+    <p class="sc__location">
+      <Icon name="pin" size={16} /> {location}
+    </p>
+  </div>
+
+  <div class="sc__body">
+    <div class="sc__person">
+      {d.photo ? (
+        <Image
+          src={d.photo}
+          alt=""
+          width={56}
+          height={56}
+          densities={[1, 2]}
+          class="sc__photo"
+          fit="cover"
+        />
+      ) : (
+        <span class="sc__photo sc__photo--empty" aria-hidden="true">
+          {initials}
+        </span>
+      )}
+      <div>
+        <p class="sc__name">{d.name}</p>
+        {degree && <p class="sc__degree">{degree}</p>}
+      </div>
+    </div>
+    {experience.length > 0 && <p class="sc__exp">{experience.join(' · ')}</p>}
+
+    {d.stats.length > 0 && (
+      <dl class="sc__stats">
+        {d.stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    <ul role="list" class="sc__tags">
+      <li class="sc__tag">{sectorLabel(d.sector)}</li>
+      <li class="sc__tag sc__tag--outcome">{outcomeLabel(d.outcomeType)}</li>
+    </ul>
+
+    {d.highlight && (
+      <p class="sc__highlight">
+        <Icon name="check-circle" size={18} />
+        <span>{d.highlight}</span>
+      </p>
+    )}
+
+    {link === 'detail' && (
+      <a href={href} class="sc__more">
+        Read the full story <span class="visually-hidden">of {d.name}</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .sc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    overflow: hidden;
+    box-shadow: var(--shadow-s);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+    transition:
+      box-shadow 0.25s var(--ease),
+      transform 0.25s var(--ease);
+  }
+  .sc:target {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .sc--list:hover,
+  .sc--list:focus-within {
+    box-shadow: var(--shadow-m);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sc--list:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  .sc__head {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.15rem 1.25rem 1.2rem;
+    background:
+      radial-gradient(18rem 8rem at 100% 0%, rgb(212 175 55 / 0.16), transparent 70%), var(--ocean);
+    color: var(--white);
+  }
+  .sc__employer {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: var(--step--1);
+    letter-spacing: 0.02em;
+  }
+  .sc__role {
+    font-size: var(--step-1);
+    line-height: 1.25;
+    color: var(--white);
+  }
+  .sc__cover-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .sc__cover-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .sc__cover-link:focus-visible {
+    outline: none;
+  }
+  .sc:has(.sc__cover-link:focus-visible) {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
+  .sc__location {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--step--1);
+    color: var(--on-dark-muted);
+  }
+
+  .sc__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    flex: 1;
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+  .sc__person {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .sc__photo {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+  }
+  .sc__photo--empty {
+    display: grid;
+    place-items: center;
+    background: var(--cyan-soft);
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .sc__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--teal);
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+  .sc__degree,
+  .sc__exp {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+
+  .sc__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-m);
+    background: var(--cyan-soft);
+  }
+  .sc__stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.15rem;
+  }
+  .sc__stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--teal);
+  }
+  .sc__stats dt {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    line-height: 1.3;
+  }
+
+  .sc__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+  }
+  .sc__tag {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sc__tag--outcome {
+    background: #e5f3ea;
+    border-color: #c7e4d1;
+    color: var(--success);
+  }
+  .sc__highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-m);
+    background: var(--gold-soft);
+    border: 1px solid rgb(212 175 55 / 0.45);
+    color: var(--gold-ink);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .sc__highlight :global(svg) {
+    flex: none;
+    margin-top: 0.05rem;
+  }
+  .sc__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--teal);
+    text-decoration: none;
+  }
+  .sc__more:hover {
+    color: var(--teal-hover);
+    text-decoration: underline;
+  }
+</style>

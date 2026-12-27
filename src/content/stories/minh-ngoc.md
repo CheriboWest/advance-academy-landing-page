@@ -10,6 +10,11 @@ photo: '../../assets/images/avatars/success-story/MinhNgoc.jpg'
 photoAlt: 'Portrait of Minh Ngọc'
 coachingDuration: '2 months'
 outcomeSummary: '2 months of coaching, 1 job offer'
+stats:
+  - value: '2'
+    label: 'Months of coaching'
+  - value: '1'
+    label: 'Job offer'
 featured: false
 order: 3
 background:

@@ -10,6 +10,11 @@ photo: '../../assets/images/avatars/success-story/TranThuNga.jpg'
 photoAlt: 'Portrait of Trần Thu Nga'
 coachingDuration: '3 months'
 outcomeSummary: '3 months of coaching, 1 job offer'
+stats:
+  - value: '3'
+    label: 'Months of coaching'
+  - value: '1'
+    label: 'Job offer'
 featured: false
 order: 7
 background:

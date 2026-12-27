@@ -22,10 +22,13 @@ const appLink = (path: string) => `${appUrl}${path}`;
 /**
  * The app's existing sign-up page. New accounts start on the app's free trial
  * tier and are approved by the Advance Academy team before tools unlock.
- * There is no time-limited (e.g. 14-day) trial in the app today.
+ * The 14-day length is the offer as stated by Advance Academy (website-changes
+ * document, Dec 2026); the app itself does not enforce a 14-day period.
  */
 export const registerHref = appLink('/register');
 export const signInHref = appLink('/login');
+export const jobSearchHref = appLink('/search');
+export const trialLabel = '14-day free trial';
 
 export type ToolIcon = 'file' | 'building' | 'message' | 'mic' | 'passport' | 'library';
 

@@ -19,13 +19,14 @@ export const site = {
   location: 'United Kingdom',
 
   /**
-   * Social profiles. Empty strings are not rendered. The previous site linked
-   * these icons to "#", so they were removed until real URLs are supplied.
+   * Violet's social profiles, supplied in the website-changes document.
+   * Empty strings are not rendered.
    */
   social: {
-    linkedin: '',
-    instagram: '',
-    facebook: '',
+    linkedin: 'https://www.linkedin.com/in/violet-dao/',
+    instagram: 'https://www.instagram.com/violet_career/',
+    facebook: 'https://www.facebook.com/tuong.vi.ao',
+    youtube: 'https://www.youtube.com/@Violet_Dao',
     tiktok: '',
   },
 

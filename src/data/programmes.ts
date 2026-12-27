@@ -1,25 +1,33 @@
 /**
  * Coaching programmes.
  *
- * Source: the specification's "Services page and programme comparison section"
- * (prices, durations, summaries, features) and its homepage reference
- * (descriptions, "Most Popular" label). Fields the specification does not
- * define are left `null` and rendered as "To be confirmed", not invented.
+ * Source: the website-changes document (December 2026): names, formats,
+ * promises, "Ideal for", development journeys, prices and durations
+ * (Premium 1-to-1 is 12 months; Mentorship is 6 weeks).
  */
 
 export interface Programme {
   slug: 'group' | 'premium' | 'mentorship';
+  /** Programme name, e.g. "Career Accelerator". */
   name: string;
-  /** Longer name used in the homepage reference design. */
+  /** Name with its format, for structured data and screen-reader context. */
   fullName: string;
   price: string;
   /** Numeric GBP price for structured data. */
   priceValue: number;
   duration: string | null;
+  /** Programme type shown above the name, e.g. "Group Coaching Programme". */
   format: string;
+  /** Short format used in the comparison table. */
+  formatShort: string;
+  /** One-line promise, e.g. "Build the skills. Master the job search." */
   summary: string;
+  /** Who the programme is for ("Ideal for"). */
   description: string;
+  /** "Your development journey" items. */
   features: string[];
+  /** Call to action on the home page programme cards. */
+  ctaLabel: string;
   highlighted?: boolean;
   badge?: string;
 }
@@ -27,54 +35,68 @@ export interface Programme {
 export const programmes: Programme[] = [
   {
     slug: 'group',
-    name: 'Group Programme',
-    fullName: 'Group Career Coaching Programme',
+    name: 'Career Accelerator',
+    fullName: 'Career Accelerator: Group Coaching Programme',
     price: '£500',
     priceValue: 500,
     duration: '3 months',
-    format: 'Group coaching',
-    summary: 'Structured learning and career development',
+    format: 'Group Coaching Programme',
+    formatShort: 'Group coaching',
+    summary: 'Build the skills. Master the job search.',
     description:
-      'A structured programme to strengthen your employability, understand UK recruitment and develop an effective job-search strategy.',
-    features: ['Group coaching', 'Career workshops', 'Application guidance', 'Learning resources'],
+      'Job seekers who want structured training, expert guidance and a supportive learning community.',
+    features: [
+      'Structured career development curriculum',
+      'Interactive coaching and workshops',
+      'Strategic job search & networking',
+      'Application and interview guidance',
+      'Peer learning and accountability',
+    ],
+    ctaLabel: 'Explore the programme',
   },
   {
     slug: 'premium',
-    name: 'Premium 1-to-1',
-    fullName: 'Premium 1-to-1 Career Coaching',
+    name: 'Career Transformation',
+    fullName: 'Career Transformation: Premium 1-to-1 Coaching',
     price: '£1,000',
     priceValue: 1000,
-    duration: null,
-    format: 'Individual coaching',
-    summary: 'Highly personalised career support',
+    duration: '12 months',
+    format: 'Premium 1-to-1 Coaching',
+    formatShort: 'Individual coaching',
+    summary: 'Your ambitions. Your challenges. Your strategy.',
     description:
-      'Personalised support to develop a career strategy, strengthen your applications and navigate your recruitment journey.',
+      'Individuals who want highly personalised support and a strategy tailored to their unique career circumstances.',
     features: [
-      'Individual career strategy',
-      'Personalised application support',
-      'Interview preparation',
-      'Individual feedback',
+      'Personalised career roadmap',
+      'Individual coaching & feedback',
+      'Targeted employer and outreach strategy',
+      'Tailored applications and positioning',
+      'Individual interview preparation',
     ],
+    ctaLabel: 'Discover 1-to-1 coaching',
     highlighted: true,
     badge: 'Most popular',
   },
   {
     slug: 'mentorship',
-    name: 'Mentorship',
-    fullName: 'Career Mentorship',
+    name: 'Career Focus',
+    fullName: 'Career Focus: Targeted Mentorship',
     price: '£300',
     priceValue: 300,
-    duration: '1.5 months',
-    format: 'Mentoring',
-    summary: 'Focused guidance for specific challenges',
+    duration: '6 weeks',
+    format: 'Targeted Mentorship',
+    formatShort: 'Mentoring',
+    summary: "Overcome what's holding you back.",
     description:
-      'Focused guidance for individuals who need targeted support to overcome specific challenges or improve their recruitment performance.',
+      'Independent job seekers who need expert guidance on specific career challenges or development areas.',
     features: [
-      'Career direction',
-      'Targeted mentoring',
-      'Action planning',
-      'Professional guidance',
+      'Individual career challenge assessment',
+      'Focused strategy development',
+      'Targeted mentoring sessions',
+      'Professional feedback and guidance',
+      'Practical action plan',
     ],
+    ctaLabel: 'Explore mentorship',
   },
 ];
 

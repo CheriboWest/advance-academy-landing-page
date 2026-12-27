@@ -56,10 +56,10 @@ const jsonLd = {
         <div class="tk-promo">
           <p class="tk-promo__text">
             <strong>Try the tools. Discover the difference.</strong>
-            <span>Start with a free trial account.</span>
+            <span>Your first 14 days are on us.</span>
           </p>
-          <a href={registerHref} class="btn tk-btn-cyan">
-            Start your free trial <Icon name="arrow-right" />
+          <a href={registerHref} class="btn btn--gold">
+            Start your 14-day free trial <Icon name="arrow-right" />
           </a>
         </div>
       </div>
@@ -132,8 +132,8 @@ const jsonLd = {
         Take control of your job search with intelligent tools designed to help you discover
         opportunities, strengthen your applications and move forward with confidence.
       </p>
-      <a href={registerHref} class="btn btn--lg tk-btn-cyan">
-        Start your free trial <Icon name="arrow-right" />
+      <a href={registerHref} class="btn btn--lg btn--gold">
+        Start your 14-day free trial <Icon name="arrow-right" />
       </a>
       <p class="tk-cta__note">
         Free to join. New accounts are reviewed by the Advance Academy team before the tools unlock.
@@ -144,18 +144,6 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  /* ---------- Shared accent button (Soft Cyan on dark surfaces) ---------- */
-  .tk-btn-cyan {
-    --btn-bg: var(--cyan);
-    --btn-fg: var(--ocean-deep);
-    --btn-border: var(--cyan);
-  }
-  .tk-btn-cyan:hover {
-    --btn-bg: var(--white);
-    --btn-fg: var(--ocean-deep);
-    --btn-border: var(--white);
-  }
-
   /* ---------- Hero ---------- */
   .tk-hero {
     position: relative;
@@ -259,7 +247,7 @@ const jsonLd = {
     padding: var(--space-m) var(--space-m) var(--space-m) var(--space-l);
     max-width: 38rem;
     border: 1px solid rgb(189 233 242 / 0.3);
-    border-left: 4px solid var(--cyan);
+    border-left: 4px solid var(--gold);
     border-radius: var(--radius-m);
     background: rgb(255 255 255 / 0.06);
   }

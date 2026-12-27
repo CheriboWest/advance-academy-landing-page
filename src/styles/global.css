@@ -17,6 +17,13 @@
   --ink-muted: #4a5d68; /* 6.6:1 on white */
   --ink-subtle: #5f717b; /* 4.9:1 on white */
   --on-dark: #ffffff;
+  /* Brand gold (the same value as the Advance Academy app's --secondary). Fills and
+     text on dark surfaces only: on white it is 2.1:1, so light surfaces use
+     --gold-ink for text and --gold-soft for tints. */
+  --gold: #d4af37;
+  --gold-hover: #e3c25a;
+  --gold-ink: #7a5a00; /* 6.4:1 on white */
+  --gold-soft: #fbf3dc;
   --on-dark-muted: #c7dde5; /* 9:1 on ocean */
 
   --line: rgb(23 43 54 / 0.12);
@@ -339,6 +346,16 @@ strong {
   --btn-bg: rgb(255 255 255 / 0.08);
   --btn-border: var(--white);
   --btn-fg: var(--white);
+}
+.btn--gold {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--ocean-deep);
+  --btn-border: var(--gold);
+}
+.btn--gold:hover {
+  --btn-bg: var(--gold-hover);
+  --btn-border: var(--gold-hover);
+  --btn-fg: var(--ocean-deep);
 }
 .btn--lg {
   min-height: 54px;

@@ -1,37 +1,39 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
 import IntroVideo from '@/components/IntroVideo.astro';
 import ProgrammeCard from '@/components/ProgrammeCard.astro';
-import StoryCard from '@/components/StoryCard.astro';
 import InsightCard from '@/components/InsightCard.astro';
+import FounderQA from '@/components/FounderQA.astro';
+import StoryCarousel from '@/components/StoryCarousel.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import violet from '@/assets/images/avatars/founders/VioletDao.jpg';
 
 import { consultationHref } from '@/data/site';
-import { founder } from '@/data/founder';
-import { stats, statsFootnote } from '@/data/stats';
-import { challenges, methodology } from '@/data/approach';
+import { founder, violetProfile } from '@/data/founder';
+import { approachComparison, advanceMethod } from '@/data/approach';
 import { programmes, specialistSupport } from '@/data/programmes';
-import { plannedInsights, resourceTypeLabels } from '@/data/taxonomy';
-import {
-  getStories,
-  getInsights,
-  getResources,
-  getUpcomingEvents,
-  formatDate,
-} from '@/lib/content';
+import { plannedInsights } from '@/data/taxonomy';
+import { tools, trialLabel, jobSearchHref } from '@/data/toolkit';
+import { getStories, getInsights, getUpcomingEvents, formatDate } from '@/lib/content';
 
 const stories = await getStories();
 const featured = [
   ...stories.filter((s) => s.data.featured),
   ...stories.filter((s) => !s.data.featured),
-].slice(0, 3);
+];
+/** Employers named in published success stories, in story order. */
+const employers = [...new Set(stories.map((s) => s.data.employer).filter(Boolean))] as string[];
 const insights = (await getInsights()).slice(0, 3);
-const resources = (await getResources()).slice(0, 5);
 const events = (await getUpcomingEvents()).slice(0, 2);
-const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'trending'] as const;
+const toolById = Object.fromEntries(tools.map((t) => [t.id, t]));
+const workspace = [
+  { label: 'Job Discovery', href: jobSearchHref, icon: 'search' },
+  { label: 'Visa Sponsor Finder', href: toolById['visa-sponsor-finder'].href, icon: 'shield' },
+  { label: 'AI CV Optimizer', href: toolById['cv-optimizer'].href, icon: 'file' },
+  { label: 'Strategic Outreach', href: toolById['outreach-networking'].href, icon: 'users' },
+  { label: 'Interview Preparation', href: toolById['interview-prep'].href, icon: 'message' },
+] as const;
 ---
 
 <BaseLayout
@@ -43,19 +45,18 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
     <div class="container hero__grid">
       <div class="hero__copy">
         <p class="eyebrow">Career coaching for international talent</p>
-        <h1 id="hero-title">Your talent deserves more than an opportunity.</h1>
+        <h1 id="hero-title">Applying for jobs but not getting the results you want?</h1>
         <p class="hero__lead">
-          Finding a job in the UK isn't just about having the right qualifications. It's about
-          understanding how employers hire, demonstrating your value and building a strategy that
-          works for your individual circumstances.
+          Whether you're struggling to land interviews, unsure about your career direction or
+          looking to develop the right skills, we'll help you bridge the gap between where you are
+          and where you want to be.
         </p>
-        <p class="hero__intro">{founder.heroIntro}</p>
         <p class="hero__motto">
-          Build the skills. Develop the strategy. Take control of your career.
+          Build the right skills. Find the right opportunities. Move your career forward.
         </p>
         <div class="btn-row hero__ctas">
-          <a href={consultationHref} class="btn btn--light btn--lg">
-            <Icon name="calendar" /> Book a career consultation
+          <a href={consultationHref} class="btn btn--gold btn--lg">
+            <Icon name="calendar" /> Book a free career consultation
           </a>
           <a href="/services/" class="btn btn--ghost-light btn--lg">
             Explore coaching programmes <Icon name="arrow-right" />
@@ -68,113 +69,116 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
     </div>
   </section>
 
-  <!-- ============ CREDIBILITY ============ -->
-  <section class="cred" aria-labelledby="cred-title">
-    <div class="container cred__grid">
-      <div class="cred__copy">
-        <h2 id="cred-title">Real people. Real careers. Real progress.</h2>
-        <p class="muted">
-          Practical support, measurable outcomes and a growing community of international talent
-          building their careers in the UK.
-        </p>
-      </div>
-      <dl class="cred__stats">
-        {stats.map((s) => (
-          <div class="cred__stat">
-            <dt>{s.label}</dt>
-            <dd>{s.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-    <p class="container cred__note small">{statsFootnote}</p>
-  </section>
-
-  <!-- ============ CHALLENGES ============ -->
-  <section class="section challenges" aria-labelledby="challenges-title">
-    <div class="container challenges__grid">
-      <div class="challenges__copy" data-reveal>
-        <p class="eyebrow">Your career. Your next chapter.</p>
-        <h2 id="challenges-title">Navigating the UK job market shouldn't be a guessing game.</h2>
-        <p class="lead">
-          You have invested years in your education. You've developed valuable skills, gained
-          experience and worked hard to build your future.
-        </p>
-        <p class="lead">
-          Yet finding the right opportunity in the UK can still feel unnecessarily complicated.
-        </p>
-      </div>
-      <div data-reveal>
-        <p class="challenges__intro">Does any of this sound familiar?</p>
-        <ul role="list" class="challenges__list">
-          {challenges.map((c) => (
+  <!-- ============ EMPLOYERS ============ -->
+  {employers.length > 0 && (
+    <section class="employers" aria-labelledby="employers-title">
+      <div class="container">
+        <div class="section-head section-head--center employers__head">
+          <h2 id="employers-title">From career ambitions to real job offers.</h2>
+          <p class="lead">
+            Our mentees have secured opportunities with leading employers across industries.
+          </p>
+        </div>
+        <ul role="list" class="employers__list">
+          {employers.map((e) => (
             <li>
-              <Icon name="check-circle" />
-              <span>{c}</span>
+              <Icon name="building" size={20} />
+              <span>{e}</span>
             </li>
           ))}
         </ul>
-        <p class="challenges__insight">
-          <Icon name="lightbulb" />
-          <span>
-            <strong>The solution isn't always to send more applications.</strong> Sometimes, it's
-            about changing your approach.
-          </span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOUNDER ============ -->
-  <section class="section section--paper founder" aria-labelledby="founder-title">
-    <div class="container founder__grid">
-      <div class="founder__photo" data-reveal>
-        <Image
-          src={violet}
-          alt="Violet Dao, founder and UK career coach at Advance Academy"
-          widths={[360, 540, 720, 960]}
-          sizes="(max-width: 860px) 90vw, 460px"
-        />
-      </div>
-      <div class="founder__copy stack-l" data-reveal>
-        <p class="eyebrow">About the founder</p>
-        <h2 id="founder-title">I've navigated this journey. Now I help others navigate theirs.</h2>
-        <p class="founder__meet">Meet Violet, Founder &amp; UK Career Coach at Advance Academy</p>
-        <div class="stack">
-          {founder.summary.map((p) => (
-            <p>{p}</p>
-          ))}
+        <div class="employers__cta">
+          <a href="/success-stories/" class="btn btn--secondary">
+            See our success stories <Icon name="arrow-right" />
+          </a>
         </div>
-        <a href="/about/" class="btn">
-          Discover my story <Icon name="arrow-right" />
+      </div>
+    </section>
+  )}
+
+  <!-- ============ APPROACH ============ -->
+  <section class="section approach" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">Your career. Your next chapter.</p>
+        <h2 id="approach-title">{approachComparison.title}</h2>
+        <p class="lead">{approachComparison.intro}</p>
+      </div>
+      <div class="approach__grid">
+        <div class="approach__col approach__col--old">
+          <h3>The conventional approach</h3>
+          <ul role="list">
+            {approachComparison.conventional.map((item) => (
+              <li>
+                <Icon name="x" size={20} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="approach__col approach__col--new on-dark">
+          <h3>The Advance Academy approach</h3>
+          <ul role="list">
+            {approachComparison.advance.map((item) => (
+              <li>
+                <Icon name="check-circle" size={20} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p class="approach__closing">{approachComparison.closing}</p>
+      <div class="approach__cta">
+        <a href="/services/" class="btn btn--lg">
+          Discover our methodology <Icon name="arrow-right" />
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ============ METHODOLOGY ============ -->
-  <section class="section section--ocean on-dark method" aria-labelledby="method-title">
+  <!-- ============ FOUNDER ============ -->
+  <section class="section section--paper" aria-labelledby="violet-title">
     <div class="container">
-      <div class="section-head section-head--split" data-reveal>
-        <div>
-          <p class="eyebrow">How I coach</p>
-          <h2 id="method-title">Career coaching beyond your CV.</h2>
-        </div>
-        <p class="lead method__intro">
-          A strong application is important. But securing the right employment opportunity requires
-          much more than a well-written CV.
+      <FounderQA
+        profile={violetProfile}
+        photo={violet}
+        eyebrow="About the founder"
+        cta={{ label: "Let's talk about your career", href: consultationHref }}
+        secondary={{ label: 'Discover my story', href: '/about/' }}
+      />
+    </div>
+  </section>
+
+  <!-- ============ THE ADVANCE METHOD ============ -->
+  <section class="section on-dark method" aria-labelledby="method-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">The Advance Method</p>
+        <h2 id="method-title">Don't just find a job. Build your competitive advantage.</h2>
+        <p class="lead">
+          Six core capabilities to help you compete, create opportunities and grow throughout your
+          career.
         </p>
       </div>
-      <ol role="list" class="method__grid">
-        {methodology.map((m, i) => (
-          <li class="method__item" data-reveal>
-            <span class="method__num">{String(i + 1).padStart(2, '0')}</span>
-            <Icon name={methodologyIcons[i] ?? 'check'} class="method__icon" />
+      <ul role="list" class="method__grid">
+        {advanceMethod.map((m) => (
+          <li class="method__item">
+            <span class="method__icon">
+              <Icon name={m.icon} size={22} />
+            </span>
             <h3>{m.title}</h3>
+            <p class="method__tagline">{m.tagline}</p>
             <p>{m.text}</p>
           </li>
         ))}
-      </ol>
+      </ul>
+      <div class="method__cta">
+        <a href={`${consultationHref}#enquiry`} class="btn btn--gold btn--lg">
+          Discover the Advance Method <Icon name="arrow-right" />
+        </a>
+        <p>Start with a free, no-obligation consultation call.</p>
+      </div>
     </div>
   </section>
 
@@ -221,19 +225,17 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
   <!-- ============ SUCCESS STORIES ============ -->
   <section class="section section--paper" aria-labelledby="stories-title">
     <div class="container">
-      <div class="section-head section-head--split" data-reveal>
+      <div class="section-head section-head--split">
         <div>
           <p class="eyebrow">Real people. Real progress.</p>
           <h2 id="stories-title">From international student to UK professional.</h2>
         </div>
-        <a href="/success-stories/" class="link-arrow">
-          View all {stories.length} success stories <Icon name="arrow-right" />
-        </a>
       </div>
-      <div class="stories__grid">
-        {featured.map((s) => (
-          <StoryCard story={s} />
-        ))}
+      <StoryCarousel stories={featured} label="Success stories" />
+      <div class="stories__cta">
+        <a href="/success-stories/" class="btn btn--lg">
+          Explore all success stories <Icon name="arrow-right" />
+        </a>
       </div>
     </div>
   </section>
@@ -284,37 +286,53 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
     </div>
   </section>
 
-  <!-- ============ RESOURCES ============ -->
-  <section class="section section--paper resources" aria-labelledby="resources-title">
-    <div class="container resources__grid">
-      <div class="stack-l" data-reveal>
-        <p class="eyebrow">Free resources</p>
-        <h2 id="resources-title">Guides, templates and checklists for your job search.</h2>
-        <p class="lead">
-          Practical tools to support your applications, from CV structure to interview preparation.
-        </p>
-        <a href="/resources/" class="btn btn--secondary">
-          Browse free resources <Icon name="arrow-right" />
-        </a>
+  <!-- ============ AI CAREER TOOLKIT ============ -->
+  <section class="section toolkit" aria-labelledby="toolkit-title">
+    <div class="container">
+      <div class="toolkit__panel on-dark">
+        <div class="toolkit__copy">
+          <p class="toolkit__eyebrow">
+            <Icon name="sparkles" size={18} /> AI-powered career toolkit
+          </p>
+          <h2 id="toolkit-title">Your job search, made smarter.</h2>
+          <p class="toolkit__lead">
+            Discover opportunities, strengthen your applications, build professional connections and
+            prepare for interviews, all in one intelligent career workspace.
+          </p>
+          <div class="btn-row">
+            <a href="/ai-career-toolkit/" class="btn btn--gold btn--lg">
+              Explore the Career Toolkit <Icon name="arrow-right" />
+            </a>
+          </div>
+          <p class="toolkit__trial">
+            <Icon name="gift" size={18} /> {trialLabel.toUpperCase()}
+          </p>
+        </div>
+        <nav class="toolkit__workspace" aria-labelledby="workspace-title">
+          <p id="workspace-title" class="toolkit__workspace-title">
+            <Icon name="layers" size={18} /> Your career workspace
+          </p>
+          <ul role="list">
+            {workspace.map((w) => (
+              <li>
+                <a href={w.href}>
+                  <Icon name={w.icon} size={18} />
+                  <span>{w.label}</span>
+                  <Icon name="arrow-right" size={16} class="toolkit__chev" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-      <ul role="list" class="resources__list" data-reveal>
-        {resources.map((r) => (
-          <li>
-            <Icon name={r.data.status === 'available' ? 'download' : 'file'} />
-            <div>
-              <span class="resources__type">{resourceTypeLabels[r.data.type]}</span>
-              <span class="resources__title">{r.data.title}</span>
-            </div>
-            <span class:list={['badge', { 'badge--outline': r.data.status !== 'available' }]}>
-              {r.data.status === 'available' ? 'Available' : 'In preparation'}
-            </span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
-  <CtaBand secondaryLabel="Compare programmes" secondaryHref="/services/#compare" />
+  <CtaBand
+    primaryLabel="Book your free consultation"
+    secondaryLabel="Compare programmes"
+    secondaryHref="/services/#compare"
+  />
 </BaseLayout>
 
 <style>
@@ -350,185 +368,185 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
   .hero__motto {
     margin-top: var(--space-l);
     padding-left: var(--space-m);
-    border-left: 3px solid var(--cyan);
+    border-left: 3px solid var(--gold);
     font-weight: 600;
-    color: var(--cyan);
+    color: var(--gold);
   }
   .hero__ctas {
     margin-top: var(--space-xl);
   }
 
-  /* ---------- Credibility ---------- */
-  .cred {
+  /* ---------- Employers ---------- */
+  .employers {
     background: var(--cyan-soft);
-    padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem) var(--space-l);
+    padding-block: clamp(2.75rem, 2rem + 3vw, 4.5rem);
   }
-  .cred__grid {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: var(--space-2xl);
-    align-items: center;
+  .employers__head {
+    margin-bottom: var(--space-xl);
   }
-  .cred h2 {
+  .employers__head h2 {
     font-size: var(--step-3);
+  }
+  .employers__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    list-style: none;
+    border-radius: var(--radius-l);
+    background: var(--white);
+    box-shadow: var(--shadow-s);
+  }
+  .employers__list li {
+    flex: 1 1 140px;
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 92px;
+    padding: var(--space-s);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
     color: var(--ocean);
   }
-  .cred__copy p {
-    margin-top: var(--space-s);
+  .employers__list :global(svg) {
+    color: var(--gold-ink);
   }
-  .cred__stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .cred__stat {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    padding: var(--space-xs) var(--space-l);
-    border-left: 1px solid rgb(0 61 84 / 0.2);
-  }
-  .cred__stat dd {
-    font-family: var(--font-display);
-    font-size: var(--step-5);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    color: var(--teal);
-  }
-  .cred__stat dt {
-    margin-top: var(--space-xs);
-    font-size: 0.92rem;
-    color: var(--ink-muted);
-  }
-  .cred__note {
-    margin-top: var(--space-l);
-    color: var(--ink-subtle);
+  .employers__cta {
+    margin-top: var(--space-xl);
+    text-align: center;
   }
 
-  /* ---------- Challenges ---------- */
-  .challenges__grid {
+  /* ---------- Approach comparison ---------- */
+  .approach__grid {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: clamp(2rem, 1rem + 5vw, 6rem);
-    align-items: start;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-l);
+    max-width: 960px;
+    margin-inline: auto;
   }
-  .challenges__copy > * + * {
-    margin-top: var(--space-l);
-  }
-  .challenges__intro {
-    font-weight: 600;
-    margin-bottom: var(--space-m);
-  }
-  .challenges__list {
-    border-top: 1px solid var(--line);
-  }
-  .challenges__list li {
-    display: grid;
-    grid-template-columns: 1.4rem 1fr;
-    gap: var(--space-m);
-    padding-block: 0.95rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .challenges__list :global(svg) {
-    width: 1.4rem;
-    height: 1.4rem;
-    color: var(--teal);
-  }
-  .challenges__insight {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr;
-    gap: var(--space-m);
-    margin-top: var(--space-l);
-    padding: var(--space-l);
-    background: var(--ocean);
-    color: var(--on-dark-muted);
-    border-radius: var(--radius-m);
-  }
-  .challenges__insight strong {
-    color: var(--white);
-  }
-  .challenges__insight :global(svg) {
-    color: var(--cyan);
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  /* ---------- Founder ---------- */
-  .founder__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) 1fr;
-    gap: clamp(2rem, 1rem + 5vw, 6rem);
-    align-items: center;
-  }
-  .founder__photo {
-    position: relative;
-  }
-  .founder__photo :global(img) {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 50% 30%;
+  .approach__col {
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
     border-radius: var(--radius-l);
   }
-  .founder__photo::after {
-    content: '';
-    position: absolute;
-    inset: auto -14px -14px auto;
-    width: 45%;
-    height: 45%;
-    border-right: 3px solid var(--teal);
-    border-bottom: 3px solid var(--teal);
-    border-radius: 0 0 var(--radius-l) 0;
-    pointer-events: none;
+  .approach__col h3 {
+    font-size: var(--step-2);
+    margin-bottom: var(--space-l);
   }
-  .founder__meet {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--step-1);
-    color: var(--teal);
+  .approach__col ul {
+    display: grid;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
   }
-  .founder__copy .stack {
+  .approach__col li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+  .approach__col li :global(svg) {
+    flex: none;
+    margin-top: 0.15rem;
+  }
+  .approach__col--old {
+    background: var(--paper);
+    border: 1px solid var(--line);
     color: var(--ink-muted);
   }
+  .approach__col--old h3 {
+    color: var(--ink-muted);
+  }
+  .approach__col--old li :global(svg) {
+    color: var(--danger);
+  }
+  .approach__col--new {
+    background:
+      radial-gradient(22rem 12rem at 100% 0%, rgb(212 175 55 / 0.18), transparent 70%), var(--ocean);
+    box-shadow: var(--shadow-m);
+  }
+  .approach__col--new li :global(svg) {
+    color: var(--gold);
+  }
+  .approach__closing {
+    margin-top: var(--space-2xl);
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .approach__cta {
+    margin-top: var(--space-l);
+    text-align: center;
+  }
 
-  /* ---------- Methodology ---------- */
-  .method__intro {
-    max-width: 44ch;
+  /* ---------- The Advance Method ---------- */
+  .method {
+    background:
+      radial-gradient(50rem 22rem at 50% 0%, rgb(1 90 122 / 0.7), transparent 70%),
+      var(--ocean-deep);
+  }
+  .method .eyebrow {
+    color: var(--gold);
   }
   .method__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--line-dark);
-    border-left: 1px solid var(--line-dark);
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
   }
   .method__item {
-    position: relative;
-    padding: var(--space-xl) var(--space-l);
-    border-right: 1px solid var(--line-dark);
-    border-bottom: 1px solid var(--line-dark);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-l);
+    background: rgb(255 255 255 / 0.05);
+    transition:
+      border-color 0.25s var(--ease),
+      background-color 0.25s var(--ease);
   }
-  .method__num {
-    position: absolute;
-    top: var(--space-l);
-    right: var(--space-l);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--on-dark-muted);
-    font-variant-numeric: tabular-nums;
+  .method__item:hover {
+    border-color: rgb(212 175 55 / 0.55);
+    background: rgb(255 255 255 / 0.08);
   }
-  .method__item :global(.method__icon) {
-    width: 2rem;
-    height: 2rem;
+  .method__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-m);
+    border-radius: var(--radius-m);
+    background: rgb(189 233 242 / 0.14);
     color: var(--cyan);
   }
   .method__item h3 {
-    margin-top: var(--space-l);
     font-size: var(--step-1);
   }
-  .method__item p {
+  .method__tagline {
+    margin-top: 0.25rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .method__item p:last-child {
     margin-top: var(--space-xs);
     color: var(--on-dark-muted);
+  }
+  .method__cta {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-s);
+    margin-top: var(--space-2xl);
+    text-align: center;
+  }
+  .method__cta p {
+    color: var(--on-dark-muted);
+    font-size: var(--step--1);
   }
 
   /* ---------- Programmes ---------- */
@@ -567,10 +585,9 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
   }
 
   /* ---------- Stories ---------- */
-  .stories__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-l);
+  .stories__cta {
+    margin-top: var(--space-xl);
+    text-align: center;
   }
 
   /* ---------- Insights ---------- */
@@ -612,42 +629,94 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
     color: var(--teal);
   }
 
-  /* ---------- Resources ---------- */
-  .resources__grid {
+  /* ---------- AI Career Toolkit promo ---------- */
+  .toolkit__panel {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: clamp(2rem, 1rem + 5vw, 6rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
     align-items: center;
-  }
-  .resources__list {
-    background: var(--white);
-    border: 1px solid var(--line);
+    padding: clamp(1.75rem, 1.2rem + 3vw, 3.5rem);
     border-radius: var(--radius-l);
-    padding-inline: var(--space-l);
+    background:
+      radial-gradient(30rem 18rem at 0% 0%, rgb(212 175 55 / 0.14), transparent 70%),
+      radial-gradient(30rem 18rem at 100% 100%, rgb(189 233 242 / 0.14), transparent 70%),
+      var(--ocean);
+    box-shadow: var(--shadow-m);
   }
-  .resources__list li {
-    display: grid;
-    grid-template-columns: 1.5rem 1fr auto;
-    gap: var(--space-m);
+  .toolkit__eyebrow {
+    display: inline-flex;
     align-items: center;
-    padding-block: var(--space-m);
-  }
-  .resources__list li + li {
-    border-top: 1px solid var(--line);
-  }
-  .resources__list :global(svg) {
-    color: var(--teal);
-  }
-  .resources__type {
-    display: block;
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    gap: 0.5rem;
+    color: var(--cyan);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-subtle);
   }
-  .resources__title {
+  .toolkit h2 {
+    margin-top: var(--space-m);
+    font-size: var(--step-4);
+  }
+  .toolkit__lead {
+    margin-top: var(--space-m);
+    margin-bottom: var(--space-xl);
+    color: var(--on-dark-muted);
+    font-size: var(--step-1);
+    max-width: 40rem;
+  }
+  .toolkit__trial {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-l);
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .toolkit__workspace {
+    padding: var(--space-l);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    color: var(--ink);
+  }
+  .toolkit__workspace-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: var(--space-s);
+    margin-bottom: var(--space-s);
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+    color: var(--ocean);
+  }
+  .toolkit__workspace ul {
+    display: grid;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+  }
+  .toolkit__workspace a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 46px;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-m);
+    background: var(--cyan-soft);
+    color: var(--ocean);
     font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+  .toolkit__workspace a:hover {
+    background: var(--cyan);
+    color: var(--ocean);
+  }
+  .toolkit__workspace a span {
+    flex: 1;
+  }
+  .toolkit__workspace :global(.toolkit__chev) {
+    color: var(--teal);
   }
 
   /* ---------- Responsive ---------- */
@@ -655,27 +724,23 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
     .insights__layout {
       grid-template-columns: 1fr;
     }
-    .method__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
   }
   @media (max-width: 960px) {
     .hero__grid,
-    .challenges__grid,
-    .founder__grid,
-    .resources__grid,
-    .cred__grid {
+    .toolkit__panel {
       grid-template-columns: 1fr;
     }
     .hero__media {
       max-width: 640px;
     }
-    .founder__photo {
-      max-width: 460px;
-    }
-    .programmes__grid,
-    .stories__grid {
+    .programmes__grid {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 760px) {
+    .approach__grid,
+    .method__grid {
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 680px) {
@@ -684,37 +749,12 @@ const methodologyIcons = ['target', 'chart', 'user', 'layers', 'briefcase', 'tre
       width: 100%;
     }
     .programmes__grid,
-    .stories__grid,
-    .insights__grid,
-    .method__grid {
+    .insights__grid {
       grid-template-columns: 1fr;
-    }
-    .cred__stats {
-      grid-template-columns: 1fr;
-    }
-    .cred__stat {
-      flex-direction: row-reverse;
-      justify-content: flex-end;
-      align-items: baseline;
-      gap: var(--space-m);
-      padding: var(--space-s) 0;
-      border-left: 0;
-      border-top: 1px solid rgb(0 61 84 / 0.2);
-    }
-    .cred__stat dd {
-      min-width: 4.2ch;
-      font-size: var(--step-4);
     }
     .programmes__specialist {
       grid-template-columns: 1fr;
       padding: var(--space-l);
-    }
-    .resources__list li {
-      grid-template-columns: 1.5rem 1fr;
-    }
-    .resources__list .badge {
-      grid-column: 2;
-      justify-self: start;
     }
   }
 </style>

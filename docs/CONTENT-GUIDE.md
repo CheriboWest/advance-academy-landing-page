@@ -15,10 +15,12 @@ Files whose names start with `_` (the `_TEMPLATE` files) are never published.
 4. `testimonial` is only accepted with `permission: true`. Only add a quote the mentee has agreed to publish.
 5. Photo: put the image in `src/assets/images/avatars/success-stories/` and reference it with a relative path,
    e.g. `photo: ../../assets/images/avatars/success-stories/name.jpg`. Always set `photoAlt`.
-6. `featured: true` puts the story on the homepage. `order` controls sort order (lower first).
-7. `sector` and `outcomeType` must be one of the values in `src/data/taxonomy.ts`. To add a new filter
+6. `stats` holds up to two figures shown on the card (e.g. `value: '3'`, `label: 'Months of coaching'`),
+   and `highlight` an optional gold note (e.g. visa sponsorship). Take both from the mentee's real outcome.
+7. `featured: true` moves the story to the front of the home and About carousels. `order` controls sort order (lower first).
+8. `sector` and `outcomeType` must be one of the values in `src/data/taxonomy.ts`. To add a new filter
    value, add it there first.
-8. `draft: true` hides the story from production builds.
+9. `draft: true` hides the story from production builds.
 
 ## Insights articles — `src/content/insights/*.md`
 
@@ -48,10 +50,10 @@ These are TypeScript data files in `src/data/`:
 | File            | Contents                                                     |
 | --------------- | ------------------------------------------------------------ |
 | `programmes.ts` | Programme names, prices, durations, inclusions, badges        |
-| `founder.ts`    | About page copy, expertise, qualifications (empty = hidden)   |
-| `stats.ts`      | Homepage figures and their footnote                           |
-| `approach.ts`   | Challenges and methodology pillars                            |
+| `founder.ts`    | Violet's and Conor's Q&A, titles and "Connect with" links   |
+| `approach.ts`   | Home approach comparison and the Advance Method               |
 | `site.ts`       | Contact email, social links (empty = hidden), navigation      |
+| `toolkit.ts`    | Tool links, sign-up link and the free-trial label             |
 
 ## Logo
 

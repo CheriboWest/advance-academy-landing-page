@@ -1,0 +1,286 @@
+---
+/**
+ * Founder profile with an interactive "Get to know me" Q&A.
+ * Each question is a native <details> disclosure: keyboard and screen-reader
+ * accessible without JavaScript. Sharing a `name` makes them an exclusive
+ * accordion in browsers that support it; elsewhere several can be open.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import type { FounderProfile } from '@/data/founder';
+
+interface Props {
+  profile: FounderProfile;
+  photo: ImageMetadata;
+  /** Heading level of the profile headline. */
+  headingLevel?: 'h2' | 'h3';
+  eyebrow?: string;
+  cta?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  /** Flip the photo to the right on wide screens. */
+  reverse?: boolean;
+}
+const {
+  profile: p,
+  photo,
+  headingLevel: H = 'h2',
+  eyebrow,
+  cta,
+  secondary,
+  reverse = false,
+} = Astro.props;
+const titleId = `${p.id}-title`;
+---
+
+<div class:list={['fqa', { 'fqa--reverse': reverse }]}>
+  <aside class="fqa__person" aria-label={`About ${p.name}`}>
+    <Image
+      src={photo}
+      alt={`Portrait of ${p.name}`}
+      widths={[320, 480, 640]}
+      sizes="(min-width: 900px) 300px, 90vw"
+      class="fqa__photo"
+    />
+    <p class="fqa__name">{p.name}</p>
+    <p class="fqa__title">{p.title}</p>
+    {p.connect.length > 0 && (
+      <div class="fqa__connect">
+        <p class="fqa__connect-title">Connect with {p.firstName}</p>
+        <ul role="list" class="fqa__links">
+          {p.connect.map((c) => (
+            <li>
+              <a href={c.href} rel={c.icon === 'mail' ? undefined : 'me noopener'}>
+                <Icon name={c.icon} size={18} />
+                <span>{c.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </aside>
+
+  <div class="fqa__body">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <H id={titleId} class="fqa__headline">
+      {p.headline}
+    </H>
+    <p class="fqa__intro">{p.intro}</p>
+
+    <p class="fqa__qa-title">Get to know me</p>
+    <div class="fqa__list">
+      {p.qa.map((item, i) => (
+        <details class="fqa__item" name={`qa-${p.id}`} open={i === 0}>
+          <summary>
+            <span>{item.question}</span>
+            <span class="fqa__sign" aria-hidden="true" />
+          </summary>
+          <div class="fqa__answer">
+            {item.answer.map((para) => (
+              <p>{para}</p>
+            ))}
+            {item.list && (
+              <ul role="list" class="check-list">
+                {item.list.map((li) => (
+                  <li>
+                    <Icon name="check" />
+                    <span>{li}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    {(cta || secondary) && (
+      <div class="btn-row fqa__ctas">
+        {cta && (
+          <a href={cta.href} class="btn btn--lg">
+            {cta.label} <Icon name="arrow-right" />
+          </a>
+        )}
+        {secondary && (
+          <a href={secondary.href} class="btn btn--secondary btn--lg">
+            {secondary.label}
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .fqa {
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .fqa {
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+    .fqa--reverse {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    .fqa--reverse .fqa__person {
+      order: 2;
+    }
+    .fqa__person {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+
+  .fqa__person {
+    max-width: 340px;
+  }
+  .fqa__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-m);
+  }
+  .fqa__name {
+    margin-top: var(--space-m);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .fqa__title {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+  .fqa__connect {
+    margin-top: var(--space-l);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--line);
+  }
+  .fqa__connect-title {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: var(--space-xs);
+  }
+  .fqa__links {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0;
+    list-style: none;
+  }
+  .fqa__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 36px;
+    color: var(--teal);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .fqa__links a:hover {
+    color: var(--teal-hover);
+    text-decoration: underline;
+  }
+
+  .fqa__headline {
+    font-size: var(--step-4);
+    line-height: 1.12;
+    max-width: 22ch;
+  }
+  .fqa__body > .eyebrow + .fqa__headline {
+    margin-top: var(--space-m);
+  }
+  .fqa__intro {
+    margin-top: var(--space-m);
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    max-width: 44rem;
+  }
+  .fqa__qa-title {
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-s);
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .fqa__list {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .fqa__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    background: var(--white);
+    transition:
+      border-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+  .fqa__item[open] {
+    border-color: var(--teal);
+    box-shadow: var(--shadow-s);
+  }
+  .fqa__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: 1rem 1.15rem;
+    min-height: 52px;
+    font-weight: 600;
+    color: var(--ocean);
+    cursor: pointer;
+    list-style: none;
+  }
+  .fqa__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .fqa__item summary:hover {
+    color: var(--teal);
+  }
+  .fqa__item summary:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: var(--radius-m);
+  }
+  /* Plus / minus sign. */
+  .fqa__sign {
+    position: relative;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .fqa__sign::before,
+  .fqa__sign::after {
+    content: '';
+    position: absolute;
+    inset: 6px 0 auto;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gold-ink);
+    transition: transform 0.2s var(--ease);
+  }
+  .fqa__sign::after {
+    transform: rotate(90deg);
+  }
+  .fqa__item[open] .fqa__sign::after {
+    transform: rotate(0deg);
+  }
+  .fqa__answer {
+    padding: 0 1.15rem 1.15rem;
+    color: var(--ink-muted);
+  }
+  .fqa__answer > * + * {
+    margin-top: var(--space-s);
+  }
+  .fqa__ctas {
+    margin-top: var(--space-xl);
+  }
+</style>

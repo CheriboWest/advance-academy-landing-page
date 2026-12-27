@@ -10,6 +10,12 @@ photo: '../../assets/images/avatars/success-story/LinhNguyen.jpg'
 photoAlt: 'Portrait of Linh Nguyen'
 coachingDuration: '1 month'
 outcomeSummary: '1 month of coaching, 1 job offer from the first full-time interview'
+stats:
+  - value: '1'
+    label: 'Month of coaching'
+  - value: '1'
+    label: 'Job offer'
+highlight: 'Offer from the very first full-time interview'
 featured: false
 order: 10
 background:

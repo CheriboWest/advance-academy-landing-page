@@ -43,6 +43,13 @@ const stories = defineCollection({
         .array(z.object({ label: z.string(), detail: z.string().optional() }))
         .default([]),
       outcome: z.string().optional(),
+      /** Up to two headline figures for the story card, taken from outcomeSummary. */
+      stats: z
+        .array(z.object({ value: z.string(), label: z.string() }))
+        .max(2)
+        .default([]),
+      /** Optional standout result shown as a gold note on the card. */
+      highlight: z.string().optional(),
       testimonial: z
         .object({
           quote: z.string(),
