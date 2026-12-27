@@ -9,6 +9,7 @@ const socials = (
     ['linkedin', 'LinkedIn'],
     ['instagram', 'Instagram'],
     ['facebook', 'Facebook'],
+    ['youtube', 'YouTube'],
     ['tiktok', 'TikTok'],
   ] as const
 )
@@ -22,13 +23,13 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <Logo tone="light" />
+        <Logo tone="light" height={88} />
         <p>
           UK career coaching for international students, graduates and early-career professionals.
           Part of {site.parentCompany}.
         </p>
         <a href={consultationHref} class="btn btn--light">
-          Book a consultation <Icon name="arrow-right" />
+          Book a free consultation <Icon name="arrow-right" />
         </a>
       </div>
 
@@ -72,7 +73,7 @@ const year = new Date().getFullYear();
           </li>
           <li>
             <a href={consultationHref} class="with-icon">
-              <Icon name="calendar" size={18} /> Book a consultation
+              <Icon name="calendar" size={18} /> Book a free consultation
             </a>
           </li>
         </ul>

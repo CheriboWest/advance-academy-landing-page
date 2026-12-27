@@ -15,31 +15,17 @@ Files whose names start with `_` (the `_TEMPLATE` files) are never published.
 4. `testimonial` is only accepted with `permission: true`. Only add a quote the mentee has agreed to publish.
 5. Photo: put the image in `src/assets/images/avatars/success-stories/` and reference it with a relative path,
    e.g. `photo: ../../assets/images/avatars/success-stories/name.jpg`. Always set `photoAlt`.
-6. `featured: true` puts the story on the homepage. `order` controls sort order (lower first).
-7. `sector` and `outcomeType` must be one of the values in `src/data/taxonomy.ts`. To add a new filter
+6. `stats` holds up to two figures shown on the card (e.g. `value: '3'`, `label: 'Months of coaching'`),
+   and `highlight` an optional gold note (e.g. visa sponsorship). Take both from the mentee's real outcome.
+7. `featured: true` moves the story to the front of the home and About carousels. `order` controls sort order (lower first).
+8. `sector` and `outcomeType` must be one of the values in `src/data/taxonomy.ts`. To add a new filter
    value, add it there first.
-8. `draft: true` hides the story from production builds.
+9. `draft: true` hides the story from production builds.
 
-## Insights articles — `src/content/insights/*.md`
+## Resources page (AI Career Toolkit)
 
-1. Copy `_TEMPLATE.md`. The file name becomes `/insights/<file-name>/`.
-2. `category` must be one of: `uk-immigration`, `graduate-careers`, `career-skills`, `job-search`,
-   `success-stories`.
-3. `summary` is used for cards and the meta description (max 240 characters).
-4. Write the body in Markdown. `##` headings build the table of contents.
-5. Once a real article is published on a "planned" topic, remove that topic from `plannedInsights`
-   in `src/data/taxonomy.ts`.
-
-## Free resources — `src/content/resources/*.yaml`
-
-- `status: in-preparation` shows the resource as "In preparation" with no download.
-- To publish a download: put the file in `public/downloads/`, set `status: available` and
-  `file: /downloads/file-name.pdf`. The build rejects `available` without a `file`.
-
-## Workshops and events — `src/content/events/*.yaml`
-
-Copy `_TEMPLATE.yaml`. Events appear in the "Workshop and event calendar" on the Insights page (and the
-homepage) until their `end` (or `start`) date passes. `registrationUrl` must be a full URL.
+`/resources/` introduces the AI Career Toolkit. Tool names, descriptions and links are in `src/data/toolkit.ts`;
+the page itself is `src/pages/resources.astro`.
 
 ## Programmes, prices, founder bio and statistics
 
@@ -48,16 +34,16 @@ These are TypeScript data files in `src/data/`:
 | File            | Contents                                                     |
 | --------------- | ------------------------------------------------------------ |
 | `programmes.ts` | Programme names, prices, durations, inclusions, badges        |
-| `founder.ts`    | About page copy, expertise, qualifications (empty = hidden)   |
-| `stats.ts`      | Homepage figures and their footnote                           |
-| `approach.ts`   | Challenges and methodology pillars                            |
+| `founder.ts`    | Violet's and Conor's Q&A, titles and "Connect with" links   |
+| `approach.ts`   | Home approach comparison and the Advance Method               |
 | `site.ts`       | Contact email, social links (empty = hidden), navigation      |
+| `toolkit.ts`    | Tool links, sign-up link and the free-trial label             |
 
 ## Logo
 
-The header and footer currently use a text wordmark (`src/components/Logo.astro`). To use the official
-logo, add the SVG/PNG to `src/assets/images/` and replace the markup in `Logo.astro` with an `<Image>`
-(keep `alt="Advance Academy"`). Replace `public/favicon.svg` and `public/og/advance-academy.jpg` too.
+The logo lives in `src/assets/brand/` (`logo-teal.png` for light backgrounds, `logo-white.png` for dark) and is
+rendered by `src/components/Logo.astro`. The favicon (`public/favicon.png`, `public/apple-touch-icon.png`) uses the
+logo's mountain icon on brand teal, and `public/og/advance-academy.jpg` is the social-share image.
 
 ## Consultation form
 

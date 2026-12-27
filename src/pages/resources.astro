@@ -1,160 +1,505 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import PageHero from '@/components/PageHero.astro';
-import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
-import { getResources } from '@/lib/content';
-import { resourceTypeLabels } from '@/data/taxonomy';
+import { tools, registerHref, signInHref } from '@/data/toolkit';
 
-const resources = await getResources();
-const available = resources.filter((r) => r.data.status === 'available');
-const preparing = resources.filter((r) => r.data.status !== 'available');
-const isExternal = (href: string) => /^https?:\/\//.test(href);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Advance Academy AI Career Toolkit',
+  itemListElement: tools.map((tool, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: tool.name,
+    url: tool.href,
+  })),
+};
 ---
 
 <BaseLayout
-  title="Free Career Resources"
-  description="Free career guides, CV templates, job-search checklists, interview preparation and visa sponsorship resources for international students and graduates in the UK."
+  title="Resources: Advance Academy AI Career Toolkit"
+  description="AI career tools from Advance Academy: optimise your CV, find employers and visa sponsors, reach decision-makers and prepare for interviews with confidence."
+  jsonLd={jsonLd}
 >
-  <PageHero
-    eyebrow="Free resources"
-    title="Tools for a more focused job search."
-    lead="Career guides, templates and checklists for international students and graduates navigating UK recruitment."
-    crumbs={[{ label: 'Resources' }]}
-  />
+  <!-- ============ HERO ============ -->
+  <section class="tk-hero on-dark" aria-labelledby="hero-title">
+    <div class="container tk-hero__grid">
+      <div class="tk-hero__copy">
+        <h1 id="hero-title">
+          <span class="tk-hero__title">
+            <Icon name="sparkles" size={18} />
+            Advance Academy AI Career Toolkit
+          </span>
+          <span class="tk-hero__headline">
+            Your job search shouldn't be a <em>full-time job.</em>
+          </span>
+        </h1>
+        <p class="tk-hero__problem">
+          Struggling to find the right employers, get interviews or connect with decision-makers?
+        </p>
+        <p class="tk-hero__lead">
+          Discover intelligent career tools that help you search strategically, strengthen your
+          applications, create opportunities and navigate every stage of your job search with
+          greater confidence.
+        </p>
+        <p class="tk-hero__origin">
+          <Icon name="check-circle" size={20} />
+          Developed around real job seeker challenges and Advance Academy's career development
+          strategies.
+        </p>
+        <div class="btn-row tk-hero__ctas">
+          <a href="#toolkit" class="btn btn--light btn--lg">
+            Explore the Career Toolkit <Icon name="arrow-right" />
+          </a>
+        </div>
 
-  <section class="section" aria-labelledby="available-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="available-title">Available to download</h2>
+        <div class="tk-promo">
+          <p class="tk-promo__text">
+            <strong>Try the tools. Discover the difference.</strong>
+            <span>Your first 14 days are on us.</span>
+          </p>
+          <a href={registerHref} class="btn btn--gold">
+            Start your 14-day free trial <Icon name="arrow-right" />
+          </a>
+        </div>
       </div>
-      {available.length > 0 ? (
-        <ul role="list" class="res-grid">
-          {available.map((r) => (
-            <li class="res res--available">
-              <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
-              <h3>{r.data.title}</h3>
-              <p class="muted">{r.data.description}</p>
-              <a
-                href={r.data.file}
-                class="btn"
-                {...(isExternal(r.data.file!)
-                  ? { target: '_blank', rel: 'noopener' }
-                  : { download: '' })}
-              >
-                <Icon name="download" /> Download
-                {r.data.fileFormat && <span class="res__fmt">({r.data.fileFormat})</span>}
-                <span class="visually-hidden">{r.data.title}</span>
+
+      <nav class="tk-panel" aria-labelledby="panel-title">
+        <div class="tk-panel__bar" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <p class="tk-panel__title" id="panel-title">
+          Inside the toolkit
+        </p>
+        <ul role="list" class="tk-panel__list">
+          {tools.map((tool) => (
+            <li>
+              <a href={`#${tool.id}`}>
+                <span class="tk-panel__icon">
+                  <Icon name={tool.icon} size={20} />
+                </span>
+                <span class="tk-panel__name">{tool.name}</span>
+                <Icon name="arrow-right" size={16} class="tk-panel__arrow" />
               </a>
             </li>
           ))}
         </ul>
-      ) : (
-        <div class="res-empty">
-          <Icon name="download" size={28} />
-          <p>
-            <strong>Downloads are not available yet.</strong> The resources below are being prepared
-            and will appear here when they are ready.
-          </p>
-        </div>
-      )}
+      </nav>
     </div>
   </section>
 
-  {preparing.length > 0 && (
-    <section class="section section--paper" aria-labelledby="prep-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">In preparation</p>
-          <h2 id="prep-title">Coming soon</h2>
-          <p class="lead">
-            These resources are being developed and are not yet available to download.
-          </p>
-        </div>
-        <ul role="list" class="res-grid">
-          {preparing.map((r) => (
-            <li class="res">
-              <div class="res__top">
-                <span class="res__type">{resourceTypeLabels[r.data.type]}</span>
-                <span class="badge badge--outline">In preparation</span>
-              </div>
-              <h3>{r.data.title}</h3>
-              <p class="muted">{r.data.description}</p>
-            </li>
-          ))}
-        </ul>
+  <!-- ============ TOOLS SHOWCASE ============ -->
+  <section id="toolkit" class="section tk-tools" aria-labelledby="toolkit-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow">The Career Toolkit</p>
+        <h2 id="toolkit-title">Six tools for every stage of your job search</h2>
+        <p class="lead">
+          Each tool opens in the Advance Academy app. Sign in, or create a free account, to start
+          using it.
+        </p>
       </div>
-    </section>
-  )}
 
-  <CtaBand
-    title="Need tailored support now?"
-    text="A consultation gives you advice specific to your CV, applications and goals."
-  />
+      <ul role="list" class="tk-grid">
+        {tools.map((tool, i) => (
+          <li class="tk-card" id={tool.id}>
+            <div class="tk-card__top">
+              <span class="tk-card__icon">
+                <Icon name={tool.icon} size={26} />
+              </span>
+              <span class="tk-card__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </div>
+            <h3 class="tk-card__question">{tool.question}</h3>
+            <p class="tk-card__desc">{tool.description}</p>
+            <a href={tool.href} class="tk-card__link">
+              {tool.name} <Icon name="arrow-right" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="tk-cta on-dark" aria-labelledby="cta-title">
+    <div class="container tk-cta__inner">
+      <h2 id="cta-title">Experience a smarter way to search for jobs.</h2>
+      <p class="tk-cta__text">
+        Take control of your job search with intelligent tools designed to help you discover
+        opportunities, strengthen your applications and move forward with confidence.
+      </p>
+      <a href={registerHref} class="btn btn--lg btn--gold">
+        Start your 14-day free trial <Icon name="arrow-right" />
+      </a>
+      <p class="tk-cta__note">
+        Free to join. New accounts are reviewed by the Advance Academy team before the tools unlock.
+        Already have an account? <a href={signInHref}>Sign in</a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .res-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-l);
+  /* ---------- Hero ---------- */
+  .tk-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 36rem at 100% 0%, rgb(189 233 242 / 0.18), transparent 60%),
+      radial-gradient(40rem 30rem at 0% 100%, rgb(1 90 122 / 0.9), transparent 70%),
+      linear-gradient(160deg, var(--ocean) 0%, var(--ocean-deep) 100%);
+    padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem);
   }
-  .res {
+  /* Fine dot grid: texture only. */
+  .tk-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    pointer-events: none;
+  }
+  .tk-hero__grid {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    align-items: center;
+  }
+  @media (min-width: 1000px) {
+    .tk-hero__grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    }
+  }
+
+  .tk-hero h1 {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .tk-hero__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgb(189 233 242 / 0.35);
+    border-radius: 999px;
+    background: rgb(189 233 242 / 0.08);
+    color: var(--cyan);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .tk-hero__headline {
+    font-size: var(--step-5);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 16ch;
+  }
+  .tk-hero__headline em {
+    font-style: normal;
+    color: var(--cyan);
+  }
+  .tk-hero__problem {
+    margin-top: var(--space-l);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--white);
+    max-width: 38rem;
+  }
+  .tk-hero__lead {
+    margin-top: var(--space-m);
+    color: var(--on-dark-muted);
+    max-width: 38rem;
+  }
+  .tk-hero__origin {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin-top: var(--space-m);
+    color: var(--on-dark-muted);
+    font-size: var(--step--1);
+    max-width: 38rem;
+  }
+  .tk-hero__origin :global(svg) {
+    flex: none;
+    color: var(--cyan);
+    margin-top: 0.05rem;
+  }
+  .tk-hero__ctas {
+    margin-top: var(--space-xl);
+  }
+
+  .tk-promo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-xl);
+    padding: var(--space-m) var(--space-m) var(--space-m) var(--space-l);
+    max-width: 38rem;
+    border: 1px solid rgb(189 233 242 / 0.3);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-m);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .tk-promo__text {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .tk-promo__text strong {
+    color: var(--white);
+  }
+  .tk-promo__text span {
+    color: var(--on-dark-muted);
+    font-size: var(--step--1);
+  }
+
+  /* Toolkit panel: in-page links to each tool card. Shown beside the copy on
+     wide screens only; on narrow screens the cards follow directly. */
+  .tk-panel {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    .tk-panel {
+      display: block;
+    }
+  }
+  .tk-panel {
+    position: relative;
+    padding: var(--space-l);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-l);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
+  }
+  .tk-panel__bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: var(--space-m);
+  }
+  .tk-panel__bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.25);
+  }
+  .tk-panel__title {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: var(--space-s);
+  }
+  .tk-panel__list {
+    display: grid;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+  }
+  .tk-panel__list a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: 0.7rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-m);
+    background: rgb(0 44 61 / 0.45);
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .tk-panel__list a:hover {
+    border-color: rgb(189 233 242 / 0.45);
+    background: rgb(1 90 122 / 0.6);
+    color: var(--white);
+  }
+  .tk-panel__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-s);
+    background: var(--cyan);
+    color: var(--ocean);
+  }
+  .tk-panel__name {
+    flex: 1;
+  }
+  .tk-panel__list :global(.tk-panel__arrow) {
+    color: var(--cyan);
+    opacity: 0.7;
+  }
+
+  /* ---------- Tools showcase ---------- */
+  .tk-tools {
+    background:
+      radial-gradient(50rem 24rem at 50% 0%, var(--cyan-soft), transparent 70%), var(--paper);
+  }
+  .tk-grid {
+    display: grid;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+  @media (min-width: 760px) {
+    .tk-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .tk-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
-    padding: var(--space-l);
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
     background: var(--white);
+    box-shadow: var(--shadow-s);
+    overflow: hidden;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      border-color 0.25s var(--ease);
   }
-  .res--available {
-    border-top: 4px solid var(--teal);
+  /* Accent bar along the top edge. */
+  .tk-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--cyan));
+    transform: scaleX(0.18);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
   }
-  .res--available .btn {
-    margin-top: auto;
-    align-self: flex-start;
+  .tk-card:hover,
+  .tk-card:focus-within {
+    border-color: rgb(1 90 122 / 0.35);
+    box-shadow: var(--shadow-m);
   }
-  .res__top {
+  .tk-card:hover::before,
+  .tk-card:focus-within::before {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tk-card:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  .tk-card__top {
     display: flex;
-    justify-content: space-between;
-    gap: var(--space-s);
     align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-xs);
   }
-  .res__type {
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .tk-card__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-m);
+    background: linear-gradient(140deg, var(--teal), var(--ocean));
+    color: var(--white);
+    box-shadow: 0 8px 18px -10px rgb(1 90 122 / 0.8);
+  }
+  .tk-card__num {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .tk-card__question {
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+  .tk-card__desc {
+    color: var(--ink-muted);
+    flex: 1;
+  }
+  .tk-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    align-self: flex-start;
+    margin-top: var(--space-xs);
+    font-weight: 700;
     color: var(--teal);
+    text-decoration: none;
   }
-  .res h3 {
+  /* Whole card is clickable; the link text stays the accessible name. */
+  .tk-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .tk-card__link:hover {
+    color: var(--teal-hover);
+  }
+  .tk-card__link :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+  .tk-card:hover .tk-card__link :global(svg) {
+    transform: translateX(3px);
+  }
+  .tk-card__link:focus-visible {
+    outline: none;
+  }
+  .tk-card:has(.tk-card__link:focus-visible) {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .tk-cta {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(36rem 22rem at 85% 120%, rgb(189 233 242 / 0.22), transparent 70%),
+      radial-gradient(30rem 20rem at 10% -20%, rgb(189 233 242 / 0.12), transparent 70%),
+      linear-gradient(120deg, var(--teal) 0%, var(--ocean) 70%);
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    text-align: center;
+  }
+  .tk-cta__inner {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-l);
+    max-width: 820px;
+  }
+  .tk-cta h2 {
+    font-size: var(--step-4);
+    line-height: 1.12;
+  }
+  .tk-cta__text {
+    color: var(--on-dark-muted);
     font-size: var(--step-1);
+    max-width: 40rem;
   }
-  .res__fmt {
-    font-weight: 400;
-    opacity: 0.85;
-  }
-  .res-empty {
-    display: flex;
-    gap: var(--space-m);
-    align-items: flex-start;
-    padding: var(--space-xl);
-    border: 1px dashed var(--line-strong);
-    border-radius: var(--radius-l);
-  }
-  .res-empty :global(svg) {
-    color: var(--teal);
-    flex: none;
-  }
-  @media (max-width: 1000px) {
-    .res-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  @media (max-width: 640px) {
-    .res-grid {
-      grid-template-columns: 1fr;
-    }
+  .tk-cta__note {
+    color: var(--on-dark-muted);
+    font-size: var(--step--1);
+    max-width: 36rem;
   }
 </style>

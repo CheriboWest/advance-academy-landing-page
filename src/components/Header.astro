@@ -10,7 +10,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a href="/" class="site-header__brand" aria-label="Advance Academy, home">
-      <Logo />
+      <Logo height={60} />
     </a>
 
     <nav class="site-nav" aria-label="Main">
@@ -27,7 +27,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     <div class="site-header__actions">
       <a href={consultationHref} class="btn site-header__cta">
-        Book a consultation
+        Book a free consultation
         <Icon name="arrow-right" />
       </a>
       <button
@@ -63,7 +63,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         ))}
       </ul>
       <a href={consultationHref} class="btn btn--lg btn--block">
-        Book a consultation
+        Book a free consultation
       </a>
     </nav>
   </div>
@@ -145,6 +145,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     font-weight: 500;
     color: var(--ink);
     text-decoration: none;
+    white-space: nowrap;
     border-radius: var(--radius-s);
   }
   .site-nav a:hover {
@@ -172,6 +173,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     min-height: 44px;
     padding: 0.6rem 1.1rem;
     font-size: 0.92rem;
+    white-space: nowrap;
   }
 
   .menu-toggle {

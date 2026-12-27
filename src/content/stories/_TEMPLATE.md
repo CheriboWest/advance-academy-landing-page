@@ -13,7 +13,13 @@ employer: 'Company name' # Optional: omit if the mentee prefers not to name it
 location: 'UK'
 sector: data-analytics # data-analytics | marketing | finance-tax | sales-business-development | retail-management | operations-administration | technology-product | other
 outcomeType: full-time-role # full-time-role | graduate-scheme | internship-placement | sponsored-role
-outcomeSummary: '2 months of coaching, 1 job offer' # One line shown on cards
+outcomeSummary: '2 months of coaching, 1 job offer' # One line summary
+stats: # Up to two figures for the card
+  - value: '2'
+    label: 'Months of coaching'
+  - value: '1'
+    label: 'Job offer'
+# highlight: 'Led to Skilled Worker visa sponsorship' # Optional gold note on the card
 
 # ── Photo (optional) ─────────────────────────────────────────────────────────
 # Put the image in src/assets/images/avatars/success-story/

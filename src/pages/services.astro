@@ -5,7 +5,7 @@ import ProgrammeCard from '@/components/ProgrammeCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import { programmes, specialistSupport } from '@/data/programmes';
-import { methodology } from '@/data/approach';
+import { advanceMethod } from '@/data/approach';
 import { consultationHref, site } from '@/data/site';
 
 const jsonLd = programmes.map((p) => ({
@@ -28,14 +28,15 @@ const jsonLd = programmes.map((p) => ({
 const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[] = [
   { label: 'Price', cell: (p) => p.price },
   { label: 'Duration', cell: (p) => p.duration ?? 'To be confirmed' },
-  { label: 'Format', cell: (p) => p.format },
-  { label: 'Focus', cell: (p) => p.summary },
+  { label: 'Format', cell: (p) => p.formatShort },
+  { label: 'Promise', cell: (p) => p.summary },
+  { label: 'Ideal for', cell: (p) => p.description },
 ];
 ---
 
 <BaseLayout
   title="Coaching Services & Programmes"
-  description="Compare Advance Academy's career coaching programmes: Group Programme (£500, 3 months), Premium 1-to-1 (£1,000) and Mentorship (£300, 1.5 months)."
+  description="Compare Advance Academy's programmes: Career Accelerator (£500, 3 months), Career Transformation 1-to-1 (£1,000, 12 months) and Career Focus (£300, 6 weeks)."
   jsonLd={jsonLd}
 >
   <PageHero
@@ -113,7 +114,8 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
               <td></td>
               {programmes.map((p) => (
                 <th scope="col" class:list={{ hl: p.highlighted }}>
-                  {p.badge && <span class="badge badge--solid">{p.badge}</span>}
+                  {p.badge && <span class="compare__badge">{p.badge}</span>}
+                  <span class="compare__format">{p.format}</span>
                   <span class="compare__name">{p.name}</span>
                 </th>
               ))}
@@ -129,7 +131,7 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
               </tr>
             ))}
             <tr>
-              <th scope="row">What's included</th>
+              <th scope="row">Your development journey</th>
               {programmes.map((p) => (
                 <td class:list={{ hl: p.highlighted }}>
                   <ul role="list" class="check-list">
@@ -151,7 +153,7 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
                 <td class:list={{ hl: p.highlighted }}>
                   <a
                     href={`${consultationHref}?programme=${p.slug}#enquiry`}
-                    class:list={['btn btn--block', { 'btn--secondary': !p.highlighted }]}
+                    class:list={['btn btn--block', p.highlighted ? 'btn--gold' : 'btn--secondary']}
                   >
                     Enquire<span class="visually-hidden"> about {p.name}</span>
                   </a>
@@ -169,25 +171,26 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
   </section>
 
   <!-- Methodology -->
-  <section class="section" aria-labelledby="method-title">
+  <section class="section" id="methodology" aria-labelledby="method-title">
     <div class="container method">
       <div class="stack-l">
-        <p class="eyebrow">The coaching approach</p>
-        <h2 id="method-title">Career coaching beyond your CV.</h2>
+        <p class="eyebrow">The Advance Method</p>
+        <h2 id="method-title">Don't just find a job. Build your competitive advantage.</h2>
         <p class="lead">
-          A strong application is important. But securing the right employment opportunity requires
-          much more than a well-written CV.
+          Six core capabilities to help you compete, create opportunities and grow throughout your
+          career.
         </p>
         <a href="/about/" class="link-arrow">
-          Meet your coach <Icon name="arrow-right" />
+          Meet your coaches <Icon name="arrow-right" />
         </a>
       </div>
       <ol role="list" class="method__list">
-        {methodology.map((m, i) => (
+        {advanceMethod.map((m, i) => (
           <li>
             <span class="method__n">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3>{m.title}</h3>
+              <p class="method__tagline">{m.tagline}</p>
               <p class="muted">{m.text}</p>
             </div>
           </li>
@@ -267,9 +270,6 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
     padding-top: var(--space-xl);
     vertical-align: bottom;
   }
-  .compare thead .badge {
-    margin-bottom: var(--space-xs);
-  }
   .compare__name {
     display: block;
     font-family: var(--font-display);
@@ -288,7 +288,27 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
     background: var(--white);
   }
   .compare .hl {
-    background: var(--cyan-soft);
+    background: var(--gold-soft);
+  }
+  .compare__badge {
+    display: inline-block;
+    margin-bottom: var(--space-xs);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--ocean-deep);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .compare__format {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-subtle);
   }
   .compare tbody tr:first-child td {
     font-family: var(--font-display);
@@ -334,6 +354,11 @@ const rows: { label: string; cell: (p: (typeof programmes)[number]) => string }[
   }
   .method__list h3 {
     font-size: var(--step-1);
+  }
+  .method__tagline {
+    margin-block: 0.2rem 0.35rem;
+    font-weight: 600;
+    color: var(--gold-ink);
   }
 
   @media (max-width: 1000px) {

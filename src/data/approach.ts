@@ -1,37 +1,64 @@
-/** Client challenges and coaching methodology, from the specification's homepage reference. */
+/** Home page and Services content: approach comparison and the Advance Method. */
 
-export const challenges = [
-  'Sending applications but rarely receiving interview invitations.',
-  'Unsure which roles genuinely match your skills and experience.',
-  'Struggling with online assessments, interviews or assessment centres.',
-  'Uncertain about visa sponsorship and your employment options.',
-  'Trying to transition into a new industry without relevant experience.',
-  'Feeling overwhelmed by conflicting advice about the UK job market.',
-];
+/** Home page "approach" comparison, from the website-changes document. */
+export const approachComparison = {
+  title: "What if the problem isn't your potential, but your approach?",
+  intro: "Today's job market requires more than a good CV and hundreds of applications.",
+  conventional: [
+    'Applying to as many jobs as possible',
+    'Using generic CVs and cover letters',
+    'Waiting for recruiters to respond',
+    'Memorising interview answers',
+    'Relying on qualifications alone',
+    'Accepting the first offer without negotiation',
+  ],
+  advance: [
+    'Target opportunities using employer intelligence',
+    'Build evidence-based personal positioning',
+    'Connect directly with the right decision-makers',
+    'Master conversation and persuasion techniques',
+    'Develop skills that employers actually value',
+    'Negotiate your employment terms confidently',
+  ],
+  closing: "Don't just search for opportunities. Learn how to create them.",
+};
 
-export const methodology = [
+/** "The Advance Method": six core capabilities, from the website-changes document. */
+export const advanceMethod = [
   {
-    title: 'Career Clarity',
-    text: 'Understand your strengths and realistic opportunities.',
+    title: 'Career Intelligence',
+    tagline: "Know where you're going.",
+    text: 'Identify your strengths, transferable skills, target roles and realistic career pathways.',
+    icon: 'compass',
   },
   {
-    title: 'Market Intelligence',
-    text: 'Identify suitable industries, employers and recruitment pathways.',
+    title: 'Employer Intelligence',
+    tagline: 'Understand how employers think.',
+    text: 'Decode recruitment processes, hiring decisions, business needs and emerging market opportunities.',
+    icon: 'chart',
   },
   {
     title: 'Professional Positioning',
-    text: 'Develop a compelling CV, LinkedIn profile and personal career story.',
+    tagline: 'Make your value impossible to overlook.',
+    text: 'Build a distinctive professional identity through evidence, achievements and personal branding.',
+    icon: 'fingerprint',
   },
   {
-    title: 'Application Strategy',
-    text: 'Build a targeted approach to job applications and networking.',
+    title: 'Opportunity Creation',
+    tagline: 'Stop relying solely on job boards.',
+    text: 'Identify the right decision-makers, initiate conversations and access the hidden job market.',
+    icon: 'network',
   },
   {
-    title: 'Recruitment Preparation',
-    text: 'Develop practical skills for assessments, interviews and assessment centres.',
+    title: 'Communication & Negotiation',
+    tagline: 'Turn conversations into opportunities.',
+    text: 'Master professional conversations, interview techniques, persuasion and employment negotiations.',
+    icon: 'message',
   },
   {
-    title: 'Career Progression',
-    text: 'Reflect, refine and build the confidence for future opportunities.',
+    title: 'Skills & Career Growth',
+    tagline: 'Stay competitive beyond your next job.',
+    text: 'Develop in-demand skills, practical experience and long-term professional adaptability.',
+    icon: 'trending',
   },
-];
+] as const;

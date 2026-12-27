@@ -39,6 +39,7 @@ See `.env.example`. None are secrets; `PUBLIC_*` values end up in the built HTML
 | `SITE_URL`             | Canonical origin for canonical URLs, Open Graph and the sitemap                             |
 | `PUBLIC_FORM_ENDPOINT` | JSON POST endpoint for the consultation form. Empty → form opens a pre-filled email instead |
 | `PUBLIC_BOOKING_URL`   | Optional scheduling link; adds a "Choose a time" card on Book Consultation                  |
+| `PUBLIC_APP_URL`       | Tools app linked from the Resources page (AI Career Toolkit) (default `https://advanceacademy.vercel.app`) |
 | `SHOW_DRAFTS`          | `true` renders `draft: true` content in a build (review only)                               |
 
 ## Project structure
@@ -48,7 +49,7 @@ src/
   pages/            Routes (file-based)
   layouts/          BaseLayout — SEO, JSON-LD, header/footer
   components/       UI components
-  content/          Markdown/YAML content collections (stories, insights, resources, events)
+  content/          Markdown content collection (success stories)
   content.config.ts Content schemas (validated at build time)
   data/             Site settings, programmes, founder, stats, taxonomy
   scripts/          Client-side TypeScript (filters, consultation form)

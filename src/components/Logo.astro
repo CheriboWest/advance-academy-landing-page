@@ -1,56 +1,37 @@
 ---
 /**
- * Brand wordmark.
- *
- * The official Advance Academy logo file is not in this repository yet. This
- * text wordmark stands in for it. When the logo arrives (SVG preferred, or a
- * transparent PNG), put it in src/assets/brand/ and render it here. This
- * component is the only place that needs to change.
+ * Advance Academy logo (supplied by Advance Academy, December 2026).
+ * Transparent versions were extracted from the supplied image: brand teal for
+ * light backgrounds, white for dark ones.
  */
+import { Image } from 'astro:assets';
+import logoTeal from '@/assets/brand/logo-teal.png';
+import logoWhite from '@/assets/brand/logo-white.png';
+
 interface Props {
   tone?: 'dark' | 'light';
   class?: string;
+  /** Rendered height in CSS pixels. */
+  height?: number;
 }
-const { tone = 'dark', class: className } = Astro.props;
+const { tone = 'dark', class: className, height = 52 } = Astro.props;
+const src = tone === 'light' ? logoWhite : logoTeal;
+const width = Math.round((src.width / src.height) * height);
 ---
 
-<span class:list={['logo', `logo--${tone}`, className]}>
-  <span class="logo__word">
-    advance<span class="logo__dot">.</span>
-  </span>
-  <span class="logo__sub">Academy</span>
-</span>
+<Image
+  src={src}
+  alt="Advance Academy"
+  width={width}
+  height={height}
+  densities={[1, 2, 3]}
+  class:list={['logo', className]}
+  loading="eager"
+/>
 
 <style>
   .logo {
-    display: inline-grid;
-    line-height: 1;
-    color: var(--ocean);
-  }
-  .logo--light {
-    color: var(--white);
-  }
-  .logo__word {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.55rem;
-    letter-spacing: -0.035em;
-  }
-  .logo__dot {
-    color: var(--teal);
-  }
-  .logo--light .logo__dot {
-    color: var(--cyan);
-  }
-  .logo__sub {
-    margin-top: 0.2rem;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--teal);
-  }
-  .logo--light .logo__sub {
-    color: var(--cyan);
+    display: block;
+    width: auto;
   }
 </style>

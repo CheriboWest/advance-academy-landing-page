@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
-import StoryCard from '@/components/StoryCard.astro';
+import SuccessCard from '@/components/SuccessCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import Icon from '@/components/Icon.astro';
 import { getStories, type Story } from '@/lib/content';
@@ -236,7 +236,7 @@ const articleLd = {
         </div>
         <div class="related">
           {related.map((s) => (
-            <StoryCard story={s} />
+            <SuccessCard story={s} />
           ))}
         </div>
       </div>

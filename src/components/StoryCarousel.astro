@@ -1,0 +1,130 @@
+---
+/**
+ * Horizontally scrolling row of success-story cards. Scrolls natively (touch,
+ * trackpad, keyboard once focused); the previous/next buttons are added by the
+ * script and are hidden when JavaScript is unavailable.
+ */
+import SuccessCard from './SuccessCard.astro';
+import Icon from './Icon.astro';
+import type { Story } from '@/lib/content';
+
+interface Props {
+  stories: Story[];
+  label: string;
+}
+const { stories, label } = Astro.props;
+const id = `carousel-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class="carousel" data-carousel>
+  <ul role="list" class="carousel__track" id={id} tabindex="0" aria-label={label}>
+    {stories.map((s) => (
+      <li class="carousel__item">
+        <SuccessCard story={s} link="list" />
+      </li>
+    ))}
+  </ul>
+  <div class="carousel__controls" hidden data-carousel-controls>
+    <button type="button" class="carousel__btn" aria-controls={id} data-dir="-1">
+      <Icon name="arrow-left" label="Previous stories" />
+    </button>
+    <button type="button" class="carousel__btn" aria-controls={id} data-dir="1">
+      <Icon name="arrow-right" label="Next stories" />
+    </button>
+  </div>
+</div>
+
+<script>
+  function initCarousel(root: HTMLElement) {
+    const track = root.querySelector<HTMLElement>('.carousel__track');
+    const controls = root.querySelector<HTMLElement>('[data-carousel-controls]');
+    if (!track || !controls) return;
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('button')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      controls.hidden = max <= 0;
+      buttons[0].disabled = track.scrollLeft <= 2;
+      buttons[1].disabled = track.scrollLeft >= max;
+    };
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const item = track.querySelector<HTMLElement>('.carousel__item');
+        const step = item ? item.offsetWidth + 20 : track.clientWidth * 0.8;
+        track.scrollBy({
+          left: Number(btn.dataset.dir) * step,
+          behavior: reduce ? 'auto' : 'smooth',
+        });
+      }),
+    );
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(initCarousel);
+</script>
+
+<style>
+  .carousel {
+    position: relative;
+  }
+  .carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(320px, 82vw);
+    gap: 20px;
+    padding: 4px 4px 1.25rem;
+    margin: -4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .carousel__track:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+    border-radius: var(--radius-l);
+  }
+  .carousel__item {
+    scroll-snap-align: start;
+    display: flex;
+  }
+  .carousel__item > :global(*) {
+    flex: 1;
+  }
+  .carousel__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+  }
+  .carousel__controls[hidden] {
+    display: none;
+  }
+  .carousel__btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--teal);
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+  }
+  .carousel__btn:hover:not(:disabled) {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+  }
+  .carousel__btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+</style>
