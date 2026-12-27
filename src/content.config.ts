@@ -1,7 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { insightCategorySlugs } from './data/taxonomy';
 import { storySectorSlugs, storyOutcomeSlugs } from './data/taxonomy';
 
 /**
@@ -63,41 +62,4 @@ const stories = defineCollection({
       draft: z.boolean().default(false),
     }),
 });
-
-/* ------------------------------------------------------------------ */
-/* Advance Insights articles                                           */
-/* ------------------------------------------------------------------ */
-const insights = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/insights' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      category: z.enum(insightCategorySlugs),
-      summary: z.string().max(240),
-      thumbnail: image().optional(),
-      thumbnailAlt: z.string().optional(),
-      publishedAt: z.coerce.date(),
-      updatedAt: z.coerce.date().optional(),
-      author: z.string().default('Violet Dao'),
-      draft: z.boolean().default(false),
-    }),
-});
-
-/* ------------------------------------------------------------------ */
-/* Workshops & events                                                  */
-/* ------------------------------------------------------------------ */
-const events = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.{yaml,yml}', base: './src/content/events' }),
-  schema: z.object({
-    title: z.string(),
-    start: z.coerce.date(),
-    end: z.coerce.date().optional(),
-    format: z.enum(['online', 'in-person', 'hybrid']),
-    location: z.string().optional(),
-    description: z.string(),
-    registrationUrl: z.url().optional(),
-    price: z.string().optional(),
-  }),
-});
-
-export const collections = { stories, insights, events };
+export const collections = { stories };

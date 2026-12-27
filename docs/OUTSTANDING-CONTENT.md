@@ -43,11 +43,6 @@ honest "in preparation" state, or uses a neutral placeholder.
 - [ ] **Testimonial quotes**, only with written permission from the mentee.
 - [ ] Photo permission for every mentee photo shown (including the existing 10).
 
-## Insights and events
-
-- [ ] Articles. There are none yet; the two proposed topics from the spec are shown as "Coming soon".
-- [ ] Workshops and events (date, format, registration link).
-
 ## Resources page: AI Career Toolkit (`/resources/`)
 
 - [ ] **14-day free trial.** As requested in the website-changes document, the site now advertises a

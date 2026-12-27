@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
 import IntroVideo from '@/components/IntroVideo.astro';
 import ProgrammeCard from '@/components/ProgrammeCard.astro';
-import InsightCard from '@/components/InsightCard.astro';
 import FounderQA from '@/components/FounderQA.astro';
 import StoryCarousel from '@/components/StoryCarousel.astro';
 import CtaBand from '@/components/CtaBand.astro';
@@ -13,9 +12,8 @@ import { consultationHref } from '@/data/site';
 import { founder, violetProfile } from '@/data/founder';
 import { approachComparison, advanceMethod } from '@/data/approach';
 import { programmes, specialistSupport } from '@/data/programmes';
-import { plannedInsights } from '@/data/taxonomy';
 import { tools, trialLabel, jobSearchHref } from '@/data/toolkit';
-import { getStories, getInsights, getUpcomingEvents, formatDate } from '@/lib/content';
+import { getStories } from '@/lib/content';
 import { employerLogo } from '@/lib/employers';
 import { Image } from 'astro:assets';
 
@@ -30,8 +28,6 @@ const employers = ([...new Set(stories.map((s) => s.data.employer).filter(Boolea
   .map((name) => ({ name, logo: employerLogo(name) }))
   .filter((e) => e.logo)
   .slice(0, 18);
-const insights = (await getInsights()).slice(0, 3);
-const events = (await getUpcomingEvents()).slice(0, 2);
 const toolById = Object.fromEntries(tools.map((t) => [t.id, t]));
 const workspace = [
   { label: 'Job Discovery', href: jobSearchHref, icon: 'search' },
@@ -251,52 +247,6 @@ const workspace = [
         <a href="/success-stories/" class="btn btn--lg">
           Explore all success stories <Icon name="arrow-right" />
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ INSIGHTS + EVENTS ============ -->
-  <section class="section" aria-labelledby="insights-title">
-    <div class="container">
-      <div class="section-head section-head--split" data-reveal>
-        <div>
-          <p class="eyebrow">Advance Insights</p>
-          <h2 id="insights-title">Career intelligence for international talent.</h2>
-          <p class="lead">
-            Practical career advice, recruitment intelligence and UK employment updates.
-          </p>
-        </div>
-        <a href="/insights/" class="link-arrow">
-          Visit Advance Insights <Icon name="arrow-right" />
-        </a>
-      </div>
-      <div class="insights__layout">
-        <div class="insights__grid">
-          {insights.length > 0
-            ? insights.slice(0, 2).map((i) => <InsightCard insight={i} />)
-            : plannedInsights.map((p) => <InsightCard planned={p} />)}
-        </div>
-        <aside class="events-box" aria-labelledby="events-title">
-          <p class="eyebrow">Workshops &amp; events</p>
-          <h3 id="events-title">Workshop and event calendar</h3>
-          {events.length > 0 ? (
-            <ul role="list" class="events-box__list">
-              {events.map((e) => (
-                <li>
-                  <time datetime={e.data.start.toISOString()}>{formatDate(e.data.start)}</time>
-                  <span>{e.data.title}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p class="muted">
-              No upcoming workshops are scheduled at the moment. New dates will be published here.
-            </p>
-          )}
-          <a href="/insights/#events" class="link-arrow">
-            See the calendar <Icon name="arrow-right" />
-          </a>
-        </aside>
       </div>
     </div>
   </section>
@@ -608,45 +558,6 @@ const workspace = [
     text-align: center;
   }
 
-  /* ---------- Insights ---------- */
-  .insights__layout {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: var(--space-l);
-    align-items: stretch;
-  }
-  .insights__grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-l);
-  }
-  .events-box {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-    padding: var(--space-xl) var(--space-l);
-    border-radius: var(--radius-l);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--teal);
-    background: var(--paper);
-  }
-  .events-box h3 {
-    font-size: var(--step-2);
-  }
-  .events-box .link-arrow {
-    margin-top: auto;
-  }
-  .events-box__list li {
-    display: grid;
-    padding-block: var(--space-s);
-    border-bottom: 1px solid var(--line);
-  }
-  .events-box__list time {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--teal);
-  }
-
   /* ---------- AI Career Toolkit promo ---------- */
   .toolkit__panel {
     display: grid;
@@ -738,11 +649,6 @@ const workspace = [
   }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 1080px) {
-    .insights__layout {
-      grid-template-columns: 1fr;
-    }
-  }
   @media (max-width: 960px) {
     .hero__grid,
     .toolkit__panel {
@@ -766,8 +672,7 @@ const workspace = [
     .programmes__ctas .btn {
       width: 100%;
     }
-    .programmes__grid,
-    .insights__grid {
+    .programmes__grid {
       grid-template-columns: 1fr;
     }
     .programmes__specialist {

@@ -22,25 +22,10 @@ Files whose names start with `_` (the `_TEMPLATE` files) are never published.
    value, add it there first.
 9. `draft: true` hides the story from production builds.
 
-## Insights articles — `src/content/insights/*.md`
-
-1. Copy `_TEMPLATE.md`. The file name becomes `/insights/<file-name>/`.
-2. `category` must be one of: `uk-immigration`, `graduate-careers`, `career-skills`, `job-search`,
-   `success-stories`.
-3. `summary` is used for cards and the meta description (max 240 characters).
-4. Write the body in Markdown. `##` headings build the table of contents.
-5. Once a real article is published on a "planned" topic, remove that topic from `plannedInsights`
-   in `src/data/taxonomy.ts`.
-
 ## Resources page (AI Career Toolkit)
 
 `/resources/` introduces the AI Career Toolkit. Tool names, descriptions and links are in `src/data/toolkit.ts`;
 the page itself is `src/pages/resources.astro`.
-
-## Workshops and events — `src/content/events/*.yaml`
-
-Copy `_TEMPLATE.yaml`. Events appear in the "Workshop and event calendar" on the Insights page (and the
-homepage) until their `end` (or `start`) date passes. `registrationUrl` must be a full URL.
 
 ## Programmes, prices, founder bio and statistics
 

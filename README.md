@@ -49,7 +49,7 @@ src/
   pages/            Routes (file-based)
   layouts/          BaseLayout — SEO, JSON-LD, header/footer
   components/       UI components
-  content/          Markdown/YAML content collections (stories, insights, events)
+  content/          Markdown content collection (success stories)
   content.config.ts Content schemas (validated at build time)
   data/             Site settings, programmes, founder, stats, taxonomy
   scripts/          Client-side TypeScript (filters, consultation form)

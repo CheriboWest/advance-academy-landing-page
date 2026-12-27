@@ -95,7 +95,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       toggle.focus();
     }
   });
-  window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1080px)').addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
   });
 </script>
@@ -227,7 +227,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     color: var(--teal);
   }
 
-  @media (max-width: 1199px) {
+  @media (max-width: 1079px) {
     .site-nav {
       display: none;
     }
@@ -243,7 +243,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   :global(html.menu-open) {
     overflow: hidden;
   }
-  @media (min-width: 1200px) {
+  @media (min-width: 1080px) {
     .mobile-menu {
       display: none !important;
     }
